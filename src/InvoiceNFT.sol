@@ -7,7 +7,6 @@ import {ERC721URIStorage} from "@openzeppelin/contracts/token/ERC721/extensions/
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
 contract InvoiceNFT is ERC721URIStorage, Ownable {
-
     uint256 private _nextTokenId = 1;
 
     error ApprovalsDisabled();
@@ -35,6 +34,11 @@ contract InvoiceNFT is ERC721URIStorage, Ownable {
         return super._update(to, tokenId, auth);
     }
 
-    function approve(address, uint256) public pure override(ERC721, IERC721) { revert ApprovalsDisabled(); }
-    function setApprovalForAll(address, bool) public pure override(ERC721, IERC721) { revert ApprovalsDisabled(); }
+    function approve(address, uint256) public pure override(ERC721, IERC721) {
+        revert ApprovalsDisabled();
+    }
+
+    function setApprovalForAll(address, bool) public pure override(ERC721, IERC721) {
+        revert ApprovalsDisabled();
+    }
 }

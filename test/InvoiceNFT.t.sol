@@ -139,9 +139,7 @@ contract InvoiceNFTTest is Test {
         assertEq(nft.ownerOf(id), owner);
     }
 
-    function test_safeTransferFrom_AlwaysReverts(address caller, address from, address to, bytes calldata data)
-        public
-    {
+    function test_safeTransferFrom_AlwaysReverts(address caller, address from, address to, bytes calldata data) public {
         vm.assume(caller != address(0) && to != address(0));
         uint256 id = _mintAsOwner();
 
