@@ -1,0 +1,30 @@
+@startuml
+skinparam Style strictuml
+skinparam SequenceMessageAlignment center
+
+actor Seller
+actor Buyer
+actor Financier
+participant "InvoiceRegistry" as Registry
+participant "FactoringPoolFactory" as Factory
+participant "FactoringPool" as Pool
+participant "Stablecoin" as Stablecoin
+
+== Tokenization & Verification ==
+Seller -> Registry: Mint invoice NFT
+Buyer -> Registry: Confirm invoice validity
+
+== Pool Creation ==
+Financier -> Factory: Deploy factoring pool with selected invoices
+Factory -> Pool: Create proxy clone & transfer NFT custody
+
+== Funding ==
+Financier -> Stablecoin: Approve funds
+Financier -> Pool: Provide stablecoin advance
+Pool -> Seller: Disburse advance
+
+== Settlement ==
+Buyer -> Stablecoin: Approve repayment
+Buyer -> Pool: Settle invoice face value
+Pool -> Financier: Return principal & yield
+@enduml
