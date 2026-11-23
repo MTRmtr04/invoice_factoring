@@ -1,36 +1,76 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.38;
 
-import {Test} from "forge-std/Test.sol";
-import {IERC721} from "@openzeppelin/contracts/interfaces/IERC721.sol";
-import {IERC721Errors} from "@openzeppelin/contracts/interfaces/draft-IERC6093.sol";
-import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
-import {InvoiceNFT} from "../src/InvoiceNFT.sol";
-import {Invoice, Status, getKey} from "../src/InvoiceTypes.sol";
-
+import { Test } from "forge-std/Test.sol";
+import { IERC721Errors } from "@openzeppelin/contracts/interfaces/draft-IERC6093.sol";
+import { Ownable } from "@openzeppelin/contracts/access/Ownable.sol";
+import { InvoiceNFT } from "../src/InvoiceNFT.sol";
+import { EntityRegistry } from "../src/EntityRegistry.sol";
+import { IEntityRegistry } from "../src/interfaces/IEntityRegistry.sol";
+import { Invoice, Status, getKey, ZeroAddress } from "../src/InvoiceTypes.sol";
 
 contract InvoiceNFTTest is Test {
-    InvoiceNFT internal nft;
+    event Transfer(address indexed from, address indexed to, uint256 indexed tokenId);
+    event StatusChanged(uint256 indexed tokenId, Status oldStatus, Status newStatus);
 
-    address internal owner = makeAddr("registry");
+    InvoiceNFT internal nft;
+    EntityRegistry internal entities;
+
+    address internal owner = makeAddr("registry"); // deploys the NFT, so it is the owner
+    address internal admin = makeAddr("admin");
+    address internal operator = makeAddr("operator");
+
+    // Two wallets per legal entity, plus a second seller entity and a second buyer entity.
     address internal seller = makeAddr("seller");
+    address internal seller2 = makeAddr("seller2");
     address internal buyer = makeAddr("buyer");
+    address internal buyer2 = makeAddr("buyer2");
+    address internal otherSeller = makeAddr("otherSeller");
+    address internal otherBuyer = makeAddr("otherBuyer");
+
+    bytes32 internal constant SELLER_ENTITY = keccak256("seller-entity");
+    bytes32 internal constant BUYER_ENTITY = keccak256("buyer-entity");
+    bytes32 internal constant OTHER_SELLER_ENTITY = keccak256("other-seller-entity");
+    bytes32 internal constant OTHER_BUYER_ENTITY = keccak256("other-buyer-entity");
 
     string internal constant URI = "ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi";
 
     uint8 internal constant STATUS_COUNT = uint8(type(Status).max) + 1;
     uint256 internal _nonce;
 
+    // Note: fuzzed callers exclude address(0) because no one can send a transaction from it.
 
     function setUp() public {
+        vm.prank(admin);
+        entities = new EntityRegistry();
+        bytes32 operatorRole = entities.OPERATOR_ROLE();
+        vm.prank(admin);
+        entities.grantRole(operatorRole, operator);
+
+        _link(seller, SELLER_ENTITY);
+        _link(seller2, SELLER_ENTITY);
+        _link(buyer, BUYER_ENTITY);
+        _link(buyer2, BUYER_ENTITY);
+        _link(otherSeller, OTHER_SELLER_ENTITY);
+        _link(otherBuyer, OTHER_BUYER_ENTITY);
+
         vm.prank(owner);
-        nft = new InvoiceNFT();
+        nft = new InvoiceNFT(entities);
     }
 
+    function _link(address wallet, bytes32 entity) internal {
+        vm.prank(operator);
+        entities.link(wallet, entity);
+    }
+
+    /// Fuzzed wallets must not collide with the wallets that setUp already linked.
+    function _assumeFresh(address w) internal view {
+        vm.assume(w != address(0) && w != seller && w != seller2 && w != buyer && w != buyer2 && w != otherSeller && w != otherBuyer);
+    }
+
+    // Helpers that build structs must not call cheatcodes, or they would consume a pending vm.prank.
     function _invoice(address s, address b, string memory number) internal pure returns (Invoice memory) {
-        return Invoice({
-            seller: s, dueDate: 1_800_000_000, status: Status.PENDING, buyer: b, value: 1_000_000, invoiceNumber: number
-        });
+        return Invoice({ seller: s, dueDate: 1_800_000_000, status: Status.PENDING, buyer: b, value: 1_000_000, invoiceNumber: number });
     }
 
     function _mintInvoice(Invoice memory inv) internal returns (uint256 id) {
@@ -38,6 +78,7 @@ contract InvoiceNFTTest is Test {
         id = nft.mint(inv, URI);
     }
 
+    /// Mints a fresh invoice with a unique invoice number each call.
     function _mintAsOwner() internal returns (uint256 id) {
         string memory number = string.concat("INV-", vm.toString(++_nonce));
         id = _mintInvoice(_invoice(seller, buyer, number));
@@ -64,12 +105,18 @@ contract InvoiceNFTTest is Test {
         assertEq(nft.name(), "Invoice NFT");
         assertEq(nft.symbol(), "INV");
         assertEq(nft.owner(), owner);
+        assertEq(address(nft.entities()), address(entities));
+    }
+
+    function test_deployment_RevertsForZeroEntityRegistry() public {
+        vm.expectRevert(ZeroAddress.selector);
+        new InvoiceNFT(IEntityRegistry(address(0)));
     }
 
     /// Mints to the owner (never to the seller), stores any URI, and emits Transfer.
     function test_mint_MintsToOwnerWithURI(string calldata uri) public {
         vm.expectEmit(true, true, true, true, address(nft));
-        emit IERC721.Transfer(address(0), owner, 1);
+        emit Transfer(address(0), owner, 1);
 
         vm.prank(owner);
         uint256 id = nft.mint(_invoice(seller, buyer, "INV-1"), uri);
@@ -81,13 +128,20 @@ contract InvoiceNFTTest is Test {
         assertEq(nft.tokenURI(id), uri);
     }
 
-    /// Every invoice field round-trips through both getters.
+    /// Every invoice field round-trips through both getters, for any verified wallets.
     function test_mint_StoresInvoiceData(address s, address b, uint64 dueDate, uint96 value, string calldata number) public {
-        Invoice memory inv = Invoice(s, dueDate, Status.PENDING, b, value, number);
-        uint256 id = _mintInvoice(inv);
+        _assumeFresh(s);
+        _assumeFresh(b);
+        vm.assume(s != b);
+        bytes32 sId = keccak256("fuzz-seller-entity");
+        bytes32 bId = keccak256("fuzz-buyer-entity");
+        _link(s, sId);
+        _link(b, bId);
+
+        uint256 id = _mintInvoice(Invoice(s, dueDate, Status.PENDING, b, value, number));
 
         _assertInvoice(nft.getDataById(id), s, b, dueDate, value, number, Status.PENDING);
-        _assertInvoice(nft.getDataByKey(getKey(s, b, number)), s, b, dueDate, value, number, Status.PENDING);
+        _assertInvoice(nft.getDataByKey(getKey(sId, bId, number)), s, b, dueDate, value, number, Status.PENDING);
     }
 
     /// Whatever status the caller supplies, a new invoice always starts as PENDING.
@@ -115,28 +169,44 @@ contract InvoiceNFTTest is Test {
         vm.expectRevert(_unauthorized(caller));
         nft.mint(_invoice(seller, buyer, "INV-1"), uri);
 
-        // The failed mint must not have consumed an id or reserved the key
+        // the failed mint must not have consumed an id or reserved the key
         assertEq(_mintAsOwner(), 1);
     }
 
-    /// The key is (seller, buyer, invoiceNumber). dueDate, value and URI are NOT part of it,
+    /// The key is (seller entity, buyer entity, invoiceNumber). dueDate, value and URI are NOT part of it,
     /// so changing them cannot be used to resubmit the same invoice.
-    function test_mint_RevertsOnDuplicateKey(address s, address b, string calldata number, uint64 otherDueDate, uint96 otherValue) public {
-        uint256 first = _mintInvoice(Invoice(s, 1, Status.PENDING, b, 1, number));
-        bytes32 key = getKey(s, b, number);
+    function test_mint_RevertsOnDuplicateKey(string calldata number, uint64 otherDueDate, uint96 otherValue) public {
+        uint256 first = _mintInvoice(Invoice(seller, 1, Status.PENDING, buyer, 1, number));
+        bytes32 key = getKey(SELLER_ENTITY, BUYER_ENTITY, number);
 
-        Invoice memory dupe = Invoice(s, otherDueDate, Status.PENDING, b, otherValue, number);
+        Invoice memory dupe = Invoice(seller, otherDueDate, Status.PENDING, buyer, otherValue, number);
         vm.prank(owner);
         vm.expectRevert(abi.encodeWithSelector(InvoiceNFT.DuplicateInvoice.selector, key, first));
         nft.mint(dupe, "ipfs://different-uri");
 
-        // The failed mint must not consume an id
-        assertEq(_mintAsOwner(), first + 1);
+        // the failed mint must not consume an id (a different seller entity can never collide with `number`)
+        assertEq(_mintInvoice(_invoice(otherSeller, buyer, number)), first + 1);
     }
 
-    /// Changing any one of seller, buyer or invoiceNumber yields a distinct, mintable invoice.
-    function test_mint_DifferentKeysMint(address otherSeller, address otherBuyer, string calldata otherNumber) public {
-        vm.assume(otherSeller != seller && otherBuyer != buyer);
+    /// The point of the entity registry: a seller or buyer with several wallets cannot
+    /// resubmit the same invoice from a different wallet.
+    function test_mint_RevertsOnDuplicateAcrossWalletsOfSameEntity(string calldata number) public {
+        uint256 first = _mintInvoice(_invoice(seller, buyer, number));
+        bytes32 key = getKey(SELLER_ENTITY, BUYER_ENTITY, number);
+        bytes memory dupeError = abi.encodeWithSelector(InvoiceNFT.DuplicateInvoice.selector, key, first);
+
+        vm.startPrank(owner);
+        vm.expectRevert(dupeError);
+        nft.mint(_invoice(seller2, buyer, number), URI); // other seller wallet
+        vm.expectRevert(dupeError);
+        nft.mint(_invoice(seller, buyer2, number), URI); // other buyer wallet
+        vm.expectRevert(dupeError);
+        nft.mint(_invoice(seller2, buyer2, number), URI); // both
+        vm.stopPrank();
+    }
+
+    /// Changing the seller entity, the buyer entity or the invoice number gives a distinct, mintable invoice.
+    function test_mint_DifferentKeysMint(string calldata otherNumber) public {
         vm.assume(keccak256(bytes(otherNumber)) != keccak256(bytes("INV-1")));
 
         assertEq(_mintInvoice(_invoice(seller, buyer, "INV-1")), 1);
@@ -145,13 +215,72 @@ contract InvoiceNFTTest is Test {
         assertEq(_mintInvoice(_invoice(seller, buyer, otherNumber)), 4);
     }
 
+    function test_mint_RevertsForUnverifiedParty(address stranger) public {
+        _assumeFresh(stranger);
+
+        vm.startPrank(owner);
+        vm.expectRevert(InvoiceNFT.UnverifiedParty.selector);
+        nft.mint(_invoice(stranger, buyer, "INV-1"), URI); // unverified seller
+        vm.expectRevert(InvoiceNFT.UnverifiedParty.selector);
+        nft.mint(_invoice(seller, stranger, "INV-1"), URI); // unverified buyer
+        vm.expectRevert(InvoiceNFT.UnverifiedParty.selector);
+        nft.mint(_invoice(stranger, stranger, "INV-1"), URI); // both
+        vm.expectRevert(InvoiceNFT.UnverifiedParty.selector);
+        nft.mint(_invoice(address(0), buyer, "INV-1"), URI); // zero address is never verified
+        vm.stopPrank();
+
+        assertEq(nft.balanceOf(owner), 0);
+    }
+
+    /// A party cannot invoice itself, even through two different wallets of the same entity.
+    function test_mint_RevertsWhenSellerAndBuyerAreSameEntity() public {
+        vm.startPrank(owner);
+        vm.expectRevert(InvoiceNFT.SameEntity.selector);
+        nft.mint(_invoice(seller, seller2, "INV-1"), URI);
+        vm.expectRevert(InvoiceNFT.SameEntity.selector);
+        nft.mint(_invoice(seller, seller, "INV-1"), URI);
+        vm.stopPrank();
+    }
+
+    /// Unlinking a wallet stops new mints, but invoices that already exist stay readable.
+    function test_mint_AfterUnlink_BlocksNewMintsKeepsExistingInvoices() public {
+        uint256 id = _mintInvoice(_invoice(seller, buyer, "INV-1"));
+
+        vm.prank(operator);
+        entities.unlink(seller);
+
+        vm.prank(owner);
+        vm.expectRevert(InvoiceNFT.UnverifiedParty.selector);
+        nft.mint(_invoice(seller, buyer, "INV-2"), URI);
+
+        // seller2 shares the entity and still works
+        assertEq(_mintInvoice(_invoice(seller2, buyer, "INV-2")), id + 1);
+        _assertInvoice(nft.getDataById(id), seller, buyer, 1_800_000_000, 1_000_000, "INV-1", Status.PENDING);
+    }
+
+    /// Relinking a wallet to a different entity moves it to that entity's key space.
+    function test_mint_AfterRelinkUsesNewEntityKeySpace() public {
+        uint256 first = _mintInvoice(_invoice(seller, buyer, "INV-1"));
+
+        vm.startPrank(operator);
+        entities.unlink(seller);
+        entities.link(seller, OTHER_SELLER_ENTITY);
+        vm.stopPrank();
+
+        // same number, but the seller now belongs to another entity, so it is a different key
+        uint256 second = _mintInvoice(_invoice(seller, buyer, "INV-1"));
+        assertEq(second, first + 1);
+        assertEq(nft.getDataByKey(getKey(SELLER_ENTITY, BUYER_ENTITY, "INV-1")).seller, seller);
+        assertEq(nft.getDataByKey(getKey(OTHER_SELLER_ENTITY, BUYER_ENTITY, "INV-1")).seller, seller);
+    }
+
     /// Moves to any recipient with no approval, emits Transfer, updates balances, keeps URI and data.
     function test_move_TransfersToken(address to) public {
         vm.assume(to != address(0) && to != owner);
         uint256 id = _mintAsOwner();
 
         vm.expectEmit(true, true, true, true, address(nft));
-        emit IERC721.Transfer(owner, to, id);
+        emit Transfer(owner, to, id);
         vm.prank(owner);
         nft.move(owner, to, id);
 
@@ -209,7 +338,7 @@ contract InvoiceNFTTest is Test {
     /// Covers unminted ids, token 0, and a zero `from` (which must not mint a token).
     function test_move_RevertsForNonexistentToken(address from, address to, uint256 id) public {
         vm.assume(to != address(0));
-        // No tokens have been minted, so every id is nonexistent
+        // no tokens have been minted, so every id is nonexistent
 
         vm.prank(owner);
         vm.expectRevert(abi.encodeWithSelector(IERC721Errors.ERC721NonexistentToken.selector, id));
@@ -236,28 +365,28 @@ contract InvoiceNFTTest is Test {
         uint256 id = _mintAsOwner();
 
         vm.expectEmit(true, false, false, true, address(nft));
-        emit InvoiceNFT.StatusChanged(id, Status.PENDING, first);
+        emit StatusChanged(id, Status.PENDING, first);
         vm.prank(owner);
         nft.setStatus(id, first);
         assertEq(uint8(nft.getDataById(id).status), uint8(first));
 
         vm.expectEmit(true, false, false, true, address(nft));
-        emit InvoiceNFT.StatusChanged(id, first, second);
+        emit StatusChanged(id, first, second);
         vm.prank(owner);
         nft.setStatus(id, second);
 
         _assertInvoice(nft.getDataById(id), seller, buyer, 1_800_000_000, 1_000_000, "INV-1", second);
     }
 
-    /// Status is also visible through the key lookup
-    function test_setStatus_VisibleByKey(uint8 rawStatus) public {
+    /// Status is also visible through the key lookup, and does not affect token ownership.
+    function test_setStatus_VisibleByKeyAndDoesNotMoveToken(uint8 rawStatus) public {
         Status status = _status(rawStatus);
         uint256 id = _mintAsOwner();
 
         vm.prank(owner);
         nft.setStatus(id, status);
 
-        assertEq(uint8(nft.getDataByKey(getKey(seller, buyer, "INV-1")).status), uint8(status));
+        assertEq(uint8(nft.getDataByKey(getKey(SELLER_ENTITY, BUYER_ENTITY, "INV-1")).status), uint8(status));
         assertEq(nft.ownerOf(id), owner);
     }
 
@@ -300,7 +429,7 @@ contract InvoiceNFTTest is Test {
         nft.move(owner, to, id);
 
         _assertInvoice(nft.getDataById(id), seller, buyer, 1_800_000_000, 1_000_000, "INV-1", Status.PENDING);
-        _assertInvoice(nft.getDataByKey(getKey(seller, buyer, "INV-1")), seller, buyer, 1_800_000_000, 1_000_000, "INV-1", Status.PENDING);
+        _assertInvoice(nft.getDataByKey(getKey(SELLER_ENTITY, BUYER_ENTITY, "INV-1")), seller, buyer, 1_800_000_000, 1_000_000, "INV-1", Status.PENDING);
     }
 
     function test_transferFrom_AlwaysReverts(address caller, address from, address to) public {
@@ -338,11 +467,11 @@ contract InvoiceNFTTest is Test {
         assertEq(nft.getApproved(id), address(0));
     }
 
-    function test_setApprovalForAll_AlwaysReverts(address caller, address operator, bool approved) public {
+    function test_setApprovalForAll_AlwaysReverts(address caller, address operator_, bool approved) public {
         vm.prank(caller);
         vm.expectRevert(InvoiceNFT.ApprovalsDisabled.selector);
-        nft.setApprovalForAll(operator, approved);
+        nft.setApprovalForAll(operator_, approved);
 
-        assertFalse(nft.isApprovedForAll(caller, operator));
+        assertFalse(nft.isApprovedForAll(caller, operator_));
     }
 }
