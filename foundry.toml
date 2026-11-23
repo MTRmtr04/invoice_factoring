@@ -7,4 +7,5 @@ libs = ["lib"]
 line_length = 999
 single_line_statement_blocks = 'single'
 bracket_spacing = true
+
 # See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options

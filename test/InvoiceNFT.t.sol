@@ -156,9 +156,7 @@ contract InvoiceNFTTest is Test {
 
     function test_mint_IdsAreSequential(uint8 rawCount) public {
         uint256 count = bound(rawCount, 1, 50);
-        for (uint256 i = 1; i <= count; ++i) {
-            assertEq(_mintAsOwner(), i);
-        }
+        for (uint256 i = 1; i <= count; ++i) assertEq(_mintAsOwner(), i);
         assertEq(nft.balanceOf(owner), count);
     }
 
