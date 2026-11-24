@@ -5,6 +5,7 @@ import { Test } from "forge-std/Test.sol";
 import { IERC721Errors } from "@openzeppelin/contracts/interfaces/draft-IERC6093.sol";
 import { Ownable } from "@openzeppelin/contracts/access/Ownable.sol";
 import { InvoiceNFT } from "../src/InvoiceNFT.sol";
+import { NonTransferable } from "../src/NonTransferable.sol";
 import { EntityRegistry } from "../src/EntityRegistry.sol";
 import { IEntityRegistry } from "../src/interfaces/IEntityRegistry.sol";
 import { Invoice, Status, getKey, ZeroAddress } from "../src/InvoiceTypes.sol";
@@ -217,13 +218,13 @@ contract InvoiceNFTTest is Test {
         _assumeFresh(stranger);
 
         vm.startPrank(owner);
-        vm.expectRevert(InvoiceNFT.UnverifiedParty.selector);
+        vm.expectRevert(EntityRegistry.UnverifiedParty.selector);
         nft.mint(_invoice(stranger, buyer, "INV-1"), URI); // unverified seller
-        vm.expectRevert(InvoiceNFT.UnverifiedParty.selector);
+        vm.expectRevert(EntityRegistry.UnverifiedParty.selector);
         nft.mint(_invoice(seller, stranger, "INV-1"), URI); // unverified buyer
-        vm.expectRevert(InvoiceNFT.UnverifiedParty.selector);
+        vm.expectRevert(EntityRegistry.UnverifiedParty.selector);
         nft.mint(_invoice(stranger, stranger, "INV-1"), URI); // both
-        vm.expectRevert(InvoiceNFT.UnverifiedParty.selector);
+        vm.expectRevert(EntityRegistry.UnverifiedParty.selector);
         nft.mint(_invoice(address(0), buyer, "INV-1"), URI); // zero address is never verified
         vm.stopPrank();
 
@@ -233,9 +234,9 @@ contract InvoiceNFTTest is Test {
     /// A party cannot invoice itself, even through two different wallets of the same entity.
     function test_mint_RevertsWhenSellerAndBuyerAreSameEntity() public {
         vm.startPrank(owner);
-        vm.expectRevert(InvoiceNFT.SameEntity.selector);
+        vm.expectRevert(NonTransferable.SameEntity.selector);
         nft.mint(_invoice(seller, seller2, "INV-1"), URI);
-        vm.expectRevert(InvoiceNFT.SameEntity.selector);
+        vm.expectRevert(NonTransferable.SameEntity.selector);
         nft.mint(_invoice(seller, seller, "INV-1"), URI);
         vm.stopPrank();
     }
@@ -248,7 +249,7 @@ contract InvoiceNFTTest is Test {
         entities.unlink(seller);
 
         vm.prank(owner);
-        vm.expectRevert(InvoiceNFT.UnverifiedParty.selector);
+        vm.expectRevert(NonTransferable.UnverifiedParty.selector);
         nft.mint(_invoice(seller, buyer, "INV-2"), URI);
 
         // seller2 shares the entity and still works
@@ -435,7 +436,7 @@ contract InvoiceNFTTest is Test {
         uint256 id = _mintAsOwner();
 
         vm.prank(caller);
-        vm.expectRevert(InvoiceNFT.UserTransferDisabled.selector);
+        vm.expectRevert(NonTransferable.UserTransferDisabled.selector);
         nft.transferFrom(from, to, id);
 
         assertEq(nft.ownerOf(id), owner);
@@ -446,9 +447,9 @@ contract InvoiceNFTTest is Test {
         uint256 id = _mintAsOwner();
 
         vm.startPrank(caller);
-        vm.expectRevert(InvoiceNFT.UserTransferDisabled.selector);
+        vm.expectRevert(NonTransferable.UserTransferDisabled.selector);
         nft.safeTransferFrom(from, to, id);
-        vm.expectRevert(InvoiceNFT.UserTransferDisabled.selector);
+        vm.expectRevert(NonTransferable.UserTransferDisabled.selector);
         nft.safeTransferFrom(from, to, id, data);
         vm.stopPrank();
 
@@ -459,7 +460,7 @@ contract InvoiceNFTTest is Test {
         uint256 id = _mintAsOwner();
 
         vm.prank(caller);
-        vm.expectRevert(InvoiceNFT.ApprovalsDisabled.selector);
+        vm.expectRevert(NonTransferable.ApprovalsDisabled.selector);
         nft.approve(spender, id);
 
         assertEq(nft.getApproved(id), address(0));
@@ -467,7 +468,7 @@ contract InvoiceNFTTest is Test {
 
     function test_setApprovalForAll_AlwaysReverts(address caller, address operator_, bool approved) public {
         vm.prank(caller);
-        vm.expectRevert(InvoiceNFT.ApprovalsDisabled.selector);
+        vm.expectRevert(NonTransferable.ApprovalsDisabled.selector);
         nft.setApprovalForAll(operator_, approved);
 
         assertFalse(nft.isApprovedForAll(caller, operator_));

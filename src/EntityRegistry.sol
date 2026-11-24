@@ -23,6 +23,10 @@ contract EntityRegistry is IEntityRegistry, AccessControl {
 
     error NotLinked(address wallet);
 
+    error UnverifiedParty(address wallet);
+    
+    error SameEntity(address w1, address w2);
+
     event WalletLinked(address indexed wallet, bytes32 indexed entityId);
 
     event WalletUnlinked(address indexed wallet, bytes32 indexed entityId);
@@ -51,5 +55,18 @@ contract EntityRegistry is IEntityRegistry, AccessControl {
 
         delete entityOf[wallet];
         emit WalletUnlinked(wallet, current);
+    }
+
+    // Reverts if the wallet is not registered to an entity.
+    function checkAddress(address wallet) external view override {
+        bytes32 current = entityOf[wallet];
+        if (current == bytes32(0)) revert UnverifiedParty(wallet);
+    }
+
+    // Reverts if the wallets are registered to the same entity.
+    function checkSame(address w1, address w2) external view override{
+        bytes32 e1 = entityOf[w1];
+        bytes32 e2 = entityOf[w2];
+        if (e1 != bytes32(0) && e2 != bytes32(0) && e1 == e2) revert SameEntity(w1, w2);
     }
 }
