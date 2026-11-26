@@ -8,36 +8,42 @@ import { ERC721URIStorage } from "@openzeppelin/contracts/token/ERC721/extension
 import { IEntityRegistry } from "./interfaces/IEntityRegistry.sol";
 
 abstract contract NonTransferable is ERC721URIStorage {
-    // id 0 reserved for non existent tokens.
     uint256 internal _nextTokenId = 1;
 
-    // Source of truth for which legal entity a wallet belongs to. Fixed at deployment.
     IEntityRegistry public immutable entities;
 
-    error ApprovalsDisabled();
+    // bytes32(0) represents the platform / registry contract
+    mapping(uint256 => bytes32) internal _entityOwners;
+    mapping(bytes32 => uint256) internal _entityBalances;
 
+    error ApprovalsDisabled();
     error UserTransferDisabled();
+    error IncorrectEntityOwner(bytes32 expected, bytes32 actual);
 
     constructor(IEntityRegistry entities_, string memory name, string memory symbol) ERC721(name, symbol) {
         if (address(entities_) == address(0)) revert ZeroAddress();
         entities = entities_;
     }
 
-    // This function blocks public transfers (transferFrom/safeTransferFrom) by checking if auth is non-zero and reverting
-    function _update(address to, uint256 tokenId, address auth) virtual internal override returns (address) {
+    function entityOwnerOf(uint256 tokenId) public view returns (bytes32) {
+        _requireOwned(tokenId);
+        return _entityOwners[tokenId];
+    }
+
+    function _update(address to, uint256 tokenId, address auth) internal virtual override returns (address) {
         if (auth != address(0)) revert UserTransferDisabled();
         return super._update(to, tokenId, auth);
     }
 
-    // Registry-only move; auth = address(0) skips the approval check
-    function move(address from, address to, uint256 tokenId) virtual public {
-        if (to == address(0)) revert ERC721InvalidReceiver(address(0));
+    function move(bytes32 from, bytes32 to, uint256 tokenId) public virtual {
+        _requireOwned(tokenId);
 
-        address current = _ownerOf(tokenId);
-        if (current == address(0)) revert ERC721NonexistentToken(tokenId);
-        if (current != from) revert ERC721IncorrectOwner(from, tokenId, current);
+        bytes32 current = _entityOwners[tokenId];
+        if (current != from) revert IncorrectEntityOwner(from, current);
 
-        _update(to, tokenId, address(0));
+        _entityOwners[tokenId] = to;
+        _entityBalances[from] -= 1;
+        _entityBalances[to] += 1;
     }
 
     function approve(address, uint256) public pure override(ERC721, IERC721) {

@@ -9,49 +9,50 @@ import { IEntityRegistry } from "./interfaces/IEntityRegistry.sol";
 import { NonTransferable } from "./NonTransferable.sol";
 import { AccessControl } from "@openzeppelin/contracts/access/AccessControl.sol";
 
-
 contract InvoiceNFT is NonTransferable, AccessControl {
-
-    bytes32 public constant MINTER_ROLE  = keccak256("MINTER_ROLE");
-
+    bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE");
     bytes32 public constant UPDATER_ROLE = keccak256("UPDATER_ROLE");
 
-    // Maps invoice key (seller entity, buyer entity, invoice number) to token id to guarantee invoice uniqueness.
     mapping(bytes32 => uint256) private keys;
-
     mapping(uint256 => Invoice) private invoices;
 
     error DuplicateInvoice(bytes32 key, uint256 existingTokenId);
-
     error NoSuchInvoice(bytes32 key);
 
     event StatusChanged(uint256 indexed tokenId, Status oldStatus, Status newStatus);
 
     constructor(IEntityRegistry entities_) NonTransferable(entities_, "Invoice NFT", "INV") {
-        _grantRole(DEFAULT_ADMIN_ROLE, msg.sender);   // the registry, as deployer
+        _grantRole(DEFAULT_ADMIN_ROLE, msg.sender);
         _grantRole(MINTER_ROLE, msg.sender);
         _grantRole(UPDATER_ROLE, msg.sender);
     }
 
-    // We are assuming that the Invoice registry already checks if the invoice is valid.
-    function mint(Invoice calldata invoice, string calldata uri) external onlyRole(MINTER_ROLE) returns (uint256 tokenId) {
-        entities.checkAddress(invoice.seller);
-        entities.checkAddress(invoice.buyer);
-        entities.checkSame(invoice.seller, invoice.buyer);
+    function mint(address seller, address buyer, uint64 dueDate, uint96 value, string calldata invoiceNumber, string calldata uri) external onlyRole(MINTER_ROLE) returns (uint256 tokenId) {
+        entities.checkAddress(seller);
+        entities.checkAddress(buyer);
+        entities.checkSame(seller, buyer);
 
-        bytes32 key = getKey(entities.entityOf(invoice.seller), entities.entityOf(invoice.seller), invoice.invoiceNumber);
+        bytes32 sEntity = entities.entityOf(seller);
+        bytes32 bEntity = entities.entityOf(buyer);
+
+        bytes32 key = getKey(sEntity, bEntity, invoiceNumber);
         uint256 id = keys[key];
         if (id != 0) revert DuplicateInvoice(key, id);
 
         tokenId = _nextTokenId++;
         keys[key] = tokenId;
-        invoices[tokenId] = invoice;
-        invoices[tokenId].status = Status.PENDING;
+        invoices[tokenId] = Invoice(sEntity, bEntity, dueDate, value, Status.PENDING, invoiceNumber);
+
+        // Minted to platform/registry entity (bytes32(0))
+        _entityOwners[tokenId] = bytes32(0);
+        _entityBalances[bytes32(0)] += 1;
         _mint(msg.sender, tokenId);
         _setTokenURI(tokenId, uri);
     }
 
-    function move(address from, address to, uint256 tokenId) virtual public override onlyRole(UPDATER_ROLE) { super.move(from, to, tokenId); }
+    function move(bytes32 from, bytes32 to, uint256 tokenId) public virtual override onlyRole(UPDATER_ROLE) {
+        super.move(from, to, tokenId);
+    }
 
     function setStatus(uint256 tokenId, Status status) external onlyRole(UPDATER_ROLE) {
         _requireOwned(tokenId);

@@ -9,4 +9,5 @@ interface IEntityRegistry {
 
     function checkSame(address w1, address w2) external view;
 
+    function getAddress(bytes32 entityId) external view returns (address);
 }
