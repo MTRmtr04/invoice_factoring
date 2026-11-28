@@ -1,13 +1,11 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.38;
 
-import { ERC721 } from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
-import { IERC721 } from "@openzeppelin/contracts/interfaces/IERC721.sol";
 import { ERC721URIStorage } from "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
-import { Invoice, Status, getKey, ZeroAddress } from "./InvoiceTypes.sol";
+import { AccessControl } from "@openzeppelin/contracts/access/AccessControl.sol";
+import { Invoice, Status, getKey, OWNER_ENTITY } from "./InvoiceTypes.sol";
 import { IEntityRegistry } from "./interfaces/IEntityRegistry.sol";
 import { NonTransferable } from "./NonTransferable.sol";
-import { AccessControl } from "@openzeppelin/contracts/access/AccessControl.sol";
 
 contract InvoiceNFT is NonTransferable, AccessControl {
     bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE");
@@ -43,15 +41,14 @@ contract InvoiceNFT is NonTransferable, AccessControl {
         keys[key] = tokenId;
         invoices[tokenId] = Invoice(sEntity, bEntity, dueDate, value, Status.PENDING, invoiceNumber);
 
-        // Minted to platform/registry entity (bytes32(0))
-        _entityOwners[tokenId] = bytes32(0);
-        _entityBalances[bytes32(0)] += 1;
+        // Minted to the platform entity
+        _entityOwners[tokenId] = OWNER_ENTITY;
         _mint(msg.sender, tokenId);
         _setTokenURI(tokenId, uri);
     }
 
-    function move(bytes32 from, bytes32 to, uint256 tokenId) public virtual override onlyRole(UPDATER_ROLE) {
-        super.move(from, to, tokenId);
+    function move(bytes32 from, bytes32 to, uint256 tokenId) external onlyRole(UPDATER_ROLE) {
+        _move(from, to, tokenId);
     }
 
     function setStatus(uint256 tokenId, Status status) external onlyRole(UPDATER_ROLE) {
@@ -71,9 +68,13 @@ contract InvoiceNFT is NonTransferable, AccessControl {
     }
 
     function getDataByKey(bytes32 key) external view returns (Invoice memory) {
-        uint256 tokenId = keys[key];
+        return invoices[tokenIdByKey(key)];
+    }
+
+    /// @notice Token id of the invoice with this uniqueness key. Reverts if there is none.
+    function tokenIdByKey(bytes32 key) public view returns (uint256 tokenId) {
+        tokenId = keys[key];
         if (tokenId == 0) revert NoSuchInvoice(key);
-        return invoices[tokenId];
     }
 
     function supportsInterface(bytes4 interfaceId) public view virtual override(ERC721URIStorage, AccessControl) returns (bool) {

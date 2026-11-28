@@ -3,10 +3,10 @@ pragma solidity ^0.8.38;
 
 import { AccessControl } from "@openzeppelin/contracts/access/AccessControl.sol";
 import { IEntityRegistry } from "./interfaces/IEntityRegistry.sol";
-import { ZeroAddress, SELLER_ROLE, BUYER_ROLE, FINANCIER_ROLE } from "./InvoiceTypes.sol";
+import { ZeroAddress, SELLER_ROLE, BUYER_ROLE, FINANCIER_ROLE, OWNER_ENTITY } from "./InvoiceTypes.sol";
 import { EnumerableSet } from "@openzeppelin/contracts/utils/structs/EnumerableSet.sol";
 
-// Entity bytes32(0) is reserved for the platform.
+// bytes32(0) means "no entity" (unlinked wallet). OWNER_ENTITY (~bytes32(0)) is reserved for the platform.
 contract EntityRegistry is IEntityRegistry, AccessControl {
     using EnumerableSet for EnumerableSet.AddressSet;
 
@@ -21,6 +21,7 @@ contract EntityRegistry is IEntityRegistry, AccessControl {
     mapping(bytes32 => mapping(bytes32 => bool)) private _entityRoles;
 
     error EmptyEntity();
+    error ReservedEntity();
     error AlreadyLinked(address wallet, bytes32 currentEntity);
     error NotLinked(address wallet);
     error UnknownRole(bytes32 role);
@@ -28,6 +29,7 @@ contract EntityRegistry is IEntityRegistry, AccessControl {
     error SameEntity(address w1, address w2);
     error MissingRole(bytes32 role, address wallet);
     error CannotUnlinkLastAddress();
+    error UnknownEntity(bytes32 entityId);
 
     event WalletLinked(address indexed wallet, bytes32 indexed entityId);
     event WalletUnlinked(address indexed wallet, bytes32 indexed entityId);
@@ -41,6 +43,13 @@ contract EntityRegistry is IEntityRegistry, AccessControl {
 
     modifier nonEmptyEntity(bytes32 entity) {
         if (entity == bytes32(0)) revert EmptyEntity();
+        _;
+    }
+
+    /// @dev OWNER_ENTITY is the platform. It may be linked to wallets (the InvoiceRegistry itself) but must never
+    ///      hold a party role, so the platform can never act as seller, buyer or financier.
+    modifier notOwnerEntity(bytes32 entity) {
+        if (entity == OWNER_ENTITY) revert ReservedEntity();
         _;
     }
 
@@ -73,14 +82,14 @@ contract EntityRegistry is IEntityRegistry, AccessControl {
         emit WalletUnlinked(wallet, current);
     }
 
-    function grantEntityRole(bytes32 entityId, bytes32 role) external onlyRole(OPERATOR_ROLE) nonEmptyEntity(entityId) requireKnownRole(role) {
+    function grantEntityRole(bytes32 entityId, bytes32 role) external onlyRole(OPERATOR_ROLE) nonEmptyEntity(entityId) notOwnerEntity(entityId) requireKnownRole(role) {
         if (!_entityRoles[entityId][role]) {
             _entityRoles[entityId][role] = true;
             emit EntityRoleGranted(entityId, role);
         }
     }
 
-    function revokeEntityRole(bytes32 entityId, bytes32 role) external onlyRole(OPERATOR_ROLE) requireKnownRole(role) {
+    function revokeEntityRole(bytes32 entityId, bytes32 role) external onlyRole(OPERATOR_ROLE) nonEmptyEntity(entityId) notOwnerEntity(entityId) requireKnownRole(role) {
         if (_entityRoles[entityId][role]) {
             _entityRoles[entityId][role] = false;
             emit EntityRoleRevoked(entityId, role);
@@ -109,7 +118,14 @@ contract EntityRegistry is IEntityRegistry, AccessControl {
         if (e1 != bytes32(0) && e2 != bytes32(0) && e1 == e2) revert SameEntity(w1, w2);
     }
 
-    function getAddress(bytes32 entityId) external view onlyRole(OPERATOR_ROLE) nonEmptyEntity(entityId) returns (address) {
-        return addresses[entityId].pos(0);
+    /// @notice One of the wallets of the entity. NOTE: which wallet is returned can change after `unlink`
+    ///         (EnumerableSet swaps the last element into the removed slot); use `getAddresses` for the full list.
+    function getAddress(bytes32 entityId) external view nonEmptyEntity(entityId) returns (address) {
+        if (addresses[entityId].length() == 0) revert UnknownEntity(entityId);
+        return addresses[entityId].at(0);
+    }
+
+    function getAddresses(bytes32 entityId) external view nonEmptyEntity(entityId) returns (address[] memory) {
+        return addresses[entityId].values();
     }
 }

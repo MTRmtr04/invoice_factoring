@@ -33,9 +33,9 @@ bytes32 constant BUYER_ROLE = keccak256("BUYER_ROLE");
 bytes32 constant SELLER_ROLE = keccak256("SELLER_ROLE");
 bytes32 constant FINANCIER_ROLE = keccak256("FINANCIER_ROLE");
 
-// Percentage denotinator
-uint256 constant DENOMINATOR = 100;
+bytes32 constant OWNER_ENTITY = ~bytes32(0);
 
-function calcPercentage(uint256 amount, uint256 percentage) pure returns (uint256 value) {
-    value = (amount * percentage) / DENOMINATOR;
+
+function calcPercentage(uint256 amount, uint256 percentage, uint256 denominator) pure returns (uint256 value) {
+    value = (amount * percentage) / denominator;
 }
