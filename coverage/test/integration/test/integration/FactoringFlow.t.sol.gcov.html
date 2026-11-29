@@ -1,0 +1,748 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - lcov.info - test/integration/test/integration/FactoringFlow.t.sol</title>
+  <link rel="stylesheet" type="text/css" href="../../../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../../../index.html">top level</a> - <a href="index.html">test/integration/test/integration</a> - FactoringFlow.t.sol<span style="font-size: 80%;"> (source / <a href="FactoringFlow.t.sol.func-c.html">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">lcov.info</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">97.6&nbsp;%</td>
+            <td class="headerCovTableEntry">85</td>
+            <td class="headerCovTableEntry">83</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-11-29 15:12:27</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">90.9&nbsp;%</td>
+            <td class="headerCovTableEntry">11</td>
+            <td class="headerCovTableEntry">10</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="headerItem">Branches:</td>
+            <td class="headerCovTableEntryHi">-</td>
+            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry">0</td>
+          </tr>
+                  <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 :             : // SPDX-License-Identifier: MIT</span>
+<span id="L2"><span class="lineNum">       2</span>                 :             : pragma solidity ^0.8.38;</span>
+<span id="L3"><span class="lineNum">       3</span>                 :             : </span>
+<span id="L4"><span class="lineNum">       4</span>                 :             : import { Test, console } from &quot;forge-std/Test.sol&quot;;</span>
+<span id="L5"><span class="lineNum">       5</span>                 :             : import { StdInvariant } from &quot;forge-std/StdInvariant.sol&quot;;</span>
+<span id="L6"><span class="lineNum">       6</span>                 :             : import { IAccessControl } from &quot;@openzeppelin/contracts/access/IAccessControl.sol&quot;;</span>
+<span id="L7"><span class="lineNum">       7</span>                 :             : import { IERC20 } from &quot;@openzeppelin/contracts/token/ERC20/IERC20.sol&quot;;</span>
+<span id="L8"><span class="lineNum">       8</span>                 :             : import { BaseTest } from &quot;../utils/BaseTest.sol&quot;;</span>
+<span id="L9"><span class="lineNum">       9</span>                 :             : import { MockERC20 } from &quot;../mocks/MockERC20.sol&quot;;</span>
+<span id="L10"><span class="lineNum">      10</span>                 :             : import { DeployScript } from &quot;../../script/Deploy.s.sol&quot;;</span>
+<span id="L11"><span class="lineNum">      11</span>                 :             : import { EntityRegistry } from &quot;../../src/EntityRegistry.sol&quot;;</span>
+<span id="L12"><span class="lineNum">      12</span>                 :             : import { InvoiceNFT } from &quot;../../src/InvoiceNFT.sol&quot;;</span>
+<span id="L13"><span class="lineNum">      13</span>                 :             : import { FactoringPoolNFT } from &quot;../../src/FactoringPoolNFT.sol&quot;;</span>
+<span id="L14"><span class="lineNum">      14</span>                 :             : import { InvoiceRegistry } from &quot;../../src/InvoiceRegistry.sol&quot;;</span>
+<span id="L15"><span class="lineNum">      15</span>                 :             : import { NonTransferable } from &quot;../../src/NonTransferable.sol&quot;;</span>
+<span id="L16"><span class="lineNum">      16</span>                 :             : import { Invoice, Pool, Status, WrongStatus, SELLER_ROLE, BUYER_ROLE, FINANCIER_ROLE, getKey, OWNER_ENTITY } from &quot;../../src/InvoiceTypes.sol&quot;;</span>
+<span id="L17"><span class="lineNum">      17</span>                 :             : </span>
+<span id="L18"><span class="lineNum">      18</span>                 :             : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :             : contract DeploymentIntegrationTest is Test {</span>
+<span id="L20"><span class="lineNum">      20</span>                 :             :     uint256 internal constant DEPLOYER_KEY = 0xA11CE;</span>
+<span id="L21"><span class="lineNum">      21</span>                 :             :     address internal deployer;</span>
+<span id="L22"><span class="lineNum">      22</span>                 :             : </span>
+<span id="L23"><span class="lineNum">      23</span>                 :             :     EntityRegistry internal entities;</span>
+<span id="L24"><span class="lineNum">      24</span>                 :             :     InvoiceNFT internal inft;</span>
+<span id="L25"><span class="lineNum">      25</span>                 :             :     FactoringPoolNFT internal pnft;</span>
+<span id="L26"><span class="lineNum">      26</span>                 :             :     InvoiceRegistry internal reg;</span>
+<span id="L27"><span class="lineNum">      27</span>                 :             :     MockERC20 internal token;</span>
+<span id="L28"><span class="lineNum">      28</span>                 :             : </span>
+<span id="L29"><span class="lineNum">      29</span>                 :             :     function setUp() public {</span>
+<span id="L30"><span class="lineNum">      30</span>                 :             :         deployer = vm.addr(DEPLOYER_KEY);</span>
+<span id="L31"><span class="lineNum">      31</span>                 :             :         token = new MockERC20();</span>
+<span id="L32"><span class="lineNum">      32</span>                 :             :         vm.setEnv(&quot;PRIVATE_KEY&quot;, vm.toString(DEPLOYER_KEY));</span>
+<span id="L33"><span class="lineNum">      33</span>                 :             :         vm.setEnv(&quot;PAYMENT_TOKEN&quot;, vm.toString(address(token)));</span>
+<span id="L34"><span class="lineNum">      34</span>                 :             :         (entities, inft, pnft, reg) = new DeployScript().run();</span>
+<span id="L35"><span class="lineNum">      35</span>                 :             :     }</span>
+<span id="L36"><span class="lineNum">      36</span>                 :             : </span>
+<span id="L37"><span class="lineNum">      37</span>                 :             :     function test_deploy_wiresAllContractsTogether() public view {</span>
+<span id="L38"><span class="lineNum">      38</span>                 :             :         assertEq(address(reg.entities()), address(entities));</span>
+<span id="L39"><span class="lineNum">      39</span>                 :             :         assertEq(address(reg.inft()), address(inft));</span>
+<span id="L40"><span class="lineNum">      40</span>                 :             :         assertEq(address(reg.pnft()), address(pnft));</span>
+<span id="L41"><span class="lineNum">      41</span>                 :             :         assertEq(address(reg.paymentToken()), address(token));</span>
+<span id="L42"><span class="lineNum">      42</span>                 :             :         assertEq(address(inft.entities()), address(entities));</span>
+<span id="L43"><span class="lineNum">      43</span>                 :             :         assertEq(address(pnft.entities()), address(entities));</span>
+<span id="L44"><span class="lineNum">      44</span>                 :             :         assertEq(address(pnft.invoices()), address(inft));</span>
+<span id="L45"><span class="lineNum">      45</span>                 :             :     }</span>
+<span id="L46"><span class="lineNum">      46</span>                 :             : </span>
+<span id="L47"><span class="lineNum">      47</span>                 :             :     function test_deploy_registryIsTheWalletOfThePlatformEntity() public view {</span>
+<span id="L48"><span class="lineNum">      48</span>                 :             :         assertEq(entities.entityOf(address(reg)), OWNER_ENTITY);</span>
+<span id="L49"><span class="lineNum">      49</span>                 :             :         assertEq(entities.getAddress(OWNER_ENTITY), address(reg));</span>
+<span id="L50"><span class="lineNum">      50</span>                 :             :         assertFalse(entities.entityHasRole(OWNER_ENTITY, SELLER_ROLE));</span>
+<span id="L51"><span class="lineNum">      51</span>                 :             :         assertFalse(entities.entityHasRole(OWNER_ENTITY, BUYER_ROLE));</span>
+<span id="L52"><span class="lineNum">      52</span>                 :             :         assertFalse(entities.entityHasRole(OWNER_ENTITY, FINANCIER_ROLE));</span>
+<span id="L53"><span class="lineNum">      53</span>                 :             :     }</span>
+<span id="L54"><span class="lineNum">      54</span>                 :             : </span>
+<span id="L55"><span class="lineNum">      55</span>                 :             :     function test_deploy_registryAndPoolHaveExactlyTheRolesTheyNeed() public view {</span>
+<span id="L56"><span class="lineNum">      56</span>                 :             :         assertTrue(inft.hasRole(inft.MINTER_ROLE(), address(reg)));</span>
+<span id="L57"><span class="lineNum">      57</span>                 :             :         assertTrue(inft.hasRole(inft.UPDATER_ROLE(), address(reg)));</span>
+<span id="L58"><span class="lineNum">      58</span>                 :             :         assertTrue(inft.hasRole(inft.UPDATER_ROLE(), address(pnft)));</span>
+<span id="L59"><span class="lineNum">      59</span>                 :             :         assertFalse(inft.hasRole(inft.MINTER_ROLE(), address(pnft)));</span>
+<span id="L60"><span class="lineNum">      60</span>                 :             :         assertEq(pnft.owner(), address(reg));</span>
+<span id="L61"><span class="lineNum">      61</span>                 :             :     }</span>
+<span id="L62"><span class="lineNum">      62</span>                 :             : </span>
+<span id="L63"><span class="lineNum">      63</span>                 :             :     function test_deploy_deployerKeepsNoOperationalPowerOverInvoices() public view {</span>
+<span id="L64"><span class="lineNum">      64</span>                 :             :         assertFalse(inft.hasRole(inft.MINTER_ROLE(), deployer));</span>
+<span id="L65"><span class="lineNum">      65</span>                 :             :         assertFalse(inft.hasRole(inft.UPDATER_ROLE(), deployer));</span>
+<span id="L66"><span class="lineNum">      66</span>                 :             : </span>
+<span id="L67"><span class="lineNum">      67</span>                 :             :         assertTrue(reg.hasRole(reg.OWNER_ROLE(), deployer));</span>
+<span id="L68"><span class="lineNum">      68</span>                 :             :         assertTrue(entities.hasRole(entities.OPERATOR_ROLE(), deployer));</span>
+<span id="L69"><span class="lineNum">      69</span>                 :             :         assertTrue(inft.hasRole(inft.DEFAULT_ADMIN_ROLE(), deployer));</span>
+<span id="L70"><span class="lineNum">      70</span>                 :             :     }</span>
+<span id="L71"><span class="lineNum">      71</span>                 :             : </span>
+<span id="L72"><span class="lineNum">      72</span>                 :             :     function test_deploy_deployerCannotMintOrRewriteInvoices() public {</span>
+<span id="L73"><span class="lineNum">      73</span>                 :             :         bytes32 minter = inft.MINTER_ROLE();</span>
+<span id="L74"><span class="lineNum">      74</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, deployer, minter));</span>
+<span id="L75"><span class="lineNum">      75</span>                 :             :         vm.prank(deployer);</span>
+<span id="L76"><span class="lineNum">      76</span>                 :             :         inft.mint(address(1), address(2), 1, 1, &quot;x&quot;, &quot;y&quot;);</span>
+<span id="L77"><span class="lineNum">      77</span>                 :             : </span>
+<span id="L78"><span class="lineNum">      78</span>                 :             :         bytes32 updater = inft.UPDATER_ROLE();</span>
+<span id="L79"><span class="lineNum">      79</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(IAccessControl.AccessControlUnauthorizedAccount.selector, deployer, updater));</span>
+<span id="L80"><span class="lineNum">      80</span>                 :             :         vm.prank(deployer);</span>
+<span id="L81"><span class="lineNum">      81</span>                 :             :         inft.setStatus(1, Status.SETTLED);</span>
+<span id="L82"><span class="lineNum">      82</span>                 :             :     }</span>
+<span id="L83"><span class="lineNum">      83</span>                 :             : </span>
+<span id="L84"><span class="lineNum">      84</span>                 :             :     function test_deploy_systemWorksEndToEnd() public {</span>
+<span id="L85"><span class="lineNum">      85</span>                 :             :         address s = makeAddr(&quot;s&quot;);</span>
+<span id="L86"><span class="lineNum">      86</span>                 :             :         address b = makeAddr(&quot;b&quot;);</span>
+<span id="L87"><span class="lineNum">      87</span>                 :             :         address f = makeAddr(&quot;f&quot;);</span>
+<span id="L88"><span class="lineNum">      88</span>                 :             :         vm.startPrank(deployer);</span>
+<span id="L89"><span class="lineNum">      89</span>                 :             :         entities.link(s, keccak256(&quot;S&quot;));</span>
+<span id="L90"><span class="lineNum">      90</span>                 :             :         entities.link(b, keccak256(&quot;B&quot;));</span>
+<span id="L91"><span class="lineNum">      91</span>                 :             :         entities.link(f, keccak256(&quot;F&quot;));</span>
+<span id="L92"><span class="lineNum">      92</span>                 :             :         entities.grantEntityRole(keccak256(&quot;S&quot;), SELLER_ROLE);</span>
+<span id="L93"><span class="lineNum">      93</span>                 :             :         entities.grantEntityRole(keccak256(&quot;B&quot;), BUYER_ROLE);</span>
+<span id="L94"><span class="lineNum">      94</span>                 :             :         entities.grantEntityRole(keccak256(&quot;F&quot;), FINANCIER_ROLE);</span>
+<span id="L95"><span class="lineNum">      95</span>                 :             :         vm.stopPrank();</span>
+<span id="L96"><span class="lineNum">      96</span>                 :             : </span>
+<span id="L97"><span class="lineNum">      97</span>                 :             :         vm.prank(s);</span>
+<span id="L98"><span class="lineNum">      98</span>                 :             :         uint256 id = reg.tokeniseInvoice(b, 100e18, uint64(block.timestamp + 1 days), &quot;N1&quot;, &quot;ipfs://1&quot;);</span>
+<span id="L99"><span class="lineNum">      99</span>                 :             :         vm.prank(b);</span>
+<span id="L100"><span class="lineNum">     100</span>                 :             :         reg.confirmInvoice(id);</span>
+<span id="L101"><span class="lineNum">     101</span>                 :             :         assertEq(uint8(inft.getStatus(id)), uint8(Status.CONFIRMED));</span>
+<span id="L102"><span class="lineNum">     102</span>                 :             :     }</span>
+<span id="L103"><span class="lineNum">     103</span>                 :             : }</span>
+<span id="L104"><span class="lineNum">     104</span>                 :             : </span>
+<span id="L105"><span class="lineNum">     105</span>                 :             : contract FactoringFlowIntegrationTest is BaseTest {</span>
+<span id="L106"><span class="lineNum">     106</span>                 :             : </span>
+<span id="L107"><span class="lineNum">     107</span>                 :             :     function test_fullLifecycle_singleInvoice() public {</span>
+<span id="L108"><span class="lineNum">     108</span>                 :             :         // 1. seller tokenises</span>
+<span id="L109"><span class="lineNum">     109</span>                 :             :         uint256 id = _tokenise(seller, buyer, VALUE, due, &quot;INV-001&quot;);</span>
+<span id="L110"><span class="lineNum">     110</span>                 :             :         assertEq(uint8(_status(id)), uint8(Status.PENDING));</span>
+<span id="L111"><span class="lineNum">     111</span>                 :             :         assertEq(inft.entityOwnerOf(id), OWNER_ENTITY);</span>
+<span id="L112"><span class="lineNum">     112</span>                 :             : </span>
+<span id="L113"><span class="lineNum">     113</span>                 :             :         // 2. buyer confirms -&gt; NFT belongs to the seller entity</span>
+<span id="L114"><span class="lineNum">     114</span>                 :             :         vm.prank(buyer);</span>
+<span id="L115"><span class="lineNum">     115</span>                 :             :         reg.confirmInvoice(id);</span>
+<span id="L116"><span class="lineNum">     116</span>                 :             :         assertEq(uint8(_status(id)), uint8(Status.CONFIRMED));</span>
+<span id="L117"><span class="lineNum">     117</span>                 :             :         assertEq(inft.entityOwnerOf(id), SELLER_ENT);</span>
+<span id="L118"><span class="lineNum">     118</span>                 :             : </span>
+<span id="L119"><span class="lineNum">     119</span>                 :             :         // 3. financier pools it</span>
+<span id="L120"><span class="lineNum">     120</span>                 :             :         uint256 poolId = _pool(financier, _ids(id));</span>
+<span id="L121"><span class="lineNum">     121</span>                 :             :         assertEq(uint8(_status(id)), uint8(Status.POOLED));</span>
+<span id="L122"><span class="lineNum">     122</span>                 :             :         assertEq(pnft.entityOwnerOf(poolId), OWNER_ENTITY);</span>
+<span id="L123"><span class="lineNum">     123</span>                 :             :         assertEq(inft.entityOwnerOf(id), SELLER_ENT); // seller still owns the invoice until it is funded</span>
+<span id="L124"><span class="lineNum">     124</span>                 :             : </span>
+<span id="L125"><span class="lineNum">     125</span>                 :             :         // 4. financier deposits and funds -&gt; seller gets 90%, NFTs go to the financier</span>
+<span id="L126"><span class="lineNum">     126</span>                 :             :         _deposit(financier, 900e18);</span>
+<span id="L127"><span class="lineNum">     127</span>                 :             :         vm.prank(financier);</span>
+<span id="L128"><span class="lineNum">     128</span>                 :             :         reg.fundPool(poolId);</span>
+<span id="L129"><span class="lineNum">     129</span>                 :             :         assertEq(uint8(_status(id)), uint8(Status.FUNDED));</span>
+<span id="L130"><span class="lineNum">     130</span>                 :             :         assertEq(inft.entityOwnerOf(id), FIN_ENT);</span>
+<span id="L131"><span class="lineNum">     131</span>                 :             :         assertEq(pnft.entityOwnerOf(poolId), FIN_ENT);</span>
+<span id="L132"><span class="lineNum">     132</span>                 :             :         assertEq(reg.claimable(SELLER_ENT), 900e18);</span>
+<span id="L133"><span class="lineNum">     133</span>                 :             :         assertEq(reg.claimable(FIN_ENT), 0);</span>
+<span id="L134"><span class="lineNum">     134</span>                 :             : </span>
+<span id="L135"><span class="lineNum">     135</span>                 :             :         // 5. seller cashes out real tokens</span>
+<span id="L136"><span class="lineNum">     136</span>                 :             :         vm.prank(seller);</span>
+<span id="L137"><span class="lineNum">     137</span>                 :             :         reg.withdraw(900e18);</span>
+<span id="L138"><span class="lineNum">     138</span>                 :             :         assertEq(token.balanceOf(seller), 900e18);</span>
+<span id="L139"><span class="lineNum">     139</span>                 :             : </span>
+<span id="L140"><span class="lineNum">     140</span>                 :             :         // 6. buyer pays the full invoice at maturity</span>
+<span id="L141"><span class="lineNum">     141</span>                 :             :         vm.warp(due);</span>
+<span id="L142"><span class="lineNum">     142</span>                 :             :         _deposit(buyer, VALUE);</span>
+<span id="L143"><span class="lineNum">     143</span>                 :             :         vm.prank(buyer);</span>
+<span id="L144"><span class="lineNum">     144</span>                 :             :         reg.settleInvoice(id);</span>
+<span id="L145"><span class="lineNum">     145</span>                 :             :         assertEq(uint8(_status(id)), uint8(Status.SETTLED));</span>
+<span id="L146"><span class="lineNum">     146</span>                 :             :         assertEq(reg.claimable(FIN_ENT), 999e18);</span>
+<span id="L147"><span class="lineNum">     147</span>                 :             :         assertEq(reg.claimable(OWNER_ENTITY), 1e18);</span>
+<span id="L148"><span class="lineNum">     148</span>                 :             : </span>
+<span id="L149"><span class="lineNum">     149</span>                 :             :         // 7. financier and platform withdraw</span>
+<span id="L150"><span class="lineNum">     150</span>                 :             :         vm.prank(financier);</span>
+<span id="L151"><span class="lineNum">     151</span>                 :             :         reg.withdraw(999e18);</span>
+<span id="L152"><span class="lineNum">     152</span>                 :             :         reg.withdraw(1e18); // this contract is the platform owner</span>
+<span id="L153"><span class="lineNum">     153</span>                 :             :         assertEq(token.balanceOf(financier), 999e18);</span>
+<span id="L154"><span class="lineNum">     154</span>                 :             :         assertEq(token.balanceOf(address(this)), 1e18);</span>
+<span id="L155"><span class="lineNum">     155</span>                 :             : </span>
+<span id="L156"><span class="lineNum">     156</span>                 :             :         // everyone is paid out, nothing is left in the registry</span>
+<span id="L157"><span class="lineNum">     157</span>                 :             :         assertEq(token.balanceOf(address(reg)), 0);</span>
+<span id="L158"><span class="lineNum">     158</span>                 :             :         assertEq(token.balanceOf(seller) + token.balanceOf(financier) + token.balanceOf(address(this)), 1_900e18);</span>
+<span id="L159"><span class="lineNum">     159</span>                 :             :         _assertSolvent();</span>
+<span id="L160"><span class="lineNum">     160</span>                 :             :     }</span>
+<span id="L161"><span class="lineNum">     161</span>                 :             : </span>
+<span id="L162"><span class="lineNum">     162</span>                 :             :     function test_pool_withInvoicesFromDifferentBuyers() public {</span>
+<span id="L163"><span class="lineNum">     163</span>                 :             :         uint256 a = _confirmed(seller, buyer, VALUE, due, &quot;A&quot;);</span>
+<span id="L164"><span class="lineNum">     164</span>                 :             :         uint256 b = _confirmed(seller, buyer2, 500e18, due, &quot;B&quot;);</span>
+<span id="L165"><span class="lineNum">     165</span>                 :             : </span>
+<span id="L166"><span class="lineNum">     166</span>                 :             :         uint256 poolId = _pool(financier, _ids(a, b));</span>
+<span id="L167"><span class="lineNum">     167</span>                 :             :         _deposit(financier, 1_350e18); // 900 + 450</span>
+<span id="L168"><span class="lineNum">     168</span>                 :             :         vm.prank(financier);</span>
+<span id="L169"><span class="lineNum">     169</span>                 :             :         reg.fundPool(poolId);</span>
+<span id="L170"><span class="lineNum">     170</span>                 :             : </span>
+<span id="L171"><span class="lineNum">     171</span>                 :             :         assertEq(reg.claimable(SELLER_ENT), 1_350e18);</span>
+<span id="L172"><span class="lineNum">     172</span>                 :             :         assertEq(inft.entityOwnerOf(a), FIN_ENT);</span>
+<span id="L173"><span class="lineNum">     173</span>                 :             :         assertEq(inft.entityOwnerOf(b), FIN_ENT);</span>
+<span id="L174"><span class="lineNum">     174</span>                 :             : </span>
+<span id="L175"><span class="lineNum">     175</span>                 :             :         // buyers settle independently</span>
+<span id="L176"><span class="lineNum">     176</span>                 :             :         _deposit(buyer, 1_000e18);</span>
+<span id="L177"><span class="lineNum">     177</span>                 :             :         _deposit(buyer2, 500e18);</span>
+<span id="L178"><span class="lineNum">     178</span>                 :             :         vm.prank(buyer);</span>
+<span id="L179"><span class="lineNum">     179</span>                 :             :         reg.settleInvoice(a);</span>
+<span id="L180"><span class="lineNum">     180</span>                 :             :         assertEq(uint8(_status(a)), uint8(Status.SETTLED));</span>
+<span id="L181"><span class="lineNum">     181</span>                 :             :         assertEq(uint8(_status(b)), uint8(Status.FUNDED));</span>
+<span id="L182"><span class="lineNum">     182</span>                 :             :         vm.prank(buyer2);</span>
+<span id="L183"><span class="lineNum">     183</span>                 :             :         reg.settleInvoice(b);</span>
+<span id="L184"><span class="lineNum">     184</span>                 :             : </span>
+<span id="L185"><span class="lineNum">     185</span>                 :             :         assertEq(reg.claimable(OWNER_ENTITY), 1.5e18);</span>
+<span id="L186"><span class="lineNum">     186</span>                 :             :         assertEq(reg.claimable(FIN_ENT), 1_500e18 - 1.5e18);</span>
+<span id="L187"><span class="lineNum">     187</span>                 :             :         _assertSolvent();</span>
+<span id="L188"><span class="lineNum">     188</span>                 :             :     }</span>
+<span id="L189"><span class="lineNum">     189</span>                 :             : </span>
+<span id="L190"><span class="lineNum">     190</span>                 :             :     function test_pool_withFiveInvoicesIsTheMaximum() public {</span>
+<span id="L191"><span class="lineNum">     191</span>                 :             :         uint256[] memory ids = new uint256[](5);</span>
+<span id="L192"><span class="lineNum">     192</span>                 :             :         for (uint256 i = 0; i &lt; 5; i++) ids[i] = _confirmed(vm.toString(i));</span>
+<span id="L193"><span class="lineNum">     193</span>                 :             :         uint256 poolId = _pool(financier, ids);</span>
+<span id="L194"><span class="lineNum">     194</span>                 :             :         _deposit(financier, 5 * 900e18);</span>
+<span id="L195"><span class="lineNum">     195</span>                 :             :         vm.prank(financier);</span>
+<span id="L196"><span class="lineNum">     196</span>                 :             :         reg.fundPool(poolId);</span>
+<span id="L197"><span class="lineNum">     197</span>                 :             :         for (uint256 i = 0; i &lt; 5; i++) assertEq(uint8(_status(ids[i])), uint8(Status.FUNDED));</span>
+<span id="L198"><span class="lineNum">     198</span>                 :             :         assertEq(reg.claimable(SELLER_ENT), 4_500e18);</span>
+<span id="L199"><span class="lineNum">     199</span>                 :             :     }</span>
+<span id="L200"><span class="lineNum">     200</span>                 :             : </span>
+<span id="L201"><span class="lineNum">     201</span>                 :             :     function test_entityWithManyWallets_actsAsOneParty() public {</span>
+<span id="L202"><span class="lineNum">     202</span>                 :             :         // seller tokenises with wallet 1, withdraws with wallet 2</span>
+<span id="L203"><span class="lineNum">     203</span>                 :             :         uint256 id = _confirmed(&quot;INV-1&quot;);</span>
+<span id="L204"><span class="lineNum">     204</span>                 :             : </span>
+<span id="L205"><span class="lineNum">     205</span>                 :             :         uint256 poolId = _pool(financier, _ids(id));</span>
+<span id="L206"><span class="lineNum">     206</span>                 :             :         _deposit(financier, 900e18);</span>
+<span id="L207"><span class="lineNum">     207</span>                 :             :         vm.prank(financier);</span>
+<span id="L208"><span class="lineNum">     208</span>                 :             :         reg.fundPool(poolId);</span>
+<span id="L209"><span class="lineNum">     209</span>                 :             : </span>
+<span id="L210"><span class="lineNum">     210</span>                 :             :         vm.prank(sellerAlt);</span>
+<span id="L211"><span class="lineNum">     211</span>                 :             :         reg.withdraw(900e18);</span>
+<span id="L212"><span class="lineNum">     212</span>                 :             :         assertEq(token.balanceOf(sellerAlt), 900e18);</span>
+<span id="L213"><span class="lineNum">     213</span>                 :             : </span>
+<span id="L214"><span class="lineNum">     214</span>                 :             :         // the same number from the other wallet is still the same invoice</span>
+<span id="L215"><span class="lineNum">     215</span>                 :             :         bytes32 key = getKey(SELLER_ENT, BUYER_ENT, &quot;INV-1&quot;);</span>
+<span id="L216"><span class="lineNum">     216</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(InvoiceNFT.DuplicateInvoice.selector, key, id));</span>
+<span id="L217"><span class="lineNum">     217</span>                 :             :         vm.prank(sellerAlt);</span>
+<span id="L218"><span class="lineNum">     218</span>                 :             :         reg.tokeniseInvoice(buyer, VALUE, due, &quot;INV-1&quot;, URI);</span>
+<span id="L219"><span class="lineNum">     219</span>                 :             :     }</span>
+<span id="L220"><span class="lineNum">     220</span>                 :             : </span>
+<span id="L221"><span class="lineNum">     221</span>                 :             :     function test_walletRotation_newWalletInheritsEverything() public {</span>
+<span id="L222"><span class="lineNum">     222</span>                 :             :         uint256 id = _tokenise(seller, buyer, VALUE, due, &quot;INV-1&quot;);</span>
+<span id="L223"><span class="lineNum">     223</span>                 :             : </span>
+<span id="L224"><span class="lineNum">     224</span>                 :             :         // rotate the buyer's key: new wallet is linked, old one removed</span>
+<span id="L225"><span class="lineNum">     225</span>                 :             :         address buyerNew = makeAddr(&quot;buyerNew&quot;);</span>
+<span id="L226"><span class="lineNum">     226</span>                 :             :         entities.link(buyerNew, BUYER_ENT);</span>
+<span id="L227"><span class="lineNum">     227</span>                 :             :         entities.link(makeAddr(&quot;spare&quot;), BUYER_ENT);</span>
+<span id="L228"><span class="lineNum">     228</span>                 :             :         entities.unlink(buyer);</span>
+<span id="L229"><span class="lineNum">     229</span>                 :             : </span>
+<span id="L230"><span class="lineNum">     230</span>                 :             :         vm.prank(buyer);</span>
+<span id="L231"><span class="lineNum">     231</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(EntityRegistry.MissingRole.selector, BUYER_ROLE, buyer));</span>
+<span id="L232"><span class="lineNum">     232</span>                 :             :         reg.confirmInvoice(id);</span>
+<span id="L233"><span class="lineNum">     233</span>                 :             : </span>
+<span id="L234"><span class="lineNum">     234</span>                 :             :         vm.prank(buyerNew);</span>
+<span id="L235"><span class="lineNum">     235</span>                 :             :         reg.confirmInvoice(id);</span>
+<span id="L236"><span class="lineNum">     236</span>                 :             :         assertEq(uint8(_status(id)), uint8(Status.CONFIRMED));</span>
+<span id="L237"><span class="lineNum">     237</span>                 :             :     }</span>
+<span id="L238"><span class="lineNum">     238</span>                 :             : </span>
+<span id="L239"><span class="lineNum">     239</span>                 :             :     function test_rejectedInvoice_isDeadEndAndKeepsItsNumberReserved() public {</span>
+<span id="L240"><span class="lineNum">     240</span>                 :             :         uint256 id = _tokenise(seller, buyer, VALUE, due, &quot;INV-1&quot;);</span>
+<span id="L241"><span class="lineNum">     241</span>                 :             :         vm.prank(buyer);</span>
+<span id="L242"><span class="lineNum">     242</span>                 :             :         reg.rejectInvoice(id);</span>
+<span id="L243"><span class="lineNum">     243</span>                 :             : </span>
+<span id="L244"><span class="lineNum">     244</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(WrongStatus.selector, id, Status.CONFIRMED, Status.REJECTED));</span>
+<span id="L245"><span class="lineNum">     245</span>                 :             :         vm.prank(financier);</span>
+<span id="L246"><span class="lineNum">     246</span>                 :             :         reg.spinUpPool(_ids(id));</span>
+<span id="L247"><span class="lineNum">     247</span>                 :             : </span>
+<span id="L248"><span class="lineNum">     248</span>                 :             :         // documented behaviour: the number cannot be re-used, the seller must issue a new one (e.g. INV-1b)</span>
+<span id="L249"><span class="lineNum">     249</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(InvoiceNFT.DuplicateInvoice.selector, getKey(SELLER_ENT, BUYER_ENT, &quot;INV-1&quot;), id));</span>
+<span id="L250"><span class="lineNum">     250</span>                 :             :         vm.prank(seller);</span>
+<span id="L251"><span class="lineNum">     251</span>                 :             :         reg.tokeniseInvoice(buyer, VALUE, due, &quot;INV-1&quot;, URI);</span>
+<span id="L252"><span class="lineNum">     252</span>                 :             :         _tokenise(seller, buyer, VALUE, due, &quot;INV-1b&quot;);</span>
+<span id="L253"><span class="lineNum">     253</span>                 :             :     }</span>
+<span id="L254"><span class="lineNum">     254</span>                 :             : </span>
+<span id="L255"><span class="lineNum">     255</span>                 :             :     function test_buyerNeverSettles_financierLosesAndInvoiceIsMarkedDefaulted() public {</span>
+<span id="L256"><span class="lineNum">     256</span>                 :             :         uint256 id = _confirmed(&quot;INV-1&quot;);</span>
+<span id="L257"><span class="lineNum">     257</span>                 :             :         uint256 poolId = _pool(financier, _ids(id));</span>
+<span id="L258"><span class="lineNum">     258</span>                 :             :         _deposit(financier, 900e18);</span>
+<span id="L259"><span class="lineNum">     259</span>                 :             :         vm.prank(financier);</span>
+<span id="L260"><span class="lineNum">     260</span>                 :             :         reg.fundPool(poolId);</span>
+<span id="L261"><span class="lineNum">     261</span>                 :             : </span>
+<span id="L262"><span class="lineNum">     262</span>                 :             :         vm.warp(due + 1);</span>
+<span id="L263"><span class="lineNum">     263</span>                 :             :         _deposit(buyer, VALUE);</span>
+<span id="L264"><span class="lineNum">     264</span>                 :             :         vm.prank(buyer);</span>
+<span id="L265"><span class="lineNum">     265</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(InvoiceRegistry.InvoiceOverdue.selector, id));</span>
+<span id="L266"><span class="lineNum">     266</span>                 :             :         reg.settleInvoice(id);</span>
+<span id="L267"><span class="lineNum">     267</span>                 :             : </span>
+<span id="L268"><span class="lineNum">     268</span>                 :             :         // anybody can record the default, and it sticks</span>
+<span id="L269"><span class="lineNum">     269</span>                 :             :         vm.prank(outsider);</span>
+<span id="L270"><span class="lineNum">     270</span>                 :             :         reg.markDefaulted(id);</span>
+<span id="L271"><span class="lineNum">     271</span>                 :             :         assertEq(uint8(_status(id)), uint8(Status.DEFAULTED));</span>
+<span id="L272"><span class="lineNum">     272</span>                 :             :         assertEq(inft.entityOwnerOf(id), FIN_ENT, &quot;the financier still holds the (now defaulted) invoice NFT&quot;);</span>
+<span id="L273"><span class="lineNum">     273</span>                 :             : </span>
+<span id="L274"><span class="lineNum">     274</span>                 :             :         // the seller keeps the advance and the buyer still owns their deposit</span>
+<span id="L275"><span class="lineNum">     275</span>                 :             :         assertEq(reg.claimable(SELLER_ENT), 900e18);</span>
+<span id="L276"><span class="lineNum">     276</span>                 :             :         assertEq(reg.claimable(BUYER_ENT), VALUE);</span>
+<span id="L277"><span class="lineNum">     277</span>                 :             :         _assertSolvent();</span>
+<span id="L278"><span class="lineNum">     278</span>                 :             :     }</span>
+<span id="L279"><span class="lineNum">     279</span>                 :             : </span>
+<span id="L280"><span class="lineNum">     280</span>                 :             :     function test_financierNeverFunds_invoicesAreStuckUntilPoolIsCancelled() public {</span>
+<span id="L281"><span class="lineNum">     281</span>                 :             :         uint256 id = _confirmed(&quot;INV-1&quot;);</span>
+<span id="L282"><span class="lineNum">     282</span>                 :             :         uint256 poolId = _pool(financier, _ids(id));</span>
+<span id="L283"><span class="lineNum">     283</span>                 :             : </span>
+<span id="L284"><span class="lineNum">     284</span>                 :             :         // another financier cannot pool or cancel</span>
+<span id="L285"><span class="lineNum">     285</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(WrongStatus.selector, id, Status.CONFIRMED, Status.POOLED));</span>
+<span id="L286"><span class="lineNum">     286</span>                 :             :         vm.prank(financier2);</span>
+<span id="L287"><span class="lineNum">     287</span>                 :             :         reg.spinUpPool(_ids(id));</span>
+<span id="L288"><span class="lineNum">     288</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(InvoiceRegistry.NotAllowedToCancel.selector, poolId, financier2));</span>
+<span id="L289"><span class="lineNum">     289</span>                 :             :         vm.prank(financier2);</span>
+<span id="L290"><span class="lineNum">     290</span>                 :             :         reg.cancelPool(poolId);</span>
+<span id="L291"><span class="lineNum">     291</span>                 :             : </span>
+<span id="L292"><span class="lineNum">     292</span>                 :             :         // the pooling financier can release it...</span>
+<span id="L293"><span class="lineNum">     293</span>                 :             :         vm.prank(financier);</span>
+<span id="L294"><span class="lineNum">     294</span>                 :             :         reg.cancelPool(poolId);</span>
+<span id="L295"><span class="lineNum">     295</span>                 :             : </span>
+<span id="L296"><span class="lineNum">     296</span>                 :             :         // ...and a different financier funds it</span>
+<span id="L297"><span class="lineNum">     297</span>                 :             :         uint256 poolId2 = _pool(financier2, _ids(id));</span>
+<span id="L298"><span class="lineNum">     298</span>                 :             :         _deposit(financier2, 900e18);</span>
+<span id="L299"><span class="lineNum">     299</span>                 :             :         vm.prank(financier2);</span>
+<span id="L300"><span class="lineNum">     300</span>                 :             :         reg.fundPool(poolId2);</span>
+<span id="L301"><span class="lineNum">     301</span>                 :             :         assertEq(inft.entityOwnerOf(id), FIN2_ENT);</span>
+<span id="L302"><span class="lineNum">     302</span>                 :             :         assertEq(reg.claimable(SELLER_ENT), 900e18);</span>
+<span id="L303"><span class="lineNum">     303</span>                 :             :     }</span>
+<span id="L304"><span class="lineNum">     304</span>                 :             : </span>
+<span id="L305"><span class="lineNum">     305</span>                 :             :     function test_partialDefault_inPool_otherInvoicesStillFundedAndSettleable() public {</span>
+<span id="L306"><span class="lineNum">     306</span>                 :             :         uint256 early = _confirmed(seller, buyer, VALUE, uint64(block.timestamp + 3 days), &quot;EARLY&quot;);</span>
+<span id="L307"><span class="lineNum">     307</span>                 :             :         uint256 late = _confirmed(&quot;LATE&quot;);</span>
+<span id="L308"><span class="lineNum">     308</span>                 :             :     </span>
+<span id="L309"><span class="lineNum">     309</span>                 :             :         uint256 poolId = _pool(financier, _ids(early, late));</span>
+<span id="L310"><span class="lineNum">     310</span>                 :             :         _deposit(financier, 2_000e18);</span>
+<span id="L311"><span class="lineNum">     311</span>                 :             : </span>
+<span id="L312"><span class="lineNum">     312</span>                 :             :         vm.warp(block.timestamp + 4 days);</span>
+<span id="L313"><span class="lineNum">     313</span>                 :             :         vm.prank(financier);</span>
+<span id="L314"><span class="lineNum">     314</span>                 :             :         reg.fundPool(poolId);</span>
+<span id="L315"><span class="lineNum">     315</span>                 :             : </span>
+<span id="L316"><span class="lineNum">     316</span>                 :             :         assertEq(uint8(_status(early)), uint8(Status.DEFAULTED));</span>
+<span id="L317"><span class="lineNum">     317</span>                 :             :         assertEq(uint8(_status(late)), uint8(Status.FUNDED));</span>
+<span id="L318"><span class="lineNum">     318</span>                 :             :         assertEq(reg.claimable(FIN_ENT), 1_100e18);</span>
+<span id="L319"><span class="lineNum">     319</span>                 :             : </span>
+<span id="L320"><span class="lineNum">     320</span>                 :             :         _deposit(buyer, VALUE);</span>
+<span id="L321"><span class="lineNum">     321</span>                 :             :         vm.prank(buyer);</span>
+<span id="L322"><span class="lineNum">     322</span>                 :             :         reg.settleInvoice(late);</span>
+<span id="L323"><span class="lineNum">     323</span>                 :             :         assertEq(uint8(_status(late)), uint8(Status.SETTLED));</span>
+<span id="L324"><span class="lineNum">     324</span>                 :             :         assertEq(reg.claimable(FIN_ENT), 1_100e18 + 999e18);</span>
+<span id="L325"><span class="lineNum">     325</span>                 :             :         _assertSolvent();</span>
+<span id="L326"><span class="lineNum">     326</span>                 :             :     }</span>
+<span id="L327"><span class="lineNum">     327</span>                 :             : </span>
+<span id="L328"><span class="lineNum">     328</span>                 :             :     function test_defaultedInvoice_cannotBeConfirmedPooledOrSettled() public {</span>
+<span id="L329"><span class="lineNum">     329</span>                 :             :         uint256 id = _tokenise(seller, buyer, VALUE, due, &quot;INV-1&quot;);</span>
+<span id="L330"><span class="lineNum">     330</span>                 :             :         vm.warp(due + 1);</span>
+<span id="L331"><span class="lineNum">     331</span>                 :             :         reg.markDefaulted(id);</span>
+<span id="L332"><span class="lineNum">     332</span>                 :             : </span>
+<span id="L333"><span class="lineNum">     333</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(WrongStatus.selector, id, Status.PENDING, Status.DEFAULTED));</span>
+<span id="L334"><span class="lineNum">     334</span>                 :             :         vm.prank(buyer);</span>
+<span id="L335"><span class="lineNum">     335</span>                 :             :         reg.confirmInvoice(id);</span>
+<span id="L336"><span class="lineNum">     336</span>                 :             : </span>
+<span id="L337"><span class="lineNum">     337</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(WrongStatus.selector, id, Status.CONFIRMED, Status.DEFAULTED));</span>
+<span id="L338"><span class="lineNum">     338</span>                 :             :         vm.prank(financier);</span>
+<span id="L339"><span class="lineNum">     339</span>                 :             :         reg.spinUpPool(_ids(id));</span>
+<span id="L340"><span class="lineNum">     340</span>                 :             : </span>
+<span id="L341"><span class="lineNum">     341</span>                 :             :         _deposit(buyer, VALUE);</span>
+<span id="L342"><span class="lineNum">     342</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(WrongStatus.selector, id, Status.FUNDED, Status.DEFAULTED));</span>
+<span id="L343"><span class="lineNum">     343</span>                 :             :         vm.prank(buyer);</span>
+<span id="L344"><span class="lineNum">     344</span>                 :             :         reg.settleInvoice(id);</span>
+<span id="L345"><span class="lineNum">     345</span>                 :             :     }</span>
+<span id="L346"><span class="lineNum">     346</span>                 :             : </span>
+<span id="L347"><span class="lineNum">     347</span>                 :             :     function test_revokedBuyerRole_blocksConfirmAndSettle() public {</span>
+<span id="L348"><span class="lineNum">     348</span>                 :             :         uint256 id = _tokenise(seller, buyer, VALUE, due, &quot;INV-1&quot;);</span>
+<span id="L349"><span class="lineNum">     349</span>                 :             :         entities.revokeEntityRole(BUYER_ENT, BUYER_ROLE);</span>
+<span id="L350"><span class="lineNum">     350</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(EntityRegistry.MissingRole.selector, BUYER_ROLE, buyer));</span>
+<span id="L351"><span class="lineNum">     351</span>                 :             :         vm.prank(buyer);</span>
+<span id="L352"><span class="lineNum">     352</span>                 :             :         reg.confirmInvoice(id);</span>
+<span id="L353"><span class="lineNum">     353</span>                 :             : </span>
+<span id="L354"><span class="lineNum">     354</span>                 :             :         // and no new invoices can be addressed to that buyer</span>
+<span id="L355"><span class="lineNum">     355</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(EntityRegistry.MissingRole.selector, BUYER_ROLE, buyer));</span>
+<span id="L356"><span class="lineNum">     356</span>                 :             :         vm.prank(seller);</span>
+<span id="L357"><span class="lineNum">     357</span>                 :             :         reg.tokeniseInvoice(buyer, VALUE, due, &quot;INV-2&quot;, URI);</span>
+<span id="L358"><span class="lineNum">     358</span>                 :             :     }</span>
+<span id="L359"><span class="lineNum">     359</span>                 :             : </span>
+<span id="L360"><span class="lineNum">     360</span>                 :             :     function test_revokedFinancierRole_blocksFundingButNotWithdrawal() public {</span>
+<span id="L361"><span class="lineNum">     361</span>                 :             :         uint256 id = _confirmed(&quot;INV-1&quot;);</span>
+<span id="L362"><span class="lineNum">     362</span>                 :             :         uint256 poolId = _pool(financier, _ids(id));</span>
+<span id="L363"><span class="lineNum">     363</span>                 :             :         _deposit(financier, 900e18);</span>
+<span id="L364"><span class="lineNum">     364</span>                 :             :         entities.revokeEntityRole(FIN_ENT, FINANCIER_ROLE);</span>
+<span id="L365"><span class="lineNum">     365</span>                 :             : </span>
+<span id="L366"><span class="lineNum">     366</span>                 :             :         vm.expectRevert(abi.encodeWithSelector(EntityRegistry.MissingRole.selector, FINANCIER_ROLE, financier));</span>
+<span id="L367"><span class="lineNum">     367</span>                 :             :         vm.prank(financier);</span>
+<span id="L368"><span class="lineNum">     368</span>                 :             :         reg.fundPool(poolId);</span>
+<span id="L369"><span class="lineNum">     369</span>                 :             : </span>
+<span id="L370"><span class="lineNum">     370</span>                 :             :         vm.prank(financier);</span>
+<span id="L371"><span class="lineNum">     371</span>                 :             :         reg.withdraw(900e18); // funds are never trapped by a role change</span>
+<span id="L372"><span class="lineNum">     372</span>                 :             :         assertEq(token.balanceOf(financier), 900e18);</span>
+<span id="L373"><span class="lineNum">     373</span>                 :             :     }</span>
+<span id="L374"><span class="lineNum">     374</span>                 :             : </span>
+<span id="L375"><span class="lineNum">     375</span>                 :             :     function test_nfts_neverLeaveTheRegistry_andCannotBeMovedByUsers() public {</span>
+<span id="L376"><span class="lineNum">     376</span>                 :             :         uint256 id = _confirmed(&quot;INV-1&quot;);</span>
+<span id="L377"><span class="lineNum">     377</span>                 :             :         uint256 poolId = _pool(financier, _ids(id));</span>
+<span id="L378"><span class="lineNum">     378</span>                 :             :         _deposit(financier, 900e18);</span>
+<span id="L379"><span class="lineNum">     379</span>                 :             :         vm.prank(financier);</span>
+<span id="L380"><span class="lineNum">     380</span>                 :             :         reg.fundPool(poolId);</span>
+<span id="L381"><span class="lineNum">     381</span>                 :             : </span>
+<span id="L382"><span class="lineNum">     382</span>                 :             :         assertEq(inft.ownerOf(id), address(reg));</span>
+<span id="L383"><span class="lineNum">     383</span>                 :             :         assertEq(pnft.ownerOf(poolId), address(reg));</span>
+<span id="L384"><span class="lineNum">     384</span>                 :             : </span>
+<span id="L385"><span class="lineNum">     385</span>                 :             :         // the registry itself exposes no transfer, and the entity owners cannot move tokens through the NFTs</span>
+<span id="L386"><span class="lineNum">     386</span>                 :             :         vm.startPrank(financier);</span>
+<span id="L387"><span class="lineNum">     387</span>                 :             :         vm.expectRevert(NonTransferable.UserTransferDisabled.selector);</span>
+<span id="L388"><span class="lineNum">     388</span>                 :             :         inft.transferFrom(financier, outsider, id);</span>
+<span id="L389"><span class="lineNum">     389</span>                 :             :         vm.expectRevert(NonTransferable.ApprovalsDisabled.selector);</span>
+<span id="L390"><span class="lineNum">     390</span>                 :             :         inft.approve(outsider, id);</span>
+<span id="L391"><span class="lineNum">     391</span>                 :             :         vm.expectRevert(NonTransferable.ApprovalsDisabled.selector);</span>
+<span id="L392"><span class="lineNum">     392</span>                 :             :         pnft.setApprovalForAll(outsider, true);</span>
+<span id="L393"><span class="lineNum">     393</span>                 :             :         vm.stopPrank();</span>
+<span id="L394"><span class="lineNum">     394</span>                 :             : </span>
+<span id="L395"><span class="lineNum">     395</span>                 :             :         // not even the registry (holder of the token) can transfer it</span>
+<span id="L396"><span class="lineNum">     396</span>                 :             :         vm.prank(address(reg));</span>
+<span id="L397"><span class="lineNum">     397</span>                 :             :         vm.expectRevert(NonTransferable.UserTransferDisabled.selector);</span>
+<span id="L398"><span class="lineNum">     398</span>                 :             :         inft.transferFrom(address(reg), outsider, id);</span>
+<span id="L399"><span class="lineNum">     399</span>                 :             : </span>
+<span id="L400"><span class="lineNum">     400</span>                 :             :         // nobody but the registry can move entity ownership or change status</span>
+<span id="L401"><span class="lineNum">     401</span>                 :             :         vm.startPrank(outsider);</span>
+<span id="L402"><span class="lineNum">     402</span>                 :             :         vm.expectRevert();</span>
+<span id="L403"><span class="lineNum">     403</span>                 :             :         inft.move(FIN_ENT, OWNER_ENTITY, id);</span>
+<span id="L404"><span class="lineNum">     404</span>                 :             :         vm.expectRevert();</span>
+<span id="L405"><span class="lineNum">     405</span>                 :             :         inft.setStatus(id, Status.SETTLED);</span>
+<span id="L406"><span class="lineNum">     406</span>                 :             :         vm.expectRevert();</span>
+<span id="L407"><span class="lineNum">     407</span>                 :             :         pnft.move(FIN_ENT, OWNER_ENTITY, poolId);</span>
+<span id="L408"><span class="lineNum">     408</span>                 :             :         vm.expectRevert();</span>
+<span id="L409"><span class="lineNum">     409</span>                 :             :         pnft.spinUp(FIN_ENT, _ids(id));</span>
+<span id="L410"><span class="lineNum">     410</span>                 :             :         vm.expectRevert();</span>
+<span id="L411"><span class="lineNum">     411</span>                 :             :         pnft.cancel(poolId);</span>
+<span id="L412"><span class="lineNum">     412</span>                 :             :         vm.stopPrank();</span>
+<span id="L413"><span class="lineNum">     413</span>                 :             :     }</span>
+<span id="L414"><span class="lineNum">     414</span>                 :             : </span>
+<span id="L415"><span class="lineNum">     415</span>                 :             :     function test_ownershipTransfer_movesRightToCollectFees() public {</span>
+<span id="L416"><span class="lineNum">     416</span>                 :             :         uint256 id = _confirmed(&quot;INV-1&quot;);</span>
+<span id="L417"><span class="lineNum">     417</span>                 :             :         uint256 poolId = _pool(financier, _ids(id));</span>
+<span id="L418"><span class="lineNum">     418</span>                 :             :         _deposit(financier, 900e18);</span>
+<span id="L419"><span class="lineNum">     419</span>                 :             :         vm.prank(financier);</span>
+<span id="L420"><span class="lineNum">     420</span>                 :             :         reg.fundPool(poolId);</span>
+<span id="L421"><span class="lineNum">     421</span>                 :             :         _deposit(buyer, VALUE);</span>
+<span id="L422"><span class="lineNum">     422</span>                 :             :         vm.prank(buyer);</span>
+<span id="L423"><span class="lineNum">     423</span>                 :             :         reg.settleInvoice(id);</span>
+<span id="L424"><span class="lineNum">     424</span>                 :             : </span>
+<span id="L425"><span class="lineNum">     425</span>                 :             :         address newOwner = makeAddr(&quot;newOwner&quot;);</span>
+<span id="L426"><span class="lineNum">     426</span>                 :             :         reg.transferOwnership(newOwner);</span>
+<span id="L427"><span class="lineNum">     427</span>                 :             : </span>
+<span id="L428"><span class="lineNum">     428</span>                 :             :         vm.prank(newOwner);</span>
+<span id="L429"><span class="lineNum">     429</span>                 :             :         reg.withdraw(1e18);</span>
+<span id="L430"><span class="lineNum">     430</span>                 :             :         assertEq(token.balanceOf(newOwner), 1e18);</span>
+<span id="L431"><span class="lineNum">     431</span>                 :             :         assertEq(reg.claimable(OWNER_ENTITY), 0);</span>
+<span id="L432"><span class="lineNum">     432</span>                 :             :         _assertSolvent();</span>
+<span id="L433"><span class="lineNum">     433</span>                 :             :     }</span>
+<span id="L434"><span class="lineNum">     434</span>                 :             : </span>
+<span id="L435"><span class="lineNum">     435</span>                 :             :     function testFuzz_endToEnd_noValueCreatedOrLost(uint96 value, uint32 waitTime) public {</span>
+<span id="L436"><span class="lineNum">     436</span>                 :             :         value = uint96(bound(value, 1, type(uint96).max));</span>
+<span id="L437"><span class="lineNum">     437</span>                 :             :         waitTime = uint32(bound(waitTime, 0, 30 days));</span>
+<span id="L438"><span class="lineNum">     438</span>                 :             : </span>
+<span id="L439"><span class="lineNum">     439</span>                 :             :         uint256 id = _tokenise(seller, buyer, value, due, &quot;FUZZ&quot;);</span>
+<span id="L440"><span class="lineNum">     440</span>                 :             :         vm.prank(buyer);</span>
+<span id="L441"><span class="lineNum">     441</span>                 :             :         reg.confirmInvoice(id);</span>
+<span id="L442"><span class="lineNum">     442</span>                 :             :         uint256 poolId = _pool(financier, _ids(id));</span>
+<span id="L443"><span class="lineNum">     443</span>                 :             : </span>
+<span id="L444"><span class="lineNum">     444</span>                 :             :         uint256 advance = (uint256(value) * 90) / 100;</span>
+<span id="L445"><span class="lineNum">     445</span>                 :             :         if (advance &gt; 0) _deposit(financier, advance);</span>
+<span id="L446"><span class="lineNum">     446</span>                 :             :         vm.prank(financier);</span>
+<span id="L447"><span class="lineNum">     447</span>                 :             :         reg.fundPool(poolId);</span>
+<span id="L448"><span class="lineNum">     448</span>                 :             : </span>
+<span id="L449"><span class="lineNum">     449</span>                 :             :         vm.warp(block.timestamp + waitTime); // always &lt;= due</span>
+<span id="L450"><span class="lineNum">     450</span>                 :             :         _deposit(buyer, value);</span>
+<span id="L451"><span class="lineNum">     451</span>                 :             :         vm.prank(buyer);</span>
+<span id="L452"><span class="lineNum">     452</span>                 :             :         reg.settleInvoice(id);</span>
+<span id="L453"><span class="lineNum">     453</span>                 :             : </span>
+<span id="L454"><span class="lineNum">     454</span>                 :             :         // collect everything</span>
+<span id="L455"><span class="lineNum">     455</span>                 :             :         uint256 sellerBal = reg.claimable(SELLER_ENT);</span>
+<span id="L456"><span class="lineNum">     456</span>                 :             :         uint256 finBal = reg.claimable(FIN_ENT);</span>
+<span id="L457"><span class="lineNum">     457</span>                 :             :         uint256 platBal = reg.claimable(OWNER_ENTITY);</span>
+<span id="L458"><span class="lineNum">     458</span>                 :             :         assertEq(sellerBal, advance);</span>
+<span id="L459"><span class="lineNum">     459</span>                 :             :         assertEq(sellerBal + finBal + platBal, advance + value, &quot;ledger total == deposits&quot;);</span>
+<span id="L460"><span class="lineNum">     460</span>                 :             : </span>
+<span id="L461"><span class="lineNum">     461</span>                 :             :         if (sellerBal &gt; 0) {</span>
+<span id="L462"><span class="lineNum">     462</span>                 :             :             vm.prank(seller);</span>
+<span id="L463"><span class="lineNum">     463</span>                 :             :             reg.withdraw(sellerBal);</span>
+<span id="L464"><span class="lineNum">     464</span>                 :             :         }</span>
+<span id="L465"><span class="lineNum">     465</span>                 :             :         vm.prank(financier);</span>
+<span id="L466"><span class="lineNum">     466</span>                 :             :         reg.withdraw(finBal);</span>
+<span id="L467"><span class="lineNum">     467</span>                 :             :         if (platBal &gt; 0) reg.withdraw(platBal);</span>
+<span id="L468"><span class="lineNum">     468</span>                 :             : </span>
+<span id="L469"><span class="lineNum">     469</span>                 :             :         assertEq(token.balanceOf(address(reg)), 0);</span>
+<span id="L470"><span class="lineNum">     470</span>                 :             :         assertEq(token.balanceOf(seller) + token.balanceOf(financier) + token.balanceOf(address(this)), uint256(value) + advance);</span>
+<span id="L471"><span class="lineNum">     471</span>                 :             :     }</span>
+<span id="L472"><span class="lineNum">     472</span>                 :             : }</span>
+<span id="L473"><span class="lineNum">     473</span>                 :             : </span>
+<span id="L474"><span class="lineNum">     474</span>                 :             : contract RegistryHandler is Test {</span>
+<span id="L475"><span class="lineNum">     475</span>                 :             :     InvoiceRegistry internal reg;</span>
+<span id="L476"><span class="lineNum">     476</span>                 :             :     InvoiceNFT internal inft;</span>
+<span id="L477"><span class="lineNum">     477</span>                 :             :     FactoringPoolNFT internal pnft;</span>
+<span id="L478"><span class="lineNum">     478</span>                 :             :     MockERC20 internal token;</span>
+<span id="L479"><span class="lineNum">     479</span>                 :             : </span>
+<span id="L480"><span class="lineNum">     480</span>                 :             :     address[] internal sellers;</span>
+<span id="L481"><span class="lineNum">     481</span>                 :             :     address[] internal buyers;</span>
+<span id="L482"><span class="lineNum">     482</span>                 :             :     address[] internal financiers;</span>
+<span id="L483"><span class="lineNum">     483</span>                 :             :     address[] internal everyone;</span>
+<span id="L484"><span class="lineNum">     484</span>                 :             : </span>
+<span id="L485"><span class="lineNum">     485</span>                 :             :     uint256 internal counter;</span>
+<span id="L486"><span class="lineNum">     486</span>                 :             :     uint256[] public invoiceIds;</span>
+<span id="L487"><span class="lineNum">     487</span>                 :             :     uint256[] public poolIds;</span>
+<span id="L488"><span class="lineNum">     488</span>                 :             : </span>
+<span id="L489"><span class="lineNum">     489</span>                 :             :     uint256 public totalDeposited;</span>
+<span id="L490"><span class="lineNum">     490</span>                 :             :     uint256 public totalWithdrawn;</span>
+<span id="L491"><span class="lineNum">     491</span>                 :             :     uint256 public settled;</span>
+<span id="L492"><span class="lineNum">     492</span>                 :             :     uint256 public funded;</span>
+<span id="L493"><span class="lineNum">     493</span>                 :             : </span>
+<span id="L494"><span class="lineNum">     494</span>                 :<span class="tlaGNC tlaBgGNC">           1 :     constructor(InvoiceRegistry reg_, InvoiceNFT inft_, FactoringPoolNFT pnft_, MockERC20 token_, address[] memory sellers_, address[] memory buyers_, address[] memory financiers_) {</span></span>
+<span id="L495"><span class="lineNum">     495</span>                 :<span class="tlaGNC">           1 :         reg = reg_;</span></span>
+<span id="L496"><span class="lineNum">     496</span>                 :<span class="tlaGNC">           1 :         inft = inft_;</span></span>
+<span id="L497"><span class="lineNum">     497</span>                 :<span class="tlaGNC">           1 :         pnft = pnft_;</span></span>
+<span id="L498"><span class="lineNum">     498</span>                 :<span class="tlaGNC">           1 :         token = token_;</span></span>
+<span id="L499"><span class="lineNum">     499</span>                 :<span class="tlaGNC">           1 :         sellers = sellers_;</span></span>
+<span id="L500"><span class="lineNum">     500</span>                 :<span class="tlaGNC">           1 :         buyers = buyers_;</span></span>
+<span id="L501"><span class="lineNum">     501</span>                 :<span class="tlaGNC">           1 :         financiers = financiers_;</span></span>
+<span id="L502"><span class="lineNum">     502</span>                 :<span class="tlaGNC">           2 :         for (uint256 i; i &lt; sellers_.length; i++) everyone.push(sellers_[i]);</span></span>
+<span id="L503"><span class="lineNum">     503</span>                 :<span class="tlaGNC">           3 :         for (uint256 i; i &lt; buyers_.length; i++) everyone.push(buyers_[i]);</span></span>
+<span id="L504"><span class="lineNum">     504</span>                 :<span class="tlaGNC">           3 :         for (uint256 i; i &lt; financiers_.length; i++) everyone.push(financiers_[i]);</span></span>
+<span id="L505"><span class="lineNum">     505</span>                 :             :     }</span>
+<span id="L506"><span class="lineNum">     506</span>                 :             : </span>
+<span id="L507"><span class="lineNum">     507</span>                 :<span class="tlaUNC tlaBgUNC">           0 :     function invoiceCount() external view returns (uint256) {</span></span>
+<span id="L508"><span class="lineNum">     508</span>                 :<span class="tlaUNC">           0 :         return invoiceIds.length;</span></span>
+<span id="L509"><span class="lineNum">     509</span>                 :             :     }</span>
+<span id="L510"><span class="lineNum">     510</span>                 :             : </span>
+<span id="L511"><span class="lineNum">     511</span>                 :<span class="tlaGNC tlaBgGNC">        1197 :     function _depositFor(address a, uint256 amount) internal {</span></span>
+<span id="L512"><span class="lineNum">     512</span>                 :<span class="tlaGNC">        1197 :         token.mint(a, amount);</span></span>
+<span id="L513"><span class="lineNum">     513</span>                 :<span class="tlaGNC">        1197 :         vm.startPrank(a);</span></span>
+<span id="L514"><span class="lineNum">     514</span>                 :<span class="tlaGNC">        1197 :         token.approve(address(reg), amount);</span></span>
+<span id="L515"><span class="lineNum">     515</span>                 :<span class="tlaGNC">        1197 :         reg.deposit(amount);</span></span>
+<span id="L516"><span class="lineNum">     516</span>                 :<span class="tlaGNC">        1197 :         vm.stopPrank();</span></span>
+<span id="L517"><span class="lineNum">     517</span>                 :<span class="tlaGNC">        1197 :         totalDeposited += amount;</span></span>
+<span id="L518"><span class="lineNum">     518</span>                 :             :     }</span>
+<span id="L519"><span class="lineNum">     519</span>                 :             : </span>
+<span id="L520"><span class="lineNum">     520</span>                 :<span class="tlaGNC">         505 :     function deposit(uint256 who, uint256 amount) external {</span></span>
+<span id="L521"><span class="lineNum">     521</span>                 :<span class="tlaGNC">         505 :         _depositFor(everyone[who % everyone.length], bound(amount, 1, 5_000e18));</span></span>
+<span id="L522"><span class="lineNum">     522</span>                 :             :     }</span>
+<span id="L523"><span class="lineNum">     523</span>                 :             : </span>
+<span id="L524"><span class="lineNum">     524</span>                 :<span class="tlaGNC">         515 :     function withdraw(uint256 who, uint256 amount) external {</span></span>
+<span id="L525"><span class="lineNum">     525</span>                 :<span class="tlaGNC">         515 :         address a = everyone[who % everyone.length];</span></span>
+<span id="L526"><span class="lineNum">     526</span>                 :<span class="tlaGNC">         515 :         uint256 bal = reg.claimable(reg.entities().entityOf(a));</span></span>
+<span id="L527"><span class="lineNum">     527</span>            [<span class="tlaGBC" title="Branch 0 was taken 59 times"> + </span>]:<span class="tlaGNC">         515 :         if (bal == 0) return;</span></span>
+<span id="L528"><span class="lineNum">     528</span>                 :<span class="tlaGNC">         456 :         amount = bound(amount, 1, bal);</span></span>
+<span id="L529"><span class="lineNum">     529</span>                 :<span class="tlaGNC">         456 :         vm.prank(a);</span></span>
+<span id="L530"><span class="lineNum">     530</span>                 :<span class="tlaGNC">         456 :         reg.withdraw(amount);</span></span>
+<span id="L531"><span class="lineNum">     531</span>                 :<span class="tlaGNC">         456 :         totalWithdrawn += amount;</span></span>
+<span id="L532"><span class="lineNum">     532</span>                 :             :     }</span>
+<span id="L533"><span class="lineNum">     533</span>                 :             : </span>
+<span id="L534"><span class="lineNum">     534</span>                 :<span class="tlaGNC">         496 :     function issueConfirmAndPool(uint256 s, uint256 b, uint256 f, uint96 value, uint256 days_) external {</span></span>
+<span id="L535"><span class="lineNum">     535</span>                 :<span class="tlaGNC">         496 :         address seller = sellers[s % sellers.length];</span></span>
+<span id="L536"><span class="lineNum">     536</span>                 :<span class="tlaGNC">         496 :         address buyer = buyers[b % buyers.length];</span></span>
+<span id="L537"><span class="lineNum">     537</span>                 :<span class="tlaGNC">         496 :         address fin = financiers[f % financiers.length];</span></span>
+<span id="L538"><span class="lineNum">     538</span>                 :<span class="tlaGNC">         496 :         value = uint96(bound(value, 1, 10_000e18));</span></span>
+<span id="L539"><span class="lineNum">     539</span>                 :<span class="tlaGNC">         496 :         days_ = bound(days_, 1, 60);</span></span>
+<span id="L540"><span class="lineNum">     540</span>                 :             : </span>
+<span id="L541"><span class="lineNum">     541</span>                 :<span class="tlaGNC">         496 :         vm.prank(seller);</span></span>
+<span id="L542"><span class="lineNum">     542</span>                 :<span class="tlaGNC">         496 :         uint256 id = reg.tokeniseInvoice(buyer, value, uint64(block.timestamp + days_ * 1 days), vm.toString(++counter), &quot;uri&quot;);</span></span>
+<span id="L543"><span class="lineNum">     543</span>                 :<span class="tlaGNC">         496 :         invoiceIds.push(id);</span></span>
+<span id="L544"><span class="lineNum">     544</span>                 :             : </span>
+<span id="L545"><span class="lineNum">     545</span>                 :<span class="tlaGNC">         496 :         vm.prank(buyer);</span></span>
+<span id="L546"><span class="lineNum">     546</span>                 :<span class="tlaGNC">         496 :         reg.confirmInvoice(id);</span></span>
+<span id="L547"><span class="lineNum">     547</span>                 :             : </span>
+<span id="L548"><span class="lineNum">     548</span>                 :<span class="tlaGNC">         496 :         uint256[] memory ids = new uint256[](1);</span></span>
+<span id="L549"><span class="lineNum">     549</span>                 :<span class="tlaGNC">         496 :         ids[0] = id;</span></span>
+<span id="L550"><span class="lineNum">     550</span>                 :<span class="tlaGNC">         496 :         vm.prank(fin);</span></span>
+<span id="L551"><span class="lineNum">     551</span>                 :<span class="tlaGNC">         496 :         poolIds.push(reg.spinUpPool(ids));</span></span>
+<span id="L552"><span class="lineNum">     552</span>                 :             :     }</span>
+<span id="L553"><span class="lineNum">     553</span>                 :             : </span>
+<span id="L554"><span class="lineNum">     554</span>                 :<span class="tlaGNC">         479 :     function fund(uint256 p) external {</span></span>
+<span id="L555"><span class="lineNum">     555</span>            [<span class="tlaUNC" title="Branch 0 was not taken"> - </span>]:<span class="tlaGNC">         479 :         if (poolIds.length == 0) return;</span></span>
+<span id="L556"><span class="lineNum">     556</span>                 :<span class="tlaGNC">         479 :         uint256 poolId = poolIds[p % poolIds.length];</span></span>
+<span id="L557"><span class="lineNum">     557</span>                 :<span class="tlaGNC">         479 :         Pool memory pool;</span></span>
+<span id="L558"><span class="lineNum">     558</span>            [<span class="tlaGBC" title="Branch 0 was taken 479 times"> + </span>]:<span class="tlaGNC">         479 :         try pnft.getPool(poolId) returns (Pool memory got) {</span></span>
+<span id="L559"><span class="lineNum">     559</span>                 :<span class="tlaGNC">         265 :             pool = got;</span></span>
+<span id="L560"><span class="lineNum">     560</span>            [<span class="tlaGBC" title="Branch &quot;1&quot; was taken 214 times"> + </span>]:<span class="tlaGNC">         214 :         } catch {</span></span>
+<span id="L561"><span class="lineNum">     561</span>                 :<span class="tlaGNC">         214 :             return;</span></span>
+<span id="L562"><span class="lineNum">     562</span>                 :             :         }</span>
+<span id="L563"><span class="lineNum">     563</span>                 :<span class="tlaGNC">         265 :         address fin = reg.entities().getAddress(pool.financier);</span></span>
+<span id="L564"><span class="lineNum">     564</span>                 :<span class="tlaGNC">         265 :         uint256 need;</span></span>
+<span id="L565"><span class="lineNum">     565</span>                 :<span class="tlaGNC">         530 :         for (uint256 i; i &lt; pool.invoiceIds.length; i++) need += (uint256(inft.getDataById(pool.invoiceIds[i]).value) * 90) / 100;</span></span>
+<span id="L566"><span class="lineNum">     566</span>            [<span class="tlaGBC" title="Branch 0 was taken 265 times"> + </span>]:<span class="tlaGNC">         265 :         if (need &gt; 0) _depositFor(fin, need);</span></span>
+<span id="L567"><span class="lineNum">     567</span>                 :<span class="tlaGNC">         265 :         vm.prank(fin);</span></span>
+<span id="L568"><span class="lineNum">     568</span>            [<span class="tlaGBC" title="Branch 0 was taken 265 times"> + </span>]:<span class="tlaGNC">         265 :         try reg.fundPool(poolId) {</span></span>
+<span id="L569"><span class="lineNum">     569</span>                 :<span class="tlaGNC">         162 :             funded++;</span></span>
+<span id="L570"><span class="lineNum">     570</span>                 :             :         } catch { }</span>
+<span id="L571"><span class="lineNum">     571</span>                 :             :     }</span>
+<span id="L572"><span class="lineNum">     572</span>                 :             : </span>
+<span id="L573"><span class="lineNum">     573</span>                 :<span class="tlaGNC">         520 :     function cancel(uint256 p) external {</span></span>
+<span id="L574"><span class="lineNum">     574</span>            [<span class="tlaUNC" title="Branch 0 was not taken"> - </span>]:<span class="tlaGNC">         520 :         if (poolIds.length == 0) return;</span></span>
+<span id="L575"><span class="lineNum">     575</span>                 :<span class="tlaGNC">         520 :         uint256 poolId = poolIds[p % poolIds.length];</span></span>
+<span id="L576"><span class="lineNum">     576</span>                 :<span class="tlaGNC">         520 :         Pool memory pool;</span></span>
+<span id="L577"><span class="lineNum">     577</span>            [<span class="tlaGBC" title="Branch 0 was taken 520 times"> + </span>]:<span class="tlaGNC">         520 :         try pnft.getPool(poolId) returns (Pool memory got) {</span></span>
+<span id="L578"><span class="lineNum">     578</span>                 :<span class="tlaGNC">         291 :             pool = got;</span></span>
+<span id="L579"><span class="lineNum">     579</span>            [<span class="tlaGBC" title="Branch &quot;1&quot; was taken 229 times"> + </span>]:<span class="tlaGNC">         229 :         } catch {</span></span>
+<span id="L580"><span class="lineNum">     580</span>                 :<span class="tlaGNC">         229 :             return;</span></span>
+<span id="L581"><span class="lineNum">     581</span>                 :             :         }</span>
+<span id="L582"><span class="lineNum">     582</span>                 :<span class="tlaGNC">         291 :         address fin = reg.entities().getAddress(pool.financier);</span></span>
+<span id="L583"><span class="lineNum">     583</span>                 :<span class="tlaGNC">         291 :         vm.prank(fin);</span></span>
+<span id="L584"><span class="lineNum">     584</span>            [<span class="tlaGBC" title="Branch 0 was taken 291 times"> + </span>]:<span class="tlaGNC">         291 :         try reg.cancelPool(poolId) { } catch { }</span></span>
+<span id="L585"><span class="lineNum">     585</span>                 :             :     }</span>
+<span id="L586"><span class="lineNum">     586</span>                 :             : </span>
+<span id="L587"><span class="lineNum">     587</span>                 :<span class="tlaGNC">         427 :     function settle(uint256 i) external {</span></span>
+<span id="L588"><span class="lineNum">     588</span>            [<span class="tlaUNC" title="Branch 0 was not taken"> - </span>]:<span class="tlaGNC">         427 :         if (invoiceIds.length == 0) return;</span></span>
+<span id="L589"><span class="lineNum">     589</span>                 :<span class="tlaGNC">         427 :         uint256 id = invoiceIds[i % invoiceIds.length];</span></span>
+<span id="L590"><span class="lineNum">     590</span>                 :<span class="tlaGNC">         427 :         Invoice memory inv = inft.getDataById(id);</span></span>
+<span id="L591"><span class="lineNum">     591</span>                 :<span class="tlaGNC">         427 :         address buyer = reg.entities().getAddress(inv.buyer);</span></span>
+<span id="L592"><span class="lineNum">     592</span>                 :<span class="tlaGNC">         427 :         _depositFor(buyer, inv.value);</span></span>
+<span id="L593"><span class="lineNum">     593</span>                 :<span class="tlaGNC">         427 :         vm.prank(buyer);</span></span>
+<span id="L594"><span class="lineNum">     594</span>            [<span class="tlaGBC" title="Branch 0 was taken 427 times"> + </span>]:<span class="tlaGNC">         427 :         try reg.settleInvoice(id) {</span></span>
+<span id="L595"><span class="lineNum">     595</span>                 :<span class="tlaGNC">          24 :             settled++;</span></span>
+<span id="L596"><span class="lineNum">     596</span>                 :             :         } catch { }</span>
+<span id="L597"><span class="lineNum">     597</span>                 :             :     }</span>
+<span id="L598"><span class="lineNum">     598</span>                 :             : </span>
+<span id="L599"><span class="lineNum">     599</span>                 :<span class="tlaGNC">         500 :     function markDefaulted(uint256 i) external {</span></span>
+<span id="L600"><span class="lineNum">     600</span>            [<span class="tlaUNC" title="Branch 0 was not taken"> - </span>]:<span class="tlaGNC">         500 :         if (invoiceIds.length == 0) return;</span></span>
+<span id="L601"><span class="lineNum">     601</span>            [<span class="tlaGBC" title="Branch 0 was taken 500 times"> + </span>]:<span class="tlaGNC">         500 :         try reg.markDefaulted(invoiceIds[i % invoiceIds.length]) { } catch { }</span></span>
+<span id="L602"><span class="lineNum">     602</span>                 :             :     }</span>
+<span id="L603"><span class="lineNum">     603</span>                 :             : </span>
+<span id="L604"><span class="lineNum">     604</span>                 :<span class="tlaGNC">         486 :     function warp(uint256 secs) external {</span></span>
+<span id="L605"><span class="lineNum">     605</span>                 :<span class="tlaGNC">         486 :         vm.warp(block.timestamp + bound(secs, 0, 20 days));</span></span>
+<span id="L606"><span class="lineNum">     606</span>                 :             :     }</span>
+<span id="L607"><span class="lineNum">     607</span>                 :             : }</span>
+<span id="L608"><span class="lineNum">     608</span>                 :             : </span>
+<span id="L609"><span class="lineNum">     609</span>                 :             : contract RegistryInvariantTest is StdInvariant, BaseTest {</span>
+<span id="L610"><span class="lineNum">     610</span>                 :             :     RegistryHandler internal handler;</span>
+<span id="L611"><span class="lineNum">     611</span>                 :             : </span>
+<span id="L612"><span class="lineNum">     612</span>                 :             :     function setUp() public override {</span>
+<span id="L613"><span class="lineNum">     613</span>                 :             :         super.setUp();</span>
+<span id="L614"><span class="lineNum">     614</span>                 :             : </span>
+<span id="L615"><span class="lineNum">     615</span>                 :             :         address[] memory s = new address[](1);</span>
+<span id="L616"><span class="lineNum">     616</span>                 :             :         s[0] = seller;</span>
+<span id="L617"><span class="lineNum">     617</span>                 :             :         address[] memory b = new address[](2);</span>
+<span id="L618"><span class="lineNum">     618</span>                 :             :         b[0] = buyer;</span>
+<span id="L619"><span class="lineNum">     619</span>                 :             :         b[1] = buyer2;</span>
+<span id="L620"><span class="lineNum">     620</span>                 :             :         address[] memory f = new address[](2);</span>
+<span id="L621"><span class="lineNum">     621</span>                 :             :         f[0] = financier;</span>
+<span id="L622"><span class="lineNum">     622</span>                 :             :         f[1] = financier2;</span>
+<span id="L623"><span class="lineNum">     623</span>                 :             : </span>
+<span id="L624"><span class="lineNum">     624</span>                 :             :         handler = new RegistryHandler(reg, inft, pnft, token, s, b, f);</span>
+<span id="L625"><span class="lineNum">     625</span>                 :             :         targetContract(address(handler));</span>
+<span id="L626"><span class="lineNum">     626</span>                 :             :     }</span>
+<span id="L627"><span class="lineNum">     627</span>                 :             : </span>
+<span id="L628"><span class="lineNum">     628</span>                 :             :     /// Every token in the registry is backed by exactly one ledger entry.</span>
+<span id="L629"><span class="lineNum">     629</span>                 :             :     function invariant_ledgerMatchesTokenBalance() public view {</span>
+<span id="L630"><span class="lineNum">     630</span>                 :             :         _assertSolvent();</span>
+<span id="L631"><span class="lineNum">     631</span>                 :             :     }</span>
+<span id="L632"><span class="lineNum">     632</span>                 :             : </span>
+<span id="L633"><span class="lineNum">     633</span>                 :             :     /// Tokens in the registry == everything deposited minus everything withdrawn.</span>
+<span id="L634"><span class="lineNum">     634</span>                 :             :     function invariant_tokenFlowIsConserved() public view {</span>
+<span id="L635"><span class="lineNum">     635</span>                 :             :         assertEq(token.balanceOf(address(reg)), handler.totalDeposited() - handler.totalWithdrawn());</span>
+<span id="L636"><span class="lineNum">     636</span>                 :             :     }</span>
+<span id="L637"><span class="lineNum">     637</span>                 :             : </span>
+<span id="L638"><span class="lineNum">     638</span>                 :             :     /// Sanity check on the handler itself: the interesting paths must actually be exercised.</span>
+<span id="L639"><span class="lineNum">     639</span>                 :             :     function invariant_callSummary() public view {</span>
+<span id="L640"><span class="lineNum">     640</span>                 :             :         console.log(&quot;invoices:&quot;, handler.invoiceCount(), &quot;funded:&quot;, handler.funded());</span>
+<span id="L641"><span class="lineNum">     641</span>                 :             :         console.log(&quot;settled:&quot;, handler.settled());</span>
+<span id="L642"><span class="lineNum">     642</span>                 :             :     }</span>
+<span id="L643"><span class="lineNum">     643</span>                 :             : </span>
+<span id="L644"><span class="lineNum">     644</span>                 :             :     /// An invoice's entity owner always matches its status.</span>
+<span id="L645"><span class="lineNum">     645</span>                 :             :     function invariant_ownershipMatchesStatus() public view {</span>
+<span id="L646"><span class="lineNum">     646</span>                 :             :         uint256 n = handler.invoiceCount();</span>
+<span id="L647"><span class="lineNum">     647</span>                 :             :         for (uint256 i = 0; i &lt; n; i++) {</span>
+<span id="L648"><span class="lineNum">     648</span>                 :             :             uint256 id = handler.invoiceIds(i);</span>
+<span id="L649"><span class="lineNum">     649</span>                 :             :             Invoice memory inv = inft.getDataById(id);</span>
+<span id="L650"><span class="lineNum">     650</span>                 :             :             bytes32 owner = inft.entityOwnerOf(id);</span>
+<span id="L651"><span class="lineNum">     651</span>                 :             : </span>
+<span id="L652"><span class="lineNum">     652</span>                 :             :             if (inv.status == Status.PENDING || inv.status == Status.REJECTED) {</span>
+<span id="L653"><span class="lineNum">     653</span>                 :             :                 assertEq(owner, OWNER_ENTITY);</span>
+<span id="L654"><span class="lineNum">     654</span>                 :             :             } else if (inv.status == Status.CONFIRMED || inv.status == Status.POOLED) {</span>
+<span id="L655"><span class="lineNum">     655</span>                 :             :                 assertEq(owner, inv.seller);</span>
+<span id="L656"><span class="lineNum">     656</span>                 :             :             } else if (inv.status == Status.FUNDED || inv.status == Status.SETTLED) {</span>
+<span id="L657"><span class="lineNum">     657</span>                 :             :                 assertTrue(owner == FIN_ENT || owner == FIN2_ENT);</span>
+<span id="L658"><span class="lineNum">     658</span>                 :             :             }</span>
+<span id="L659"><span class="lineNum">     659</span>                 :             :             // the ERC721 holder never changes</span>
+<span id="L660"><span class="lineNum">     660</span>                 :             :             assertEq(inft.ownerOf(id), address(reg));</span>
+<span id="L661"><span class="lineNum">     661</span>                 :             :         }</span>
+<span id="L662"><span class="lineNum">     662</span>                 :             :     }</span>
+<span id="L663"><span class="lineNum">     663</span>                 :             : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.0-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

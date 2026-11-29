@@ -1,0 +1,222 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - lcov.info - test/utils/test/utils/BaseTest.sol</title>
+  <link rel="stylesheet" type="text/css" href="../../../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../../../index.html">top level</a> - <a href="index.html">test/utils/test/utils</a> - BaseTest.sol<span style="font-size: 80%;"> (source / <a href="BaseTest.sol.func-c.html">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">lcov.info</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">92.5&nbsp;%</td>
+            <td class="headerCovTableEntry">67</td>
+            <td class="headerCovTableEntry">62</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-11-29 15:12:27</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">92.3&nbsp;%</td>
+            <td class="headerCovTableEntry">13</td>
+            <td class="headerCovTableEntry">12</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="headerItem">Branches:</td>
+            <td class="headerCovTableEntryHi">-</td>
+            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry">0</td>
+          </tr>
+                  <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 :             : // SPDX-License-Identifier: MIT</span>
+<span id="L2"><span class="lineNum">       2</span>                 :             : pragma solidity ^0.8.38;</span>
+<span id="L3"><span class="lineNum">       3</span>                 :             : </span>
+<span id="L4"><span class="lineNum">       4</span>                 :             : import { Test } from &quot;forge-std/Test.sol&quot;;</span>
+<span id="L5"><span class="lineNum">       5</span>                 :             : import { IERC20 } from &quot;@openzeppelin/contracts/token/ERC20/IERC20.sol&quot;;</span>
+<span id="L6"><span class="lineNum">       6</span>                 :             : import { EntityRegistry } from &quot;../../src/EntityRegistry.sol&quot;;</span>
+<span id="L7"><span class="lineNum">       7</span>                 :             : import { InvoiceNFT } from &quot;../../src/InvoiceNFT.sol&quot;;</span>
+<span id="L8"><span class="lineNum">       8</span>                 :             : import { FactoringPoolNFT } from &quot;../../src/FactoringPoolNFT.sol&quot;;</span>
+<span id="L9"><span class="lineNum">       9</span>                 :             : import { InvoiceRegistry } from &quot;../../src/InvoiceRegistry.sol&quot;;</span>
+<span id="L10"><span class="lineNum">      10</span>                 :             : import { Status, SELLER_ROLE, BUYER_ROLE, FINANCIER_ROLE, OWNER_ENTITY } from &quot;../../src/InvoiceTypes.sol&quot;;</span>
+<span id="L11"><span class="lineNum">      11</span>                 :             : import { MockERC20 } from &quot;../mocks/MockERC20.sol&quot;;</span>
+<span id="L12"><span class="lineNum">      12</span>                 :             : </span>
+<span id="L13"><span class="lineNum">      13</span>                 :             : /// @dev Full-system fixture: deploys and wires every contract exactly like script/Deploy.s.sol does, then</span>
+<span id="L14"><span class="lineNum">      14</span>                 :             : ///      registers one seller, two buyers and two financiers. `address(this)` is the platform owner/operator.</span>
+<span id="L15"><span class="lineNum">      15</span>                 :             : abstract contract BaseTest is Test {</span>
+<span id="L16"><span class="lineNum">      16</span>                 :             :     EntityRegistry internal entities;</span>
+<span id="L17"><span class="lineNum">      17</span>                 :             :     InvoiceNFT internal inft;</span>
+<span id="L18"><span class="lineNum">      18</span>                 :             :     FactoringPoolNFT internal pnft;</span>
+<span id="L19"><span class="lineNum">      19</span>                 :             :     InvoiceRegistry internal reg;</span>
+<span id="L20"><span class="lineNum">      20</span>                 :             :     MockERC20 internal token;</span>
+<span id="L21"><span class="lineNum">      21</span>                 :             : </span>
+<span id="L22"><span class="lineNum">      22</span>                 :             :     bytes32 internal constant SELLER_ENT = keccak256(&quot;seller-co&quot;);</span>
+<span id="L23"><span class="lineNum">      23</span>                 :             :     bytes32 internal constant BUYER_ENT = keccak256(&quot;buyer-co&quot;);</span>
+<span id="L24"><span class="lineNum">      24</span>                 :             :     bytes32 internal constant BUYER2_ENT = keccak256(&quot;buyer2-co&quot;);</span>
+<span id="L25"><span class="lineNum">      25</span>                 :             :     bytes32 internal constant FIN_ENT = keccak256(&quot;financier-co&quot;);</span>
+<span id="L26"><span class="lineNum">      26</span>                 :             :     bytes32 internal constant FIN2_ENT = keccak256(&quot;financier2-co&quot;);</span>
+<span id="L27"><span class="lineNum">      27</span>                 :             : </span>
+<span id="L28"><span class="lineNum">      28</span>                 :             :     address internal seller = makeAddr(&quot;seller&quot;);</span>
+<span id="L29"><span class="lineNum">      29</span>                 :             :     address internal sellerAlt = makeAddr(&quot;sellerAlt&quot;);</span>
+<span id="L30"><span class="lineNum">      30</span>                 :             :     address internal buyer = makeAddr(&quot;buyer&quot;);</span>
+<span id="L31"><span class="lineNum">      31</span>                 :             :     address internal buyer2 = makeAddr(&quot;buyer2&quot;);</span>
+<span id="L32"><span class="lineNum">      32</span>                 :             :     address internal financier = makeAddr(&quot;financier&quot;);</span>
+<span id="L33"><span class="lineNum">      33</span>                 :             :     address internal financier2 = makeAddr(&quot;financier2&quot;);</span>
+<span id="L34"><span class="lineNum">      34</span>                 :             :     address internal outsider = makeAddr(&quot;outsider&quot;);</span>
+<span id="L35"><span class="lineNum">      35</span>                 :             : </span>
+<span id="L36"><span class="lineNum">      36</span>                 :             :     uint96 internal constant VALUE = 1_000e18;</span>
+<span id="L37"><span class="lineNum">      37</span>                 :             :     string internal constant URI = &quot;ipfs://invoice&quot;;</span>
+<span id="L38"><span class="lineNum">      38</span>                 :             :     uint64 internal due;</span>
+<span id="L39"><span class="lineNum">      39</span>                 :             : </span>
+<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC tlaBgGNC">         104 :     function setUp() public virtual {</span></span>
+<span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">         104 :         vm.warp(1_700_000_000);</span></span>
+<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">         104 :         due = uint64(block.timestamp + 30 days);</span></span>
+<span id="L43"><span class="lineNum">      43</span>                 :             : </span>
+<span id="L44"><span class="lineNum">      44</span>                 :<span class="tlaGNC">         104 :         _deployAll(new MockERC20());</span></span>
+<span id="L45"><span class="lineNum">      45</span>                 :<span class="tlaGNC">         104 :         _registerParties();</span></span>
+<span id="L46"><span class="lineNum">      46</span>                 :             :     }</span>
+<span id="L47"><span class="lineNum">      47</span>                 :             : </span>
+<span id="L48"><span class="lineNum">      48</span>                 :<span class="tlaGNC">         106 :     function _deployAll(MockERC20 token_) internal {</span></span>
+<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">         106 :         token = token_;</span></span>
+<span id="L50"><span class="lineNum">      50</span>                 :<span class="tlaGNC">         106 :         entities = new EntityRegistry();</span></span>
+<span id="L51"><span class="lineNum">      51</span>                 :<span class="tlaGNC">         106 :         inft = new InvoiceNFT(entities);</span></span>
+<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaGNC">         106 :         pnft = new FactoringPoolNFT(entities, inft);</span></span>
+<span id="L53"><span class="lineNum">      53</span>                 :<span class="tlaGNC">         106 :         reg = new InvoiceRegistry(entities, inft, pnft, IERC20(address(token)));</span></span>
+<span id="L54"><span class="lineNum">      54</span>                 :             : </span>
+<span id="L55"><span class="lineNum">      55</span>                 :<span class="tlaGNC">         106 :         entities.link(address(reg), OWNER_ENTITY);</span></span>
+<span id="L56"><span class="lineNum">      56</span>                 :<span class="tlaGNC">         106 :         inft.grantRole(inft.MINTER_ROLE(), address(reg));</span></span>
+<span id="L57"><span class="lineNum">      57</span>                 :<span class="tlaGNC">         106 :         inft.grantRole(inft.UPDATER_ROLE(), address(reg));</span></span>
+<span id="L58"><span class="lineNum">      58</span>                 :<span class="tlaGNC">         106 :         inft.grantRole(inft.UPDATER_ROLE(), address(pnft));</span></span>
+<span id="L59"><span class="lineNum">      59</span>                 :<span class="tlaGNC">         106 :         pnft.transferOwnership(address(reg));</span></span>
+<span id="L60"><span class="lineNum">      60</span>                 :             : </span>
+<span id="L61"><span class="lineNum">      61</span>                 :<span class="tlaGNC">         106 :         inft.revokeRole(inft.MINTER_ROLE(), address(this));</span></span>
+<span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">         106 :         inft.revokeRole(inft.UPDATER_ROLE(), address(this));</span></span>
+<span id="L63"><span class="lineNum">      63</span>                 :             :     }</span>
+<span id="L64"><span class="lineNum">      64</span>                 :             : </span>
+<span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaGNC">         106 :     function _registerParties() internal {</span></span>
+<span id="L66"><span class="lineNum">      66</span>                 :<span class="tlaGNC">         106 :         entities.link(seller, SELLER_ENT);</span></span>
+<span id="L67"><span class="lineNum">      67</span>                 :<span class="tlaGNC">         106 :         entities.link(sellerAlt, SELLER_ENT);</span></span>
+<span id="L68"><span class="lineNum">      68</span>                 :<span class="tlaGNC">         106 :         entities.link(buyer, BUYER_ENT);</span></span>
+<span id="L69"><span class="lineNum">      69</span>                 :<span class="tlaGNC">         106 :         entities.link(buyer2, BUYER2_ENT);</span></span>
+<span id="L70"><span class="lineNum">      70</span>                 :<span class="tlaGNC">         106 :         entities.link(financier, FIN_ENT);</span></span>
+<span id="L71"><span class="lineNum">      71</span>                 :<span class="tlaGNC">         106 :         entities.link(financier2, FIN2_ENT);</span></span>
+<span id="L72"><span class="lineNum">      72</span>                 :             : </span>
+<span id="L73"><span class="lineNum">      73</span>                 :<span class="tlaGNC">         106 :         entities.grantEntityRole(SELLER_ENT, SELLER_ROLE);</span></span>
+<span id="L74"><span class="lineNum">      74</span>                 :<span class="tlaGNC">         106 :         entities.grantEntityRole(BUYER_ENT, BUYER_ROLE);</span></span>
+<span id="L75"><span class="lineNum">      75</span>                 :<span class="tlaGNC">         106 :         entities.grantEntityRole(BUYER2_ENT, BUYER_ROLE);</span></span>
+<span id="L76"><span class="lineNum">      76</span>                 :<span class="tlaGNC">         106 :         entities.grantEntityRole(FIN_ENT, FINANCIER_ROLE);</span></span>
+<span id="L77"><span class="lineNum">      77</span>                 :<span class="tlaGNC">         106 :         entities.grantEntityRole(FIN2_ENT, FINANCIER_ROLE);</span></span>
+<span id="L78"><span class="lineNum">      78</span>                 :             :     }</span>
+<span id="L79"><span class="lineNum">      79</span>                 :             : </span>
+<span id="L80"><span class="lineNum">      80</span>                 :<span class="tlaGNC">         854 :     function _tokenise(address from, address to, uint96 value, uint64 dueDate, string memory number) internal returns (uint256 id) {</span></span>
+<span id="L81"><span class="lineNum">      81</span>                 :<span class="tlaGNC">         854 :         vm.prank(from);</span></span>
+<span id="L82"><span class="lineNum">      82</span>                 :<span class="tlaGNC">         854 :         id = reg.tokeniseInvoice(to, value, dueDate, number, URI);</span></span>
+<span id="L83"><span class="lineNum">      83</span>                 :             :     }</span>
+<span id="L84"><span class="lineNum">      84</span>                 :             : </span>
+<span id="L85"><span class="lineNum">      85</span>                 :<span class="tlaGNC">          57 :     function _confirmed(string memory number) internal returns (uint256 id) {</span></span>
+<span id="L86"><span class="lineNum">      86</span>                 :<span class="tlaGNC">          57 :         id = _tokenise(seller, buyer, VALUE, due, number);</span></span>
+<span id="L87"><span class="lineNum">      87</span>                 :<span class="tlaGNC">          57 :         vm.prank(buyer);</span></span>
+<span id="L88"><span class="lineNum">      88</span>                 :<span class="tlaGNC">          57 :         reg.confirmInvoice(id);</span></span>
+<span id="L89"><span class="lineNum">      89</span>                 :             :     }</span>
+<span id="L90"><span class="lineNum">      90</span>                 :             : </span>
+<span id="L91"><span class="lineNum">      91</span>                 :<span class="tlaGNC">           3 :     function _confirmed(address from, address to, uint96 value, uint64 dueDate, string memory number) internal returns (uint256 id) {</span></span>
+<span id="L92"><span class="lineNum">      92</span>                 :<span class="tlaGNC">           3 :         id = _tokenise(from, to, value, dueDate, number);</span></span>
+<span id="L93"><span class="lineNum">      93</span>                 :<span class="tlaGNC">           3 :         vm.prank(to);</span></span>
+<span id="L94"><span class="lineNum">      94</span>                 :<span class="tlaGNC">           3 :         reg.confirmInvoice(id);</span></span>
+<span id="L95"><span class="lineNum">      95</span>                 :             :     }</span>
+<span id="L96"><span class="lineNum">      96</span>                 :             : </span>
+<span id="L97"><span class="lineNum">      97</span>                 :<span class="tlaGNC">        1561 :     function _deposit(address who, uint256 amount) internal {</span></span>
+<span id="L98"><span class="lineNum">      98</span>                 :<span class="tlaGNC">        1561 :         token.mint(who, amount);</span></span>
+<span id="L99"><span class="lineNum">      99</span>                 :<span class="tlaGNC">        1561 :         vm.startPrank(who);</span></span>
+<span id="L100"><span class="lineNum">     100</span>                 :<span class="tlaGNC">        1561 :         token.approve(address(reg), amount);</span></span>
+<span id="L101"><span class="lineNum">     101</span>                 :<span class="tlaGNC">        1561 :         reg.deposit(amount);</span></span>
+<span id="L102"><span class="lineNum">     102</span>                 :<span class="tlaGNC">        1561 :         vm.stopPrank();</span></span>
+<span id="L103"><span class="lineNum">     103</span>                 :             :     }</span>
+<span id="L104"><span class="lineNum">     104</span>                 :             : </span>
+<span id="L105"><span class="lineNum">     105</span>                 :<span class="tlaGNC">         813 :     function _pool(address who, uint256[] memory ids) internal returns (uint256 poolId) {</span></span>
+<span id="L106"><span class="lineNum">     106</span>                 :<span class="tlaGNC">         813 :         vm.prank(who);</span></span>
+<span id="L107"><span class="lineNum">     107</span>                 :<span class="tlaGNC">         813 :         poolId = reg.spinUpPool(ids);</span></span>
+<span id="L108"><span class="lineNum">     108</span>                 :             :     }</span>
+<span id="L109"><span class="lineNum">     109</span>                 :             : </span>
+<span id="L110"><span class="lineNum">     110</span>                 :<span class="tlaGNC">         812 :     function _ids(uint256 a) internal pure returns (uint256[] memory ids) {</span></span>
+<span id="L111"><span class="lineNum">     111</span>                 :<span class="tlaGNC">         812 :         ids = new uint256[](1);</span></span>
+<span id="L112"><span class="lineNum">     112</span>                 :<span class="tlaGNC">         812 :         ids[0] = a;</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 :             :     }</span>
+<span id="L114"><span class="lineNum">     114</span>                 :             : </span>
+<span id="L115"><span class="lineNum">     115</span>                 :<span class="tlaGNC">           7 :     function _ids(uint256 a, uint256 b) internal pure returns (uint256[] memory ids) {</span></span>
+<span id="L116"><span class="lineNum">     116</span>                 :<span class="tlaGNC">           7 :         ids = new uint256[](2);</span></span>
+<span id="L117"><span class="lineNum">     117</span>                 :<span class="tlaGNC">           7 :         ids[0] = a;</span></span>
+<span id="L118"><span class="lineNum">     118</span>                 :<span class="tlaGNC">           7 :         ids[1] = b;</span></span>
+<span id="L119"><span class="lineNum">     119</span>                 :             :     }</span>
+<span id="L120"><span class="lineNum">     120</span>                 :             : </span>
+<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaUNC tlaBgUNC">           0 :     function _ids(uint256 a, uint256 b, uint256 c) internal pure returns (uint256[] memory ids) {</span></span>
+<span id="L122"><span class="lineNum">     122</span>                 :<span class="tlaUNC">           0 :         ids = new uint256[](3);</span></span>
+<span id="L123"><span class="lineNum">     123</span>                 :<span class="tlaUNC">           0 :         ids[0] = a;</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaUNC">           0 :         ids[1] = b;</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaUNC">           0 :         ids[2] = c;</span></span>
+<span id="L126"><span class="lineNum">     126</span>                 :             :     }</span>
+<span id="L127"><span class="lineNum">     127</span>                 :             : </span>
+<span id="L128"><span class="lineNum">     128</span>                 :<span class="tlaGNC tlaBgGNC">          40 :     function _status(uint256 id) internal view returns (Status) {</span></span>
+<span id="L129"><span class="lineNum">     129</span>                 :<span class="tlaGNC">          40 :         return inft.getStatus(id);</span></span>
+<span id="L130"><span class="lineNum">     130</span>                 :             :     }</span>
+<span id="L131"><span class="lineNum">     131</span>                 :             : </span>
+<span id="L132"><span class="lineNum">     132</span>                 :             :     /// @dev Every token held by the registry must be backed by exactly one ledger entry.</span>
+<span id="L133"><span class="lineNum">     133</span>                 :<span class="tlaGNC">         777 :     function _assertSolvent() internal view {</span></span>
+<span id="L134"><span class="lineNum">     134</span>                 :<span class="tlaGNC">         777 :         uint256 sum = reg.claimable(OWNER_ENTITY) + reg.claimable(SELLER_ENT) + reg.claimable(BUYER_ENT) + reg.claimable(BUYER2_ENT) + reg.claimable(FIN_ENT) + reg.claimable(FIN2_ENT);</span></span>
+<span id="L135"><span class="lineNum">     135</span>                 :<span class="tlaGNC">         777 :         assertEq(token.balanceOf(address(reg)), sum, &quot;ledger != token balance&quot;);</span></span>
+<span id="L136"><span class="lineNum">     136</span>                 :             :     }</span>
+<span id="L137"><span class="lineNum">     137</span>                 :             : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.0-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

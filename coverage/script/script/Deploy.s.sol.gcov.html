@@ -1,0 +1,132 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - lcov.info - script/script/Deploy.s.sol</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html">top level</a> - <a href="index.html">script/script</a> - Deploy.s.sol<span style="font-size: 80%;"> (source / <a href="Deploy.s.sol.func-c.html">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">lcov.info</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">22</td>
+            <td class="headerCovTableEntry">22</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-11-29 15:12:27</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="headerItem">Branches:</td>
+            <td class="headerCovTableEntryHi">-</td>
+            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry">0</td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 :             : // SPDX-License-Identifier: MIT</span>
+<span id="L2"><span class="lineNum">       2</span>                 :             : pragma solidity ^0.8.38;</span>
+<span id="L3"><span class="lineNum">       3</span>                 :             : </span>
+<span id="L4"><span class="lineNum">       4</span>                 :             : import { Script, console } from &quot;forge-std/Script.sol&quot;;</span>
+<span id="L5"><span class="lineNum">       5</span>                 :             : import { IERC20 } from &quot;@openzeppelin/contracts/token/ERC20/IERC20.sol&quot;;</span>
+<span id="L6"><span class="lineNum">       6</span>                 :             : import { OWNER_ENTITY } from &quot;../src/InvoiceTypes.sol&quot;;</span>
+<span id="L7"><span class="lineNum">       7</span>                 :             : import { InvoiceRegistry } from &quot;../src/InvoiceRegistry.sol&quot;;</span>
+<span id="L8"><span class="lineNum">       8</span>                 :             : import { EntityRegistry } from &quot;../src/EntityRegistry.sol&quot;;</span>
+<span id="L9"><span class="lineNum">       9</span>                 :             : import { InvoiceNFT } from &quot;../src/InvoiceNFT.sol&quot;;</span>
+<span id="L10"><span class="lineNum">      10</span>                 :             : import { FactoringPoolNFT } from &quot;../src/FactoringPoolNFT.sol&quot;;</span>
+<span id="L11"><span class="lineNum">      11</span>                 :             : </span>
+<span id="L12"><span class="lineNum">      12</span>                 :             : contract DeployScript is Script {</span>
+<span id="L13"><span class="lineNum">      13</span>                 :<span class="tlaGNC tlaBgGNC">           6 :     function run() external returns (EntityRegistry entities, InvoiceNFT inft, FactoringPoolNFT pnft, InvoiceRegistry ir) {</span></span>
+<span id="L14"><span class="lineNum">      14</span>                 :<span class="tlaGNC">           6 :         uint256 deployerPrivateKey = vm.envUint(&quot;PRIVATE_KEY&quot;);</span></span>
+<span id="L15"><span class="lineNum">      15</span>                 :<span class="tlaGNC">           6 :         address tokenAddress = vm.envAddress(&quot;PAYMENT_TOKEN&quot;);</span></span>
+<span id="L16"><span class="lineNum">      16</span>                 :<span class="tlaGNC">           6 :         address deployer = vm.addr(deployerPrivateKey);</span></span>
+<span id="L17"><span class="lineNum">      17</span>                 :             : </span>
+<span id="L18"><span class="lineNum">      18</span>                 :<span class="tlaGNC">           6 :         console.log(&quot;Deploying with deployer:&quot;, deployer);</span></span>
+<span id="L19"><span class="lineNum">      19</span>                 :             : </span>
+<span id="L20"><span class="lineNum">      20</span>                 :<span class="tlaGNC">           6 :         vm.startBroadcast(deployerPrivateKey);</span></span>
+<span id="L21"><span class="lineNum">      21</span>                 :             : </span>
+<span id="L22"><span class="lineNum">      22</span>                 :<span class="tlaGNC">           6 :         entities = new EntityRegistry();</span></span>
+<span id="L23"><span class="lineNum">      23</span>                 :<span class="tlaGNC">           6 :         inft = new InvoiceNFT(entities);</span></span>
+<span id="L24"><span class="lineNum">      24</span>                 :<span class="tlaGNC">           6 :         pnft = new FactoringPoolNFT(entities, inft);</span></span>
+<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">           6 :         ir = new InvoiceRegistry(entities, inft, pnft, IERC20(tokenAddress));</span></span>
+<span id="L26"><span class="lineNum">      26</span>                 :             : </span>
+<span id="L27"><span class="lineNum">      27</span>                 :             :         // The registry contract is the wallet of the platform entity (holds NFTs not yet owned by a party).</span>
+<span id="L28"><span class="lineNum">      28</span>                 :<span class="tlaGNC">           6 :         entities.link(address(ir), OWNER_ENTITY);</span></span>
+<span id="L29"><span class="lineNum">      29</span>                 :<span class="tlaGNC">           6 :         inft.grantRole(inft.MINTER_ROLE(), address(ir));</span></span>
+<span id="L30"><span class="lineNum">      30</span>                 :<span class="tlaGNC">           6 :         inft.grantRole(inft.UPDATER_ROLE(), address(ir));</span></span>
+<span id="L31"><span class="lineNum">      31</span>                 :<span class="tlaGNC">           6 :         inft.grantRole(inft.UPDATER_ROLE(), address(pnft));</span></span>
+<span id="L32"><span class="lineNum">      32</span>                 :<span class="tlaGNC">           6 :         pnft.transferOwnership(address(ir));</span></span>
+<span id="L33"><span class="lineNum">      33</span>                 :             : </span>
+<span id="L34"><span class="lineNum">      34</span>                 :             :         // The deployer must not keep the power to mint invoices or rewrite their status.</span>
+<span id="L35"><span class="lineNum">      35</span>                 :             :         // DEFAULT_ADMIN_ROLE of InvoiceNFT (and OPERATOR/ADMIN of EntityRegistry) stays with the deployer: hand</span>
+<span id="L36"><span class="lineNum">      36</span>                 :             :         // those over to a multisig afterwards.</span>
+<span id="L37"><span class="lineNum">      37</span>                 :<span class="tlaGNC">           6 :         inft.revokeRole(inft.MINTER_ROLE(), deployer);</span></span>
+<span id="L38"><span class="lineNum">      38</span>                 :<span class="tlaGNC">           6 :         inft.revokeRole(inft.UPDATER_ROLE(), deployer);</span></span>
+<span id="L39"><span class="lineNum">      39</span>                 :             : </span>
+<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">           6 :         vm.stopBroadcast();</span></span>
+<span id="L41"><span class="lineNum">      41</span>                 :             : </span>
+<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">           6 :         console.log(&quot;EntityRegistry deployed at:&quot;, address(entities));</span></span>
+<span id="L43"><span class="lineNum">      43</span>                 :<span class="tlaGNC">           6 :         console.log(&quot;InvoiceNFT deployed at:&quot;, address(inft));</span></span>
+<span id="L44"><span class="lineNum">      44</span>                 :<span class="tlaGNC">           6 :         console.log(&quot;FactoringPoolNFT deployed at:&quot;, address(pnft));</span></span>
+<span id="L45"><span class="lineNum">      45</span>                 :<span class="tlaGNC">           6 :         console.log(&quot;InvoiceRegistry deployed at:&quot;, address(ir));</span></span>
+<span id="L46"><span class="lineNum">      46</span>                 :             :     }</span>
+<span id="L47"><span class="lineNum">      47</span>                 :             : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.0-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>
