@@ -15,7 +15,6 @@ import { InvoiceRegistry } from "../../src/InvoiceRegistry.sol";
 import { NonTransferable } from "../../src/NonTransferable.sol";
 import { Invoice, Pool, Status, WrongStatus, SELLER_ROLE, BUYER_ROLE, FINANCIER_ROLE, getKey, OWNER_ENTITY } from "../../src/InvoiceTypes.sol";
 
-
 contract DeploymentIntegrationTest is Test {
     uint256 internal constant DEPLOYER_KEY = 0xA11CE;
     address internal deployer;
@@ -103,7 +102,6 @@ contract DeploymentIntegrationTest is Test {
 }
 
 contract FactoringFlowIntegrationTest is BaseTest {
-
     function test_fullLifecycle_singleInvoice() public {
         // 1. seller tokenises
         uint256 id = _tokenise(seller, buyer, VALUE, due, "INV-001");
@@ -305,7 +303,7 @@ contract FactoringFlowIntegrationTest is BaseTest {
     function test_partialDefault_inPool_otherInvoicesStillFundedAndSettleable() public {
         uint256 early = _confirmed(seller, buyer, VALUE, uint64(block.timestamp + 3 days), "EARLY");
         uint256 late = _confirmed("LATE");
-    
+
         uint256 poolId = _pool(financier, _ids(early, late));
         _deposit(financier, 2_000e18);
 
@@ -649,13 +647,9 @@ contract RegistryInvariantTest is StdInvariant, BaseTest {
             Invoice memory inv = inft.getDataById(id);
             bytes32 owner = inft.entityOwnerOf(id);
 
-            if (inv.status == Status.PENDING || inv.status == Status.REJECTED) {
-                assertEq(owner, OWNER_ENTITY);
-            } else if (inv.status == Status.CONFIRMED || inv.status == Status.POOLED) {
-                assertEq(owner, inv.seller);
-            } else if (inv.status == Status.FUNDED || inv.status == Status.SETTLED) {
-                assertTrue(owner == FIN_ENT || owner == FIN2_ENT);
-            }
+            if (inv.status == Status.PENDING || inv.status == Status.REJECTED) assertEq(owner, OWNER_ENTITY);
+            else if (inv.status == Status.CONFIRMED || inv.status == Status.POOLED) assertEq(owner, inv.seller);
+            else if (inv.status == Status.FUNDED || inv.status == Status.SETTLED) assertTrue(owner == FIN_ENT || owner == FIN2_ENT);
             // the ERC721 holder never changes
             assertEq(inft.ownerOf(id), address(reg));
         }

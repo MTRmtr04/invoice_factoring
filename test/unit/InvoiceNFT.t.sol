@@ -32,7 +32,7 @@ contract InvoiceNFTTest is Test {
     string internal constant URI = "ipfs://abc";
 
     function setUp() public {
-    er = new EntityRegistry();
+        er = new EntityRegistry();
         nft = new InvoiceNFT(er);
 
         er.link(seller, S);

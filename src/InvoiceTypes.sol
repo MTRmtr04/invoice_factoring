@@ -35,7 +35,6 @@ bytes32 constant FINANCIER_ROLE = keccak256("FINANCIER_ROLE");
 
 bytes32 constant OWNER_ENTITY = ~bytes32(0);
 
-
 function calcPercentage(uint256 amount, uint256 percentage, uint256 denominator) pure returns (uint256 value) {
     value = (amount * percentage) / denominator;
 }
