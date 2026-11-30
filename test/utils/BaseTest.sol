@@ -38,7 +38,6 @@ abstract contract BaseTest is Test {
     uint64 internal due;
 
     function setUp() public virtual {
-        vm.warp(1_700_000_000);
         due = uint64(block.timestamp + 30 days);
 
         _deployAll(new MockERC20());

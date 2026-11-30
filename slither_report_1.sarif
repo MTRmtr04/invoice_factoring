@@ -1,0 +1,3345 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Slither",
+          "informationUri": "https://github.com/crytic/slither",
+          "version": "0.11.6",
+          "rules": [
+            {
+              "id": "0-1-incorrect-exp",
+              "name": "incorrect-exp",
+              "properties": {
+                "precision": "high",
+                "security-severity": "8.0"
+              },
+              "shortDescription": {
+                "text": "Incorrect exponentiation"
+              },
+              "help": {
+                "text": "Use the correct operator `**` for exponentiation."
+              }
+            },
+            {
+              "id": "1-1-divide-before-multiply",
+              "name": "divide-before-multiply",
+              "properties": {
+                "precision": "high",
+                "security-severity": "4.0"
+              },
+              "shortDescription": {
+                "text": "Divide before multiply"
+              },
+              "help": {
+                "text": "Consider ordering multiplication before division."
+              }
+            },
+            {
+              "id": "1-1-reentrancy-no-eth",
+              "name": "reentrancy-no-eth",
+              "properties": {
+                "precision": "high",
+                "security-severity": "4.0"
+              },
+              "shortDescription": {
+                "text": "Reentrancy vulnerabilities"
+              },
+              "help": {
+                "text": "Apply the [`check-effects-interactions` pattern](http://solidity.readthedocs.io/en/v0.4.21/security-considerations.html#re-entrancy)."
+              }
+            },
+            {
+              "id": "1-1-unused-return",
+              "name": "unused-return",
+              "properties": {
+                "precision": "high",
+                "security-severity": "4.0"
+              },
+              "shortDescription": {
+                "text": "Unused return"
+              },
+              "help": {
+                "text": "Ensure that all the return values of the function calls are used."
+              }
+            },
+            {
+              "id": "2-0-shadowing-local",
+              "name": "shadowing-local",
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "3.0"
+              },
+              "shortDescription": {
+                "text": "Local variable shadowing"
+              },
+              "help": {
+                "text": "Rename the local variables that shadow another component."
+              }
+            },
+            {
+              "id": "2-1-calls-loop",
+              "name": "calls-loop",
+              "properties": {
+                "precision": "high",
+                "security-severity": "3.0"
+              },
+              "shortDescription": {
+                "text": "Calls inside a loop"
+              },
+              "help": {
+                "text": "Favor [pull over push](https://consensysdiligence.github.io/smart-contract-best-practices/development-recommendations/general/external-calls/#favor-pull-over-push-for-external-calls) strategy for external calls."
+              }
+            },
+            {
+              "id": "2-1-reentrancy-benign",
+              "name": "reentrancy-benign",
+              "properties": {
+                "precision": "high",
+                "security-severity": "3.0"
+              },
+              "shortDescription": {
+                "text": "Reentrancy vulnerabilities"
+              },
+              "help": {
+                "text": "Apply the [`check-effects-interactions` pattern](http://solidity.readthedocs.io/en/v0.4.21/security-considerations.html#re-entrancy)."
+              }
+            },
+            {
+              "id": "2-1-reentrancy-events",
+              "name": "reentrancy-events",
+              "properties": {
+                "precision": "high",
+                "security-severity": "3.0"
+              },
+              "shortDescription": {
+                "text": "Reentrancy vulnerabilities"
+              },
+              "help": {
+                "text": "Apply the [`check-effects-interactions` pattern](https://docs.soliditylang.org/en/latest/security-considerations.html#re-entrancy)."
+              }
+            },
+            {
+              "id": "2-1-timestamp",
+              "name": "timestamp",
+              "properties": {
+                "precision": "high",
+                "security-severity": "3.0"
+              },
+              "shortDescription": {
+                "text": "Block timestamp"
+              },
+              "help": {
+                "text": "Avoid relying on `block.timestamp`."
+              }
+            },
+            {
+              "id": "3-0-assembly",
+              "name": "assembly",
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "0.0"
+              },
+              "shortDescription": {
+                "text": "Assembly usage"
+              },
+              "help": {
+                "text": "Do not use `evm` assembly."
+              }
+            },
+            {
+              "id": "3-0-pragma",
+              "name": "pragma",
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "0.0"
+              },
+              "shortDescription": {
+                "text": "Different pragma directives are used"
+              },
+              "help": {
+                "text": "Use one Solidity version."
+              }
+            },
+            {
+              "id": "3-0-solc-version",
+              "name": "solc-version",
+              "properties": {
+                "precision": "very-high",
+                "security-severity": "0.0"
+              },
+              "shortDescription": {
+                "text": "Incorrect versions of Solidity"
+              },
+              "help": {
+                "text": "\nDeploy with a recent version of Solidity (at least 0.8.0) with no known severe issues.\n\nUse a simple pragma version that allows any of these versions.\nConsider using the latest version of Solidity for testing."
+              }
+            },
+            {
+              "id": "3-1-too-many-digits",
+              "name": "too-many-digits",
+              "properties": {
+                "precision": "high",
+                "security-severity": "0.0"
+              },
+              "shortDescription": {
+                "text": "Too many digits"
+              },
+              "help": {
+                "text": "\nUse:\n- [Ether suffix](https://solidity.readthedocs.io/en/latest/units-and-global-variables.html#ether-units),\n- [Time suffix](https://solidity.readthedocs.io/en/latest/units-and-global-variables.html#time-units), or\n- [The scientific notation](https://solidity.readthedocs.io/en/latest/types.html#rational-and-integer-literals)\n"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "0-1-incorrect-exp",
+          "message": {
+            "text": "Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#206-277) has bitwise-xor operator ^ instead of the exponentiation operator **: \n\t - inverse = (3 * denominator) ^ 2 (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#259)\n",
+            "markdown": "[Math.mulDiv(uint256,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L206-L277) has bitwise-xor operator ^ instead of the exponentiation operator **: \n\t - [inverse = (3 * denominator) ^ 2](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L259)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 206,
+                  "endLine": 277
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "83603023c15885ad42ce01c58ca872dc8cbd223c57947d08d7918a4fd59ff82a"
+          }
+        },
+        {
+          "ruleId": "1-1-divide-before-multiply",
+          "message": {
+            "text": "Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#206-277) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#244)\n\t- inverse = (3 * denominator) ^ 2 (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#259)\n",
+            "markdown": "[Math.mulDiv(uint256,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L206-L277) performs a multiplication on the result of a division:\n\t- [denominator = denominator / twos](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L244)\n\t- [inverse = (3 * denominator) ^ 2](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L259)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 206,
+                  "endLine": 277
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "78de567e89c8d92ba286127f2401d3833fabd53e14fbf38553c805d401aefa35"
+          }
+        },
+        {
+          "ruleId": "1-1-divide-before-multiply",
+          "message": {
+            "text": "Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#206-277) performs a multiplication on the result of a division:\n\t- low = low / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#247)\n\t- result = low * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#274)\n",
+            "markdown": "[Math.mulDiv(uint256,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L206-L277) performs a multiplication on the result of a division:\n\t- [low = low / twos](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L247)\n\t- [result = low * inverse](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L274)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 206,
+                  "endLine": 277
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "8b7b598911a68095eb4b853e5972916725f5b9acd2def81703ebbfd6edc20533"
+          }
+        },
+        {
+          "ruleId": "1-1-divide-before-multiply",
+          "message": {
+            "text": "Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#206-277) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#244)\n\t- inverse *= 2 - denominator * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#265)\n",
+            "markdown": "[Math.mulDiv(uint256,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L206-L277) performs a multiplication on the result of a division:\n\t- [denominator = denominator / twos](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L244)\n\t- [inverse *= 2 - denominator * inverse](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L265)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 206,
+                  "endLine": 277
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "8d23869d6808590b4243d03e5263dec8d65bd46991a40de4edcd0785f2d6933d"
+          }
+        },
+        {
+          "ruleId": "1-1-divide-before-multiply",
+          "message": {
+            "text": "Math.invMod(uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#317-363) performs a multiplication on the result of a division:\n\t- quotient = gcd / remainder (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#339)\n\t- (gcd,remainder) = (remainder,gcd - remainder * quotient) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#341-348)\n",
+            "markdown": "[Math.invMod(uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L317-L363) performs a multiplication on the result of a division:\n\t- [quotient = gcd / remainder](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L339)\n\t- [(gcd,remainder) = (remainder,gcd - remainder * quotient)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L341-L348)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 317,
+                  "endLine": 363
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "8e730c3dca57b2bc6eefc8e55d5591610bba754f12e91d001d76536c11c7c174"
+          }
+        },
+        {
+          "ruleId": "1-1-divide-before-multiply",
+          "message": {
+            "text": "Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#206-277) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#244)\n\t- inverse *= 2 - denominator * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#264)\n",
+            "markdown": "[Math.mulDiv(uint256,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L206-L277) performs a multiplication on the result of a division:\n\t- [denominator = denominator / twos](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L244)\n\t- [inverse *= 2 - denominator * inverse](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L264)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 206,
+                  "endLine": 277
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "96b8f0c0471d04ca494a1eb1f6d41b964d7198b776a894d7f4b9a018b99fcb00"
+          }
+        },
+        {
+          "ruleId": "1-1-divide-before-multiply",
+          "message": {
+            "text": "Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#206-277) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#244)\n\t- inverse *= 2 - denominator * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#266)\n",
+            "markdown": "[Math.mulDiv(uint256,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L206-L277) performs a multiplication on the result of a division:\n\t- [denominator = denominator / twos](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L244)\n\t- [inverse *= 2 - denominator * inverse](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L266)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 206,
+                  "endLine": 277
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "d749c8ec4880f8e1322100d050046001f687f990117af3c3fed794954e9bc83d"
+          }
+        },
+        {
+          "ruleId": "1-1-divide-before-multiply",
+          "message": {
+            "text": "Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#206-277) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#244)\n\t- inverse *= 2 - denominator * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#267)\n",
+            "markdown": "[Math.mulDiv(uint256,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L206-L277) performs a multiplication on the result of a division:\n\t- [denominator = denominator / twos](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L244)\n\t- [inverse *= 2 - denominator * inverse](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L267)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 206,
+                  "endLine": 277
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "dceb850138674cff0efb9ce45492b1f3c832b4be04f9983e97cf9b519960630e"
+          }
+        },
+        {
+          "ruleId": "1-1-divide-before-multiply",
+          "message": {
+            "text": "Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#206-277) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#244)\n\t- inverse *= 2 - denominator * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#263)\n",
+            "markdown": "[Math.mulDiv(uint256,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L206-L277) performs a multiplication on the result of a division:\n\t- [denominator = denominator / twos](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L244)\n\t- [inverse *= 2 - denominator * inverse](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L263)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 206,
+                  "endLine": 277
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "f3c05efec8e6d330b72ecfb3a62a9cfa0a347f661b5735a7e7c2574a354ecc39"
+          }
+        },
+        {
+          "ruleId": "1-1-divide-before-multiply",
+          "message": {
+            "text": "Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#206-277) performs a multiplication on the result of a division:\n\t- denominator = denominator / twos (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#244)\n\t- inverse *= 2 - denominator * inverse (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#268)\n",
+            "markdown": "[Math.mulDiv(uint256,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L206-L277) performs a multiplication on the result of a division:\n\t- [denominator = denominator / twos](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L244)\n\t- [inverse *= 2 - denominator * inverse](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L268)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 206,
+                  "endLine": 277
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "fa74b1b14a018c9ef7dae16be9273aa6e4c2661ea05f93da50f1ba075d6b4ddc"
+          }
+        },
+        {
+          "ruleId": "1-1-reentrancy-no-eth",
+          "message": {
+            "text": "Reentrancy in InvoiceRegistry.settleInvoice(uint256) (src/InvoiceRegistry.sol#280-301):\n\tExternal calls:\n\t- inft.setStatus(invoiceId,Status.SETTLED) (src/InvoiceRegistry.sol#289)\n\tState variables written after the call(s):\n\t- claimable[bEntity] -= invoice.value (src/InvoiceRegistry.sol#296)\n\tInvoiceRegistry.claimable (src/InvoiceRegistry.sol#31) can be used in cross function reentrancies:\n\t- InvoiceRegistry.claimable (src/InvoiceRegistry.sol#31)\n\t- InvoiceRegistry.settleInvoice(uint256) (src/InvoiceRegistry.sol#280-301)\n\t- claimable[fEntity] += financierAmount (src/InvoiceRegistry.sol#297)\n\tInvoiceRegistry.claimable (src/InvoiceRegistry.sol#31) can be used in cross function reentrancies:\n\t- InvoiceRegistry.claimable (src/InvoiceRegistry.sol#31)\n\t- InvoiceRegistry.settleInvoice(uint256) (src/InvoiceRegistry.sol#280-301)\n\t- claimable[OWNER_ENTITY] += platformAmount (src/InvoiceRegistry.sol#298)\n\tInvoiceRegistry.claimable (src/InvoiceRegistry.sol#31) can be used in cross function reentrancies:\n\t- InvoiceRegistry.claimable (src/InvoiceRegistry.sol#31)\n\t- InvoiceRegistry.settleInvoice(uint256) (src/InvoiceRegistry.sol#280-301)\n",
+            "markdown": "Reentrancy in [InvoiceRegistry.settleInvoice(uint256)](src/InvoiceRegistry.sol#L280-L301):\n\tExternal calls:\n\t- [inft.setStatus(invoiceId,Status.SETTLED)](src/InvoiceRegistry.sol#L289)\n\tState variables written after the call(s):\n\t- [claimable[bEntity] -= invoice.value](src/InvoiceRegistry.sol#L296)\n\t[InvoiceRegistry.claimable](src/InvoiceRegistry.sol#L31) can be used in cross function reentrancies:\n\t- [InvoiceRegistry.claimable](src/InvoiceRegistry.sol#L31)\n\t- [InvoiceRegistry.settleInvoice(uint256)](src/InvoiceRegistry.sol#L280-L301)\n\t- [claimable[fEntity] += financierAmount](src/InvoiceRegistry.sol#L297)\n\t[InvoiceRegistry.claimable](src/InvoiceRegistry.sol#L31) can be used in cross function reentrancies:\n\t- [InvoiceRegistry.claimable](src/InvoiceRegistry.sol#L31)\n\t- [InvoiceRegistry.settleInvoice(uint256)](src/InvoiceRegistry.sol#L280-L301)\n\t- [claimable[OWNER_ENTITY] += platformAmount](src/InvoiceRegistry.sol#L298)\n\t[InvoiceRegistry.claimable](src/InvoiceRegistry.sol#L31) can be used in cross function reentrancies:\n\t- [InvoiceRegistry.claimable](src/InvoiceRegistry.sol#L31)\n\t- [InvoiceRegistry.settleInvoice(uint256)](src/InvoiceRegistry.sol#L280-L301)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 280,
+                  "endLine": 301
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "a137c404b719605c6ee1d3c566eaa1582da701031462ec9dd718e954b26ee2a4"
+          }
+        },
+        {
+          "ruleId": "1-1-reentrancy-no-eth",
+          "message": {
+            "text": "Reentrancy in InvoiceRegistry._fundInvoice(uint256,bytes32) (src/InvoiceRegistry.sol#233-263):\n\tExternal calls:\n\t- _setDefaulted(invoiceId) (src/InvoiceRegistry.sol#238)\n\t\t- inft.setStatus(invoiceId,Status.DEFAULTED) (src/InvoiceRegistry.sol#161)\n\t- inft.setStatus(invoiceId,Status.FUNDED) (src/InvoiceRegistry.sol#254)\n\tState variables written after the call(s):\n\t- claimable[fEntity] -= amount (src/InvoiceRegistry.sol#257)\n\tInvoiceRegistry.claimable (src/InvoiceRegistry.sol#31) can be used in cross function reentrancies:\n\t- InvoiceRegistry.claimable (src/InvoiceRegistry.sol#31)\n\t- InvoiceRegistry.settleInvoice(uint256) (src/InvoiceRegistry.sol#280-301)\n\t- claimable[sEntity] += amount (src/InvoiceRegistry.sol#258)\n\tInvoiceRegistry.claimable (src/InvoiceRegistry.sol#31) can be used in cross function reentrancies:\n\t- InvoiceRegistry.claimable (src/InvoiceRegistry.sol#31)\n\t- InvoiceRegistry.settleInvoice(uint256) (src/InvoiceRegistry.sol#280-301)\n",
+            "markdown": "Reentrancy in [InvoiceRegistry._fundInvoice(uint256,bytes32)](src/InvoiceRegistry.sol#L233-L263):\n\tExternal calls:\n\t- [_setDefaulted(invoiceId)](src/InvoiceRegistry.sol#L238)\n\t\t- [inft.setStatus(invoiceId,Status.DEFAULTED)](src/InvoiceRegistry.sol#L161)\n\t- [inft.setStatus(invoiceId,Status.FUNDED)](src/InvoiceRegistry.sol#L254)\n\tState variables written after the call(s):\n\t- [claimable[fEntity] -= amount](src/InvoiceRegistry.sol#L257)\n\t[InvoiceRegistry.claimable](src/InvoiceRegistry.sol#L31) can be used in cross function reentrancies:\n\t- [InvoiceRegistry.claimable](src/InvoiceRegistry.sol#L31)\n\t- [InvoiceRegistry.settleInvoice(uint256)](src/InvoiceRegistry.sol#L280-L301)\n\t- [claimable[sEntity] += amount](src/InvoiceRegistry.sol#L258)\n\t[InvoiceRegistry.claimable](src/InvoiceRegistry.sol#L31) can be used in cross function reentrancies:\n\t- [InvoiceRegistry.claimable](src/InvoiceRegistry.sol#L31)\n\t- [InvoiceRegistry.settleInvoice(uint256)](src/InvoiceRegistry.sol#L280-L301)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 233,
+                  "endLine": 263
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "abf173a9402c1810d38c20d7c009b27fa98c6fc353e6aa4f0cab34d26d0d73f4"
+          }
+        },
+        {
+          "ruleId": "1-1-unused-return",
+          "message": {
+            "text": "EntityRegistry.unlink(address) (src/EntityRegistry.sol#75-83) ignores return value by addresses[current].remove(wallet) (src/EntityRegistry.sol#81)\n",
+            "markdown": "[EntityRegistry.unlink(address)](src/EntityRegistry.sol#L75-L83) ignores return value by [addresses[current].remove(wallet)](src/EntityRegistry.sol#L81)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/EntityRegistry.sol"
+                },
+                "region": {
+                  "startLine": 75,
+                  "endLine": 83
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "1d89f204a0852770302940c11880e4abb28aa573d2f31a97b6622bf4b3c500f0"
+          }
+        },
+        {
+          "ruleId": "1-1-unused-return",
+          "message": {
+            "text": "EntityRegistry.link(address,bytes32) (src/EntityRegistry.sol#66-73) ignores return value by addresses[entityId].add(wallet) (src/EntityRegistry.sol#71)\n",
+            "markdown": "[EntityRegistry.link(address,bytes32)](src/EntityRegistry.sol#L66-L73) ignores return value by [addresses[entityId].add(wallet)](src/EntityRegistry.sol#L71)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/EntityRegistry.sol"
+                },
+                "region": {
+                  "startLine": 66,
+                  "endLine": 73
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "94e7834e936a34de361e206a2754d5ecef193710f3747bc6dc8fccc6d8ad73a2"
+          }
+        },
+        {
+          "ruleId": "2-0-shadowing-local",
+          "message": {
+            "text": "NonTransferable.constructor(IEntityRegistry,string,string).symbol (src/NonTransferable.sol#26) shadows:\n\t- ERC721.symbol() (lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#71-73) (function)\n\t- IERC721Metadata.symbol() (lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol#21) (function)\n",
+            "markdown": "[NonTransferable.constructor(IEntityRegistry,string,string).symbol](src/NonTransferable.sol#L26) shadows:\n\t- [ERC721.symbol()](lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#L71-L73) (function)\n\t- [IERC721Metadata.symbol()](lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol#L21) (function)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/NonTransferable.sol"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "25b81a199804d944675f4dc7e67dbafd0b57e57a1a1a00099fb95b698f8c2252"
+          }
+        },
+        {
+          "ruleId": "2-0-shadowing-local",
+          "message": {
+            "text": "NonTransferable.constructor(IEntityRegistry,string,string).name (src/NonTransferable.sol#26) shadows:\n\t- ERC721.name() (lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#66-68) (function)\n\t- IERC721Metadata.name() (lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol#16) (function)\n",
+            "markdown": "[NonTransferable.constructor(IEntityRegistry,string,string).name](src/NonTransferable.sol#L26) shadows:\n\t- [ERC721.name()](lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#L66-L68) (function)\n\t- [IERC721Metadata.name()](lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol#L16) (function)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/NonTransferable.sol"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "b8ab907470b398ac6c472e655006790286d7ab02ae29f33386926db617019b84"
+          }
+        },
+        {
+          "ruleId": "2-1-calls-loop",
+          "message": {
+            "text": "InvoiceRegistry._fundInvoice(uint256,bytes32) (src/InvoiceRegistry.sol#233-263) has external calls inside a loop: inft.move(sEntity,fEntity,invoiceId) (src/InvoiceRegistry.sol#260)\n\tCalls stack containing the loop:\n\t\tInvoiceRegistry.fundPool(uint256)\n",
+            "markdown": "[InvoiceRegistry._fundInvoice(uint256,bytes32)](src/InvoiceRegistry.sol#L233-L263) has external calls inside a loop: [inft.move(sEntity,fEntity,invoiceId)](src/InvoiceRegistry.sol#L260)\n\tCalls stack containing the loop:\n\t\tInvoiceRegistry.fundPool(uint256)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 233,
+                  "endLine": 263
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "483d715dfcc5c91ee0596596e5728dbb86cad709b7070e1a77d02606e987a2df"
+          }
+        },
+        {
+          "ruleId": "2-1-calls-loop",
+          "message": {
+            "text": "InvoiceRegistry.cancelPool(uint256) (src/InvoiceRegistry.sol#214-230) has external calls inside a loop: inft.getStatus(invoiceId) == Status.POOLED (src/InvoiceRegistry.sol#226)\n",
+            "markdown": "[InvoiceRegistry.cancelPool(uint256)](src/InvoiceRegistry.sol#L214-L230) has external calls inside a loop: [inft.getStatus(invoiceId) == Status.POOLED](src/InvoiceRegistry.sol#L226)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 214,
+                  "endLine": 230
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "7b6503f46d130d8bccf673e960049327408bb0bde50a21fb6fca7605fac00315"
+          }
+        },
+        {
+          "ruleId": "2-1-calls-loop",
+          "message": {
+            "text": "InvoiceRegistry._fundInvoice(uint256,bytes32) (src/InvoiceRegistry.sol#233-263) has external calls inside a loop: inft.setStatus(invoiceId,Status.FUNDED) (src/InvoiceRegistry.sol#254)\n\tCalls stack containing the loop:\n\t\tInvoiceRegistry.fundPool(uint256)\n",
+            "markdown": "[InvoiceRegistry._fundInvoice(uint256,bytes32)](src/InvoiceRegistry.sol#L233-L263) has external calls inside a loop: [inft.setStatus(invoiceId,Status.FUNDED)](src/InvoiceRegistry.sol#L254)\n\tCalls stack containing the loop:\n\t\tInvoiceRegistry.fundPool(uint256)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 233,
+                  "endLine": 263
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "9007fbac69a50c2596cac2fad764e7a8f0b1291319f31efb5927b250b0aa6fb7"
+          }
+        },
+        {
+          "ruleId": "2-1-calls-loop",
+          "message": {
+            "text": "FactoringPoolNFT.spinUp(bytes32,uint256[]) (src/FactoringPoolNFT.sol#27-50) has external calls inside a loop: invoices.setStatus(invoiceId,Status.POOLED) (src/FactoringPoolNFT.sol#40)\n",
+            "markdown": "[FactoringPoolNFT.spinUp(bytes32,uint256[])](src/FactoringPoolNFT.sol#L27-L50) has external calls inside a loop: [invoices.setStatus(invoiceId,Status.POOLED)](src/FactoringPoolNFT.sol#L40)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/FactoringPoolNFT.sol"
+                },
+                "region": {
+                  "startLine": 27,
+                  "endLine": 50
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "c24fb274ec26c44f57c252c717bd14de6d1a1fa412c369043604fef4e0fd0a9e"
+          }
+        },
+        {
+          "ruleId": "2-1-calls-loop",
+          "message": {
+            "text": "InvoiceRegistry._setDefaulted(uint256) (src/InvoiceRegistry.sol#160-163) has external calls inside a loop: inft.setStatus(invoiceId,Status.DEFAULTED) (src/InvoiceRegistry.sol#161)\n\tCalls stack containing the loop:\n\t\tInvoiceRegistry.fundPool(uint256)\n\t\tInvoiceRegistry._fundInvoice(uint256,bytes32)\n",
+            "markdown": "[InvoiceRegistry._setDefaulted(uint256)](src/InvoiceRegistry.sol#L160-L163) has external calls inside a loop: [inft.setStatus(invoiceId,Status.DEFAULTED)](src/InvoiceRegistry.sol#L161)\n\tCalls stack containing the loop:\n\t\tInvoiceRegistry.fundPool(uint256)\n\t\tInvoiceRegistry._fundInvoice(uint256,bytes32)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 160,
+                  "endLine": 163
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "ca50074bbb95cb038c69e4ed40be45d9d374695ea838d9992777c4e601913eca"
+          }
+        },
+        {
+          "ruleId": "2-1-calls-loop",
+          "message": {
+            "text": "InvoiceRegistry.cancelPool(uint256) (src/InvoiceRegistry.sol#214-230) has external calls inside a loop: inft.setStatus(invoiceId,Status.CONFIRMED) (src/InvoiceRegistry.sol#226)\n",
+            "markdown": "[InvoiceRegistry.cancelPool(uint256)](src/InvoiceRegistry.sol#L214-L230) has external calls inside a loop: [inft.setStatus(invoiceId,Status.CONFIRMED)](src/InvoiceRegistry.sol#L226)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 214,
+                  "endLine": 230
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "ecfaaf2770d97fdc767bbb2bcb9e042ec197781a17ab20e195416dcfb52855d3"
+          }
+        },
+        {
+          "ruleId": "2-1-calls-loop",
+          "message": {
+            "text": "InvoiceRegistry._fundInvoice(uint256,bytes32) (src/InvoiceRegistry.sol#233-263) has external calls inside a loop: invoice = inft.getDataById(invoiceId) (src/InvoiceRegistry.sol#234)\n\tCalls stack containing the loop:\n\t\tInvoiceRegistry.fundPool(uint256)\n",
+            "markdown": "[InvoiceRegistry._fundInvoice(uint256,bytes32)](src/InvoiceRegistry.sol#L233-L263) has external calls inside a loop: [invoice = inft.getDataById(invoiceId)](src/InvoiceRegistry.sol#L234)\n\tCalls stack containing the loop:\n\t\tInvoiceRegistry.fundPool(uint256)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 233,
+                  "endLine": 263
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "eebfc75cf3d8610b432bb72ff203518a7824fd823e41398a3f7ddae60f7c1313"
+          }
+        },
+        {
+          "ruleId": "2-1-calls-loop",
+          "message": {
+            "text": "FactoringPoolNFT.spinUp(bytes32,uint256[]) (src/FactoringPoolNFT.sol#27-50) has external calls inside a loop: status = invoices.getStatus(invoiceId) (src/FactoringPoolNFT.sol#36)\n",
+            "markdown": "[FactoringPoolNFT.spinUp(bytes32,uint256[])](src/FactoringPoolNFT.sol#L27-L50) has external calls inside a loop: [status = invoices.getStatus(invoiceId)](src/FactoringPoolNFT.sol#L36)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/FactoringPoolNFT.sol"
+                },
+                "region": {
+                  "startLine": 27,
+                  "endLine": 50
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "f588cab803f312ece9c54de608791300128bc6bf5cf6b0987f592ee63bbe0ce9"
+          }
+        },
+        {
+          "ruleId": "2-1-reentrancy-benign",
+          "message": {
+            "text": "Reentrancy in FactoringPoolNFT.spinUp(bytes32,uint256[]) (src/FactoringPoolNFT.sol#27-50):\n\tExternal calls:\n\t- invoices.setStatus(invoiceId,Status.POOLED) (src/FactoringPoolNFT.sol#40)\n\tState variables written after the call(s):\n\t- _mint(msg.sender,poolId) (src/FactoringPoolNFT.sol#47)\n\t\t- _balances[from] -= 1 (lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#230)\n\t\t- _balances[to] += 1 (lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#236)\n\t- _entityOwners[poolId] = OWNER_ENTITY (src/FactoringPoolNFT.sol#46)\n\t- _mint(msg.sender,poolId) (src/FactoringPoolNFT.sol#47)\n\t\t- _owners[tokenId] = to (lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#240)\n\t- _mint(msg.sender,poolId) (src/FactoringPoolNFT.sol#47)\n\t\t- _tokenApprovals[tokenId] = to (lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#398)\n\t- pools[poolId] = Pool(fEntity,invoiceIds) (src/FactoringPoolNFT.sol#43)\n",
+            "markdown": "Reentrancy in [FactoringPoolNFT.spinUp(bytes32,uint256[])](src/FactoringPoolNFT.sol#L27-L50):\n\tExternal calls:\n\t- [invoices.setStatus(invoiceId,Status.POOLED)](src/FactoringPoolNFT.sol#L40)\n\tState variables written after the call(s):\n\t- [_mint(msg.sender,poolId)](src/FactoringPoolNFT.sol#L47)\n\t\t- [_balances[from] -= 1](lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#L230)\n\t\t- [_balances[to] += 1](lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#L236)\n\t- [_entityOwners[poolId] = OWNER_ENTITY](src/FactoringPoolNFT.sol#L46)\n\t- [_mint(msg.sender,poolId)](src/FactoringPoolNFT.sol#L47)\n\t\t- [_owners[tokenId] = to](lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#L240)\n\t- [_mint(msg.sender,poolId)](src/FactoringPoolNFT.sol#L47)\n\t\t- [_tokenApprovals[tokenId] = to](lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#L398)\n\t- [pools[poolId] = Pool(fEntity,invoiceIds)](src/FactoringPoolNFT.sol#L43)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/FactoringPoolNFT.sol"
+                },
+                "region": {
+                  "startLine": 27,
+                  "endLine": 50
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "d3636160349e2413291218d2162ada11de91207d09e1ac4fdf8ce9d3db8ae4bc"
+          }
+        },
+        {
+          "ruleId": "2-1-reentrancy-events",
+          "message": {
+            "text": "Reentrancy in InvoiceRegistry._setDefaulted(uint256) (src/InvoiceRegistry.sol#160-163):\n\tExternal calls:\n\t- inft.setStatus(invoiceId,Status.DEFAULTED) (src/InvoiceRegistry.sol#161)\n\tEvent emitted after the call(s):\n\t- InvoiceDefaulted(invoiceId) (src/InvoiceRegistry.sol#162)\n",
+            "markdown": "Reentrancy in [InvoiceRegistry._setDefaulted(uint256)](src/InvoiceRegistry.sol#L160-L163):\n\tExternal calls:\n\t- [inft.setStatus(invoiceId,Status.DEFAULTED)](src/InvoiceRegistry.sol#L161)\n\tEvent emitted after the call(s):\n\t- [InvoiceDefaulted(invoiceId)](src/InvoiceRegistry.sol#L162)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 160,
+                  "endLine": 163
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "53a010e26be8bb65f57224749608075de7c7ff02401d3901ec1ef70444e9f1b1"
+          }
+        },
+        {
+          "ruleId": "2-1-reentrancy-events",
+          "message": {
+            "text": "Reentrancy in InvoiceRegistry.confirmInvoice(uint256) (src/InvoiceRegistry.sol#178-192):\n\tExternal calls:\n\t- inft.setStatus(invoiceId,Status.CONFIRMED) (src/InvoiceRegistry.sol#186)\n\t- inft.move(OWNER_ENTITY,invoice.seller,invoiceId) (src/InvoiceRegistry.sol#189)\n\tEvent emitted after the call(s):\n\t- InvoiceConfirmed(invoiceId,bEntity) (src/InvoiceRegistry.sol#191)\n",
+            "markdown": "Reentrancy in [InvoiceRegistry.confirmInvoice(uint256)](src/InvoiceRegistry.sol#L178-L192):\n\tExternal calls:\n\t- [inft.setStatus(invoiceId,Status.CONFIRMED)](src/InvoiceRegistry.sol#L186)\n\t- [inft.move(OWNER_ENTITY,invoice.seller,invoiceId)](src/InvoiceRegistry.sol#L189)\n\tEvent emitted after the call(s):\n\t- [InvoiceConfirmed(invoiceId,bEntity)](src/InvoiceRegistry.sol#L191)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 178,
+                  "endLine": 192
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "5457d0a8add2c737c5de12ae8aa397ab83a879c074f11c33c5ac171e9603bd95"
+          }
+        },
+        {
+          "ruleId": "2-1-reentrancy-events",
+          "message": {
+            "text": "Reentrancy in InvoiceRegistry.settleInvoice(uint256) (src/InvoiceRegistry.sol#280-301):\n\tExternal calls:\n\t- inft.setStatus(invoiceId,Status.SETTLED) (src/InvoiceRegistry.sol#289)\n\tEvent emitted after the call(s):\n\t- InvoiceSettled(invoiceId,fEntity,financierAmount,platformAmount) (src/InvoiceRegistry.sol#300)\n",
+            "markdown": "Reentrancy in [InvoiceRegistry.settleInvoice(uint256)](src/InvoiceRegistry.sol#L280-L301):\n\tExternal calls:\n\t- [inft.setStatus(invoiceId,Status.SETTLED)](src/InvoiceRegistry.sol#L289)\n\tEvent emitted after the call(s):\n\t- [InvoiceSettled(invoiceId,fEntity,financierAmount,platformAmount)](src/InvoiceRegistry.sol#L300)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 280,
+                  "endLine": 301
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "6cf1450d9e7beeb415af52f7f0026b0b8ff5cc4c68b1a58cd923f142f52a7a24"
+          }
+        },
+        {
+          "ruleId": "2-1-reentrancy-events",
+          "message": {
+            "text": "Reentrancy in InvoiceRegistry.rejectInvoice(uint256) (src/InvoiceRegistry.sol#194-205):\n\tExternal calls:\n\t- inft.setStatus(invoiceId,Status.REJECTED) (src/InvoiceRegistry.sol#202)\n\tEvent emitted after the call(s):\n\t- InvoiceRejected(invoiceId,bEntity) (src/InvoiceRegistry.sol#204)\n",
+            "markdown": "Reentrancy in [InvoiceRegistry.rejectInvoice(uint256)](src/InvoiceRegistry.sol#L194-L205):\n\tExternal calls:\n\t- [inft.setStatus(invoiceId,Status.REJECTED)](src/InvoiceRegistry.sol#L202)\n\tEvent emitted after the call(s):\n\t- [InvoiceRejected(invoiceId,bEntity)](src/InvoiceRegistry.sol#L204)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 194,
+                  "endLine": 205
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "72ed74a36d71fad30ee3d671ea6c3af3a6c8fffe48e20cff0997ae5ce4805f5d"
+          }
+        },
+        {
+          "ruleId": "2-1-reentrancy-events",
+          "message": {
+            "text": "Reentrancy in FactoringPoolNFT.spinUp(bytes32,uint256[]) (src/FactoringPoolNFT.sol#27-50):\n\tExternal calls:\n\t- invoices.setStatus(invoiceId,Status.POOLED) (src/FactoringPoolNFT.sol#40)\n\tEvent emitted after the call(s):\n\t- Approval(owner,to,tokenId) (lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#394)\n\t\t- _mint(msg.sender,poolId) (src/FactoringPoolNFT.sol#47)\n\t- PoolCreated(poolId,fEntity,invoiceIds) (src/FactoringPoolNFT.sol#49)\n\t- Transfer(from,to,tokenId) (lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#242)\n\t\t- _mint(msg.sender,poolId) (src/FactoringPoolNFT.sol#47)\n",
+            "markdown": "Reentrancy in [FactoringPoolNFT.spinUp(bytes32,uint256[])](src/FactoringPoolNFT.sol#L27-L50):\n\tExternal calls:\n\t- [invoices.setStatus(invoiceId,Status.POOLED)](src/FactoringPoolNFT.sol#L40)\n\tEvent emitted after the call(s):\n\t- [Approval(owner,to,tokenId)](lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#L394)\n\t\t- [_mint(msg.sender,poolId)](src/FactoringPoolNFT.sol#L47)\n\t- [PoolCreated(poolId,fEntity,invoiceIds)](src/FactoringPoolNFT.sol#L49)\n\t- [Transfer(from,to,tokenId)](lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#L242)\n\t\t- [_mint(msg.sender,poolId)](src/FactoringPoolNFT.sol#L47)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/FactoringPoolNFT.sol"
+                },
+                "region": {
+                  "startLine": 27,
+                  "endLine": 50
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "ab23bc62f3b5d2aa249b6dcca4c64b7f9f8ff274a41c27ecb17f02e1e74fa1f8"
+          }
+        },
+        {
+          "ruleId": "2-1-reentrancy-events",
+          "message": {
+            "text": "Reentrancy in InvoiceRegistry.tokeniseInvoice(address,uint96,uint64,string,string) (src/InvoiceRegistry.sol#146-154):\n\tExternal calls:\n\t- tokenId = inft.mint(msg.sender,buyer,dueDate,value,invoiceNumber,uri) (src/InvoiceRegistry.sol#152)\n\tEvent emitted after the call(s):\n\t- InvoiceTokenised(tokenId,msg.sender,buyer,value,dueDate,invoiceNumber,uri) (src/InvoiceRegistry.sol#153)\n",
+            "markdown": "Reentrancy in [InvoiceRegistry.tokeniseInvoice(address,uint96,uint64,string,string)](src/InvoiceRegistry.sol#L146-L154):\n\tExternal calls:\n\t- [tokenId = inft.mint(msg.sender,buyer,dueDate,value,invoiceNumber,uri)](src/InvoiceRegistry.sol#L152)\n\tEvent emitted after the call(s):\n\t- [InvoiceTokenised(tokenId,msg.sender,buyer,value,dueDate,invoiceNumber,uri)](src/InvoiceRegistry.sol#L153)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 146,
+                  "endLine": 154
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "c60a558c52b4e1d6d2958f47a590c47333adfc19ab079569b9ac41ca54dd4bdd"
+          }
+        },
+        {
+          "ruleId": "2-1-timestamp",
+          "message": {
+            "text": "InvoiceRegistry._isOverdue(Invoice) (src/InvoiceRegistry.sol#156-158) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- invoice.dueDate < block.timestamp (src/InvoiceRegistry.sol#157)\n",
+            "markdown": "[InvoiceRegistry._isOverdue(Invoice)](src/InvoiceRegistry.sol#L156-L158) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- [invoice.dueDate < block.timestamp](src/InvoiceRegistry.sol#L157)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 156,
+                  "endLine": 158
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "7a1cdf15f644ee8dc5079d9c6bcca96aaf1bee5d26b95b85b2804fba95eec453"
+          }
+        },
+        {
+          "ruleId": "2-1-timestamp",
+          "message": {
+            "text": "InvoiceRegistry._fundInvoice(uint256,bytes32) (src/InvoiceRegistry.sol#233-263) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- ! defaulted && invoice.status == Status.POOLED && _isOverdue(invoice) (src/InvoiceRegistry.sol#237)\n",
+            "markdown": "[InvoiceRegistry._fundInvoice(uint256,bytes32)](src/InvoiceRegistry.sol#L233-L263) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- [! defaulted && invoice.status == Status.POOLED && _isOverdue(invoice)](src/InvoiceRegistry.sol#L237)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 233,
+                  "endLine": 263
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "cbe083b41bba3130c031b8aae68b695c154696d8904340a738ad28063732d66d"
+          }
+        },
+        {
+          "ruleId": "2-1-timestamp",
+          "message": {
+            "text": "InvoiceRegistry.tokeniseInvoice(address,uint96,uint64,string,string) (src/InvoiceRegistry.sol#146-154) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- dueDate < block.timestamp (src/InvoiceRegistry.sol#147)\n",
+            "markdown": "[InvoiceRegistry.tokeniseInvoice(address,uint96,uint64,string,string)](src/InvoiceRegistry.sol#L146-L154) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- [dueDate < block.timestamp](src/InvoiceRegistry.sol#L147)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/InvoiceRegistry.sol"
+                },
+                "region": {
+                  "startLine": 146,
+                  "endLine": 154
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "f2ea834755bcb124c8486c8f55d271a47174fb7c810480959f4b9b85f8f61911"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Strings.toChecksumHexString(address) (lib/openzeppelin-contracts/contracts/utils/Strings.sol#108-126) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Strings.sol#113-115)\n",
+            "markdown": "[Strings.toChecksumHexString(address)](lib/openzeppelin-contracts/contracts/utils/Strings.sol#L108-L126) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Strings.sol#L113-L115)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Strings.sol"
+                },
+                "region": {
+                  "startLine": 108,
+                  "endLine": 126
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "01b8225cb5501b3628ba4d3959357c5695c261699c4538562a17c772e828ad50"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SlotDerivation.deriveArray(bytes32) (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#64-69) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#65-68)\n",
+            "markdown": "[SlotDerivation.deriveArray(bytes32)](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L64-L69) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L65-L68)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol"
+                },
+                "region": {
+                  "startLine": 64,
+                  "endLine": 69
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "05aafba3669d062269120696b2c8e22901380785e610bcca6e05a0620187ea99"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Math.tryMul(uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#73-84) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#76-80)\n",
+            "markdown": "[Math.tryMul(uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L73-L84) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L76-L80)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 73,
+                  "endLine": 84
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "0614eaa799c65c7a0dd915c72c766983762e740a48c1b88d4d9b80d132c5e1f7"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Math._zeroBytes(bytes) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#478-490) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#482-484)\n",
+            "markdown": "[Math._zeroBytes(bytes)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L478-L490) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L482-L484)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 478,
+                  "endLine": 490
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "0aca81f4c74fc46475cf143b1175b6644f87efde3400099cf420cc6d46132992"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "StorageSlot.getAddressSlot(bytes32) (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#66-70) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#67-69)\n",
+            "markdown": "[StorageSlot.getAddressSlot(bytes32)](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L66-L70) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L67-L69)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol"
+                },
+                "region": {
+                  "startLine": 66,
+                  "endLine": 70
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "0cb0950f0a0659779cfbb710140755d3c77f5a3e0cd20665f14e2c29ffa77241"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Math.mul512(uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#37-46) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#41-45)\n",
+            "markdown": "[Math.mul512(uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L37-L46) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L41-L45)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 37,
+                  "endLine": 46
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "168b15c466213dab4f22538081a848ff5bb2677ed1f68f8a6e3c5cec40bb386c"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.splice(uint256[],uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#657-669) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#663-666)\n",
+            "markdown": "[Arrays.splice(uint256[],uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L657-L669) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L663-L666)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 657,
+                  "endLine": 669
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "1b29d0bc5b748ec107f93f78eb0ab156c8a6c2de107e3ae253bf1b8a97d9d8f5"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Math.mulDiv(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#206-277) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#229-236)\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#242-251)\n",
+            "markdown": "[Math.mulDiv(uint256,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L206-L277) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L229-L236)\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L242-L251)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 206,
+                  "endLine": 277
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "1bd732c19519e123841ebb947318ac5e5c5dd6dd254899214fe78b2834b787e2"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SlotDerivation.deriveMapping(bytes32,uint256) (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#107-113) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#108-112)\n",
+            "markdown": "[SlotDerivation.deriveMapping(bytes32,uint256)](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L107-L113) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L108-L112)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol"
+                },
+                "region": {
+                  "startLine": 107,
+                  "endLine": 113
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "1d1cb555fa6b219b1d4abf3e0a6a6ede4140f4f655f21edf01fbe62044041e8c"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.slice(uint256[],uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#462-474) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#469-471)\n",
+            "markdown": "[Arrays.slice(uint256[],uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L462-L474) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L469-L471)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 462,
+                  "endLine": 474
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "1d4564f67f2e1d04941cdeacb21a28daec310f8dd1b92f6f5f73566b77c4df9f"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SlotDerivation.deriveMapping(bytes32,bytes) (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#144-154) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#145-153)\n",
+            "markdown": "[SlotDerivation.deriveMapping(bytes32,bytes)](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L144-L154) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L145-L153)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol"
+                },
+                "region": {
+                  "startLine": 144,
+                  "endLine": 154
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "217500d1612b9b42e2ff5e552b87d0bf5c94eb7bbb04fb81105a933352f54d0d"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays._begin(uint256[]) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#150-154) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#151-153)\n",
+            "markdown": "[Arrays._begin(uint256[])](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L150-L154) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L151-L153)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 150,
+                  "endLine": 154
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "24874f29cfa3b8476ba9173b624ee1a42daf0eaef6c4afb19a71e3c49512c5fc"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Math.add512(uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#25-30) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#26-29)\n",
+            "markdown": "[Math.add512(uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L25-L30) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L26-L29)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 30
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "28bdebcd76b79ef2976918aae40b2d93a0922c69961989873a3970a98b70bc7f"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays._castToUint256Comp(function(bytes32,bytes32) returns(bool)) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#211-217) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#214-216)\n",
+            "markdown": "[Arrays._castToUint256Comp(function(bytes32,bytes32) returns(bool))](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L211-L217) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L214-L216)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 211,
+                  "endLine": 217
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "2cf18b6ca0da1e4bda088bcc7a73910b09f8ecf805fcd7a9f0e96ba0591a7968"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SafeERC20._safeTransfer(IERC20,address,uint256,bool) (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#188-212) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#191-211)\n",
+            "markdown": "[SafeERC20._safeTransfer(IERC20,address,uint256,bool)](lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#L188-L212) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#L191-L211)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+                },
+                "region": {
+                  "startLine": 188,
+                  "endLine": 212
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "2e4ab6ee6d34a1ad1e875dbb9d306e369d818eb56ce463ba31c5f17842492019"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.splice(address[],uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#493-505) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#499-502)\n",
+            "markdown": "[Arrays.splice(address[],uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L493-L505) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L499-L502)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 493,
+                  "endLine": 505
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "2fc2ecadbed816fc83751c21e618d352c663a8b691c504a78d2c7c1d31090ae5"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "EnumerableSet.values(EnumerableSet.UintSet,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#677-686) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#681-683)\n",
+            "markdown": "[EnumerableSet.values(EnumerableSet.UintSet,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L677-L686) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L681-L683)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol"
+                },
+                "region": {
+                  "startLine": 677,
+                  "endLine": 686
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "33eb2f6f4d210a95cec32fd6669bc6a4f4bc704d57ebc9b4cf7cc1acef591988"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Bytes._unsafeReadBytesOffset(bytes,uint256) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#323-328) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#325-327)\n",
+            "markdown": "[Bytes._unsafeReadBytesOffset(bytes,uint256)](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L323-L328) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L325-L327)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Bytes.sol"
+                },
+                "region": {
+                  "startLine": 323,
+                  "endLine": 328
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "34210d792cf139d9b724ec5baa550c393ff6d74be16ec7487e73536c28b2aa56"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SafeCast.toUint(bool) (lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol#1157-1161) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol#1158-1160)\n",
+            "markdown": "[SafeCast.toUint(bool)](lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol#L1157-L1161) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol#L1158-L1160)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol"
+                },
+                "region": {
+                  "startLine": 1157,
+                  "endLine": 1161
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "34f9a9306e1110542216cbccf2fca90cca99dfbf63bb6c8f67872d4824c90459"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "StorageSlot.getInt256Slot(bytes32) (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#102-106) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#103-105)\n",
+            "markdown": "[StorageSlot.getInt256Slot(bytes32)](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L102-L106) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L103-L105)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol"
+                },
+                "region": {
+                  "startLine": 102,
+                  "endLine": 106
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "39b269e77ca4a55a660c8ff6fb0327594b7836943bf18153a5a3f415eaec6ee2"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Math.tryModExp(bytes,bytes,bytes) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#451-473) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#463-472)\n",
+            "markdown": "[Math.tryModExp(bytes,bytes,bytes)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L451-L473) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L463-L472)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 451,
+                  "endLine": 473
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "40f8056918b342873870666ee9219ff54e855f6acce43ca8a9cdb34b4a8692d1"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "EnumerableSet.values(EnumerableSet.AddressSet) (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#537-546) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#541-543)\n",
+            "markdown": "[EnumerableSet.values(EnumerableSet.AddressSet)](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L537-L546) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L541-L543)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol"
+                },
+                "region": {
+                  "startLine": 537,
+                  "endLine": 546
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "413d406585b59463c734e3648283dad55d08f03694d486d3428a1f514681cad6"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Bytes.concat(bytes[]) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#183-203) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#194-196)\n",
+            "markdown": "[Bytes.concat(bytes[])](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L183-L203) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L194-L196)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Bytes.sol"
+                },
+                "region": {
+                  "startLine": 183,
+                  "endLine": 203
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "414c560655c4d093c4549ddda2b7aea8eb9b7032bb6a23ded88de4ada8d52cf2"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SlotDerivation.deriveMapping(bytes32,int256) (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#118-124) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#119-123)\n",
+            "markdown": "[SlotDerivation.deriveMapping(bytes32,int256)](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L118-L124) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L119-L123)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol"
+                },
+                "region": {
+                  "startLine": 118,
+                  "endLine": 124
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "42473940566303d957205359d54329ff120b8e5d449b35651eaebedcfdf1ea5b"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Math.tryModExp(uint256,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#411-435) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#413-434)\n",
+            "markdown": "[Math.tryModExp(uint256,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L411-L435) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L413-L434)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 411,
+                  "endLine": 435
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "48df44bd50eb3c0995f482fc56294b5ac38532faa71891daeaba1dd47910454d"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.replace(address[],uint256,address[],uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#534-556) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#547-553)\n",
+            "markdown": "[Arrays.replace(address[],uint256,address[],uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L534-L556) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L547-L553)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 534,
+                  "endLine": 556
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "48f053ab8de09a73ca340486a2ef0f9d993cdb36434ac213007c09d56a8433c6"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeSetLength(uint256[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#869-873) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#870-872)\n",
+            "markdown": "[Arrays.unsafeSetLength(uint256[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L869-L873) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L870-L872)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 869,
+                  "endLine": 873
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "496537ca20bcb077fa8c299a68b72fc464ac259798d6a13567ab768b5eea0604"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.slice(address[],uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#402-414) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#409-411)\n",
+            "markdown": "[Arrays.slice(address[],uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L402-L414) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L409-L411)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 402,
+                  "endLine": 414
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "504d56bf31e6c73e2e94684b31405aaa449e2bc7808ab3a634539f91133516a2"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Panic.panic(uint256) (lib/openzeppelin-contracts/contracts/utils/Panic.sol#50-56) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Panic.sol#51-55)\n",
+            "markdown": "[Panic.panic(uint256)](lib/openzeppelin-contracts/contracts/utils/Panic.sol#L50-L56) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Panic.sol#L51-L55)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Panic.sol"
+                },
+                "region": {
+                  "startLine": 50,
+                  "endLine": 56
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "514042b8e90a4f94cc8e124d087dd1ee57e83611d0d7143d6ea91f34a1a40c2b"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SlotDerivation.deriveMapping(bytes32,bytes32) (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#96-102) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#97-101)\n",
+            "markdown": "[SlotDerivation.deriveMapping(bytes32,bytes32)](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L96-L102) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L97-L101)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol"
+                },
+                "region": {
+                  "startLine": 96,
+                  "endLine": 102
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "52a6c7ed461743935323346dc6a509b05245f5dca99b86e298c3e26b5df86d2d"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "StorageSlot.getBytesSlot(bytes32) (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#129-133) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#130-132)\n",
+            "markdown": "[StorageSlot.getBytesSlot(bytes32)](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L129-L133) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L130-L132)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol"
+                },
+                "region": {
+                  "startLine": 129,
+                  "endLine": 133
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "5312cebb2ab4b8c384cec1819b8568b6c3421d67d46e2d67394b702843826ee6"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.replace(uint256[],uint256,uint256[],uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#698-720) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#711-717)\n",
+            "markdown": "[Arrays.replace(uint256[],uint256,uint256[],uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L698-L720) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L711-L717)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 698,
+                  "endLine": 720
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "5d195357c6f77fda96d2bc2b2fc3b561f285b9ae466d81c66c47c0e85a4dc7f2"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SafeERC20._safeTransferFrom(IERC20,address,address,uint256,bool) (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#224-256) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#233-255)\n",
+            "markdown": "[SafeERC20._safeTransferFrom(IERC20,address,address,uint256,bool)](lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#L224-L256) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#L233-L255)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+                },
+                "region": {
+                  "startLine": 224,
+                  "endLine": 256
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "6460fa34afc0b025d1e00ec548436085d88eab2b80c84c9fd22040e91011d104"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Math.log2(uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#619-658) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#655-657)\n",
+            "markdown": "[Math.log2(uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L619-L658) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L655-L657)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 619,
+                  "endLine": 658
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "6573c467bc9e0b668393b654835d00ccad45b96f3847ce70688f03332a48aca1"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SlotDerivation.deriveMapping(bytes32,string) (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#129-139) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#130-138)\n",
+            "markdown": "[SlotDerivation.deriveMapping(bytes32,string)](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L129-L139) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L130-L138)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol"
+                },
+                "region": {
+                  "startLine": 129,
+                  "endLine": 139
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "6959db4156d26b5907ee01079bf3d6c948c2d1a4e5646d754461668c9991aaf7"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "StorageSlot.getStringSlot(string) (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#120-124) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#121-123)\n",
+            "markdown": "[StorageSlot.getStringSlot(string)](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L120-L124) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L121-L123)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol"
+                },
+                "region": {
+                  "startLine": 120,
+                  "endLine": 124
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "6a9ae1f07a6a025e863e9db6b62be4f7010ba985b05c152e4f03dae1893353f7"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Bytes.slice(bytes,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#86-98) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#93-95)\n",
+            "markdown": "[Bytes.slice(bytes,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L86-L98) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L93-L95)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Bytes.sol"
+                },
+                "region": {
+                  "startLine": 86,
+                  "endLine": 98
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "6d477941aa52ed6a05cf6c9a66f04cd0a8678b8130918427e2c274af1a669429"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Strings.toString(uint256) (lib/openzeppelin-contracts/contracts/utils/Strings.sol#42-60) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Strings.sol#47-49)\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Strings.sol#52-54)\n",
+            "markdown": "[Strings.toString(uint256)](lib/openzeppelin-contracts/contracts/utils/Strings.sol#L42-L60) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Strings.sol#L47-L49)\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Strings.sol#L52-L54)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Strings.sol"
+                },
+                "region": {
+                  "startLine": 42,
+                  "endLine": 60
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "6d7e983b3062156d3ada6c95c9534ecf1e019075d830c8539d0c59e1be294bd5"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "StorageSlot.getBytes32Slot(bytes32) (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#84-88) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#85-87)\n",
+            "markdown": "[StorageSlot.getBytes32Slot(bytes32)](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L84-L88) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L85-L87)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol"
+                },
+                "region": {
+                  "startLine": 84,
+                  "endLine": 88
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "6e227cedcd7e749e974202ff8de10aac20188eab08f34d87055eed0e201722d2"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays._swap(uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#178-185) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#179-184)\n",
+            "markdown": "[Arrays._swap(uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L178-L185) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L179-L184)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 178,
+                  "endLine": 185
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "7269e00035032e2bbe34072720b1fc2bdfe203c4793419afe6a83220e21c7ac7"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Math.tryMod(uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#102-110) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#105-108)\n",
+            "markdown": "[Math.tryMod(uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L102-L110) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L105-L108)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 102,
+                  "endLine": 110
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "7313f74380b103670486dbd8cf457c4b4778807730acf647419c5b82c007e98d"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "EnumerableSet.values(EnumerableSet.Bytes4Set) (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#416-425) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#420-422)\n",
+            "markdown": "[EnumerableSet.values(EnumerableSet.Bytes4Set)](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L416-L425) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L420-L422)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol"
+                },
+                "region": {
+                  "startLine": 416,
+                  "endLine": 425
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "740f0e9a2b2f17d9159ea3ed2a4d0b0323aa36d3689a38d92d4fc92aa499c4ec"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "StorageSlot.getBytesSlot(bytes) (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#138-142) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#139-141)\n",
+            "markdown": "[StorageSlot.getBytesSlot(bytes)](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L138-L142) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L139-L141)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol"
+                },
+                "region": {
+                  "startLine": 138,
+                  "endLine": 142
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "749137134693cf0304f52b590e5a47c5286e0c8814e75ef8be3f6159fd60f08c"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Strings._unsafeWriteBytesOffset(bytes,uint256,bytes1) (lib/openzeppelin-contracts/contracts/utils/Strings.sol#526-531) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Strings.sol#528-530)\n",
+            "markdown": "[Strings._unsafeWriteBytesOffset(bytes,uint256,bytes1)](lib/openzeppelin-contracts/contracts/utils/Strings.sol#L526-L531) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Strings.sol#L528-L530)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Strings.sol"
+                },
+                "region": {
+                  "startLine": 526,
+                  "endLine": 531
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "772c4d3710d8b6a49481bc3beff610e668564af0839e5966dfe96fd235a9da4a"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeMemoryAccess(address[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#792-796) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#793-795)\n",
+            "markdown": "[Arrays.unsafeMemoryAccess(address[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L792-L796) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L793-L795)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 792,
+                  "endLine": 796
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "7ad82c95a377f06191186bc7eca486d5e6a506d9ffae1daea84431d76d1cbf5d"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SafeERC20.tryGetDecimals(IERC20) (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#169-177) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#171-176)\n",
+            "markdown": "[SafeERC20.tryGetDecimals(IERC20)](lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#L169-L177) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#L171-L176)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+                },
+                "region": {
+                  "startLine": 169,
+                  "endLine": 177
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "7d05c864c11a3dca15fd8c2d8f9183e5a53438e99f35f1403ebfeae6257f6049"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Math.tryDiv(uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#89-97) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#92-95)\n",
+            "markdown": "[Math.tryDiv(uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L89-L97) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L92-L95)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 89,
+                  "endLine": 97
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "7d30224ad923fb46b530816990ce5e4fbe1512dd2fa9f27e469f40cae1573b3f"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeAccess(string[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#779-785) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#781-783)\n",
+            "markdown": "[Arrays.unsafeAccess(string[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L779-L785) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L781-L783)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 779,
+                  "endLine": 785
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "7f92bba01f115ae46c4692002295a308bd96aa6b30cb7c8d6821dd19eee793fd"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeSetLength(bytes[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#880-884) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#881-883)\n",
+            "markdown": "[Arrays.unsafeSetLength(bytes[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L880-L884) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L881-L883)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 880,
+                  "endLine": 884
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "818a4457a1e7c98a47fe7de395f78814ecfefb11dc75a00b20159dd3d0c76f9c"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "EnumerableSet.values(EnumerableSet.Bytes32Set) (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#295-304) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#299-301)\n",
+            "markdown": "[EnumerableSet.values(EnumerableSet.Bytes32Set)](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L295-L304) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L299-L301)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol"
+                },
+                "region": {
+                  "startLine": 295,
+                  "endLine": 304
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "86821bd9b41a07ca1e461ccebadee72353b4dc9d47f0aee209b6e2d29948d0ba"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeMemoryAccess(bytes[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#825-829) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#826-828)\n",
+            "markdown": "[Arrays.unsafeMemoryAccess(bytes[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L825-L829) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L826-L828)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 825,
+                  "endLine": 829
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "8c3f1bdb6b6d0b59f1f455e2d60c739083ef6cd9939624c0e9d0b1ec56d5f433"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "EnumerableSet.values(EnumerableSet.Bytes4Set,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#435-444) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#439-441)\n",
+            "markdown": "[EnumerableSet.values(EnumerableSet.Bytes4Set,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L435-L444) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L439-L441)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol"
+                },
+                "region": {
+                  "startLine": 435,
+                  "endLine": 444
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "8cf1372bf1a78107f50871c7b50ef384c2a4b5785e733fbc0cc572ce0014443e"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Bytes.splice(bytes,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#117-129) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#123-126)\n",
+            "markdown": "[Bytes.splice(bytes,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L117-L129) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L123-L126)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Bytes.sol"
+                },
+                "region": {
+                  "startLine": 117,
+                  "endLine": 129
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "92c94decfe2012cf4a2ba5c2c469b077abb0af90941a96cf534a34a7ff5c223a"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "ERC721Utils.checkOnERC721Received(address,address,address,uint256,bytes) (lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Utils.sol#25-49) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Utils.sol#43-45)\n",
+            "markdown": "[ERC721Utils.checkOnERC721Received(address,address,address,uint256,bytes)](lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Utils.sol#L25-L49) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Utils.sol#L43-L45)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Utils.sol"
+                },
+                "region": {
+                  "startLine": 25,
+                  "endLine": 49
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "93040732a219ee835ef1a2ba8f6fda94dc514205d2c6d728b33a153dccc9a0f4"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "StorageSlot.getBooleanSlot(bytes32) (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#75-79) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#76-78)\n",
+            "markdown": "[StorageSlot.getBooleanSlot(bytes32)](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L75-L79) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L76-L78)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol"
+                },
+                "region": {
+                  "startLine": 75,
+                  "endLine": 79
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "983222c57c42f357d634e6a0307e308f2f0068150a399b605dcd74e034e93c8b"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "StorageSlot.getStringSlot(bytes32) (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#111-115) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#112-114)\n",
+            "markdown": "[StorageSlot.getStringSlot(bytes32)](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L111-L115) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L112-L114)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol"
+                },
+                "region": {
+                  "startLine": 111,
+                  "endLine": 115
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "a06128e1b1c97ee25c55d74dda6e1aaa0976f9d134f60bf4344ab3080b21abd2"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays._castToUint256Comp(function(address,address) returns(bool)) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#202-208) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#205-207)\n",
+            "markdown": "[Arrays._castToUint256Comp(function(address,address) returns(bool))](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L202-L208) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L205-L207)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 202,
+                  "endLine": 208
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "a6c2a973cd3d91b09b7a6acdbc43aae4b4a5d302a69af697e3ee39a9e2ffb8f0"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Bytes.toNibbles(bytes) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#210-245) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#211-244)\n",
+            "markdown": "[Bytes.toNibbles(bytes)](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L210-L245) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L211-L244)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Bytes.sol"
+                },
+                "region": {
+                  "startLine": 210,
+                  "endLine": 245
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "a7accc79eedb33fa72f6e3c67fc8e7b584db478e75a4d8349ca4ed86adc91299"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.replace(bytes32[],uint256,bytes32[],uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#616-638) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#629-635)\n",
+            "markdown": "[Arrays.replace(bytes32[],uint256,bytes32[],uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L616-L638) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L629-L635)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 616,
+                  "endLine": 638
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "aa4ff2a315ec62d9fdc5e4ed99d8bfa34aafcbcd112d68d841ca617ae96e6337"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Bytes.replace(bytes,uint256,bytes,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#154-172) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#167-169)\n",
+            "markdown": "[Bytes.replace(bytes,uint256,bytes,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L154-L172) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L167-L169)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Bytes.sol"
+                },
+                "region": {
+                  "startLine": 154,
+                  "endLine": 172
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "aa553491edd5f6b6c144f8875e28f1c90a00f75ba4e3a2b9d1963b8dbd11412d"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Strings._unsafeReadBytesOffset(bytes,uint256) (lib/openzeppelin-contracts/contracts/utils/Strings.sol#513-518) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Strings.sol#515-517)\n",
+            "markdown": "[Strings._unsafeReadBytesOffset(bytes,uint256)](lib/openzeppelin-contracts/contracts/utils/Strings.sol#L513-L518) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Strings.sol#L515-L517)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Strings.sol"
+                },
+                "region": {
+                  "startLine": 513,
+                  "endLine": 518
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "addc9fa284fcc95ec6e04e8b008b1eb9932e3b0b739862afa3afdc11db99ab2f"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays._castToUint256Array(bytes32[]) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#195-199) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#196-198)\n",
+            "markdown": "[Arrays._castToUint256Array(bytes32[])](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L195-L199) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L196-L198)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 195,
+                  "endLine": 199
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "afcd0b78329645dfbb51e6f869077e366dd5a7e193b1ad9ae70c1e8cec4a1031"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeAccess(address[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#727-733) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#729-731)\n",
+            "markdown": "[Arrays.unsafeAccess(address[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L727-L733) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L729-L731)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 727,
+                  "endLine": 733
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "b4f6410359a4968cfe4330718d3ebe0a0bcac8ecaf5aeca5a892373e9459b60b"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeSetLength(string[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#891-895) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#892-894)\n",
+            "markdown": "[Arrays.unsafeSetLength(string[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L891-L895) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L892-L894)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 891,
+                  "endLine": 895
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "b845d2c8e2f9ab2076c9996aa9e759102c2d8a5f5f9e12b93ccb9fe82c67cf02"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "EnumerableSet.values(EnumerableSet.AddressSet,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#556-565) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#560-562)\n",
+            "markdown": "[EnumerableSet.values(EnumerableSet.AddressSet,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L556-L565) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L560-L562)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol"
+                },
+                "region": {
+                  "startLine": 556,
+                  "endLine": 565
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "bee7d2f6fe9cd5e3f46b5278e1ebdb42deccb2e73a6073a45dcc15535e3ab424"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "EnumerableSet.values(EnumerableSet.UintSet) (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#658-667) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#662-664)\n",
+            "markdown": "[EnumerableSet.values(EnumerableSet.UintSet)](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L658-L667) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L662-L664)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol"
+                },
+                "region": {
+                  "startLine": 658,
+                  "endLine": 667
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "bf971d75080838feb9e02a90172ae51a2996112c36cbb5eddfaa80006cd46e88"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeSetLength(bytes32[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#858-862) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#859-861)\n",
+            "markdown": "[Arrays.unsafeSetLength(bytes32[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L858-L862) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L859-L861)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 858,
+                  "endLine": 862
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "c6b9451e6c91ccb770292a958733c3aace205f59edffcd0ba8cfe587a7e70955"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SlotDerivation.deriveMapping(bytes32,bool) (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#85-91) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#86-90)\n",
+            "markdown": "[SlotDerivation.deriveMapping(bytes32,bool)](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L85-L91) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L86-L90)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol"
+                },
+                "region": {
+                  "startLine": 85,
+                  "endLine": 91
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "cb0f7796e789f112744c1c03c76fb3d775ee810a41b5b313cd8402fd83441eca"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays._mload(uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#169-173) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#170-172)\n",
+            "markdown": "[Arrays._mload(uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L169-L173) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L170-L172)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 169,
+                  "endLine": 173
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "cd59e1c968eb142d8ce4957e0a1e5d989c828274666a919dbc88f3df22599fd8"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Strings.escapeJSON(string) (lib/openzeppelin-contracts/contracts/utils/Strings.sol#461-505) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Strings.sol#468-470)\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Strings.sol#499-502)\n",
+            "markdown": "[Strings.escapeJSON(string)](lib/openzeppelin-contracts/contracts/utils/Strings.sol#L461-L505) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Strings.sol#L468-L470)\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Strings.sol#L499-L502)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Strings.sol"
+                },
+                "region": {
+                  "startLine": 461,
+                  "endLine": 505
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "cec97161542360240f6bf6c0bc9708f459a1c1e2c60d640686816324e6cc8114"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.splice(bytes32[],uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#575-587) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#581-584)\n",
+            "markdown": "[Arrays.splice(bytes32[],uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L575-L587) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L581-L584)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 575,
+                  "endLine": 587
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "cfd7e75c641e1554071df4744fcc6780f45edf8a376df5b81bc6ddc98b1f8150"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeAccess(bytes32[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#740-746) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#742-744)\n",
+            "markdown": "[Arrays.unsafeAccess(bytes32[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L740-L746) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L742-L744)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 740,
+                  "endLine": 746
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "d0b414d9ca185565b569ec5d91f3c09a545ead463b8a7dc4d3157a3d62a0d5b1"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SlotDerivation.erc7201Slot(string) (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#45-50) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#46-49)\n",
+            "markdown": "[SlotDerivation.erc7201Slot(string)](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L45-L50) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L46-L49)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol"
+                },
+                "region": {
+                  "startLine": 45,
+                  "endLine": 50
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "dafcdad164810bfd69878abd3337d316b26ccf7af295757c0a1c639cc6d48029"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "EnumerableSet.values(EnumerableSet.Bytes32Set,uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#314-323) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#318-320)\n",
+            "markdown": "[EnumerableSet.values(EnumerableSet.Bytes32Set,uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L314-L323) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L318-L320)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol"
+                },
+                "region": {
+                  "startLine": 314,
+                  "endLine": 323
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "ddf19f9f701847e6e23f0808040e18b93dd8e0b617e61cbadabad0bd29b5e865"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SlotDerivation.deriveMapping(bytes32,address) (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#74-80) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#75-79)\n",
+            "markdown": "[SlotDerivation.deriveMapping(bytes32,address)](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L74-L80) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L75-L79)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol"
+                },
+                "region": {
+                  "startLine": 74,
+                  "endLine": 80
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "dec8223ce8ab26ad5fae852f11ed01b6ad3fdf6a658396af850342bccbc32cd4"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "StorageSlot.getUint256Slot(bytes32) (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#93-97) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#94-96)\n",
+            "markdown": "[StorageSlot.getUint256Slot(bytes32)](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L93-L97) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L94-L96)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol"
+                },
+                "region": {
+                  "startLine": 93,
+                  "endLine": 97
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "e0999a78e2a4800028a800b8f94e81bd4b1fcbb9c2c0021af31da78c22e747e4"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.slice(bytes32[],uint256,uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#432-444) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#439-441)\n",
+            "markdown": "[Arrays.slice(bytes32[],uint256,uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L432-L444) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L439-L441)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 432,
+                  "endLine": 444
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "e0db5735c5232d18a64e9499dec628bccc8ebe4f562274a861e0f5598a0b43a8"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeSetLength(address[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#847-851) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#848-850)\n",
+            "markdown": "[Arrays.unsafeSetLength(address[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L847-L851) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L848-L850)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 847,
+                  "endLine": 851
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "e41033b4001ce5783e3f0f25e684cc4d4402887673a566197ac57aa7f74c40bd"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeAccess(uint256[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#753-759) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#755-757)\n",
+            "markdown": "[Arrays.unsafeAccess(uint256[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L753-L759) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L755-L757)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 753,
+                  "endLine": 759
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "ef8d63a9b6e8ad71b87d0ee7875f1346a7ebfeaabf121a3df2f279724bcb2992"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeAccess(bytes[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#766-772) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#768-770)\n",
+            "markdown": "[Arrays.unsafeAccess(bytes[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L766-L772) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L768-L770)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 766,
+                  "endLine": 772
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "f15826ac8436d6ef7cf7507c83cb6eb8a6604544aa1ba56f13fff41d1bacf2d3"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeMemoryAccess(uint256[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#814-818) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#815-817)\n",
+            "markdown": "[Arrays.unsafeMemoryAccess(uint256[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L814-L818) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L815-L817)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 814,
+                  "endLine": 818
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "f1e653422294fb2cd99e145426490dcfd64098da11720b55e615021c095c5d44"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays._castToUint256Array(address[]) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#188-192) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#189-191)\n",
+            "markdown": "[Arrays._castToUint256Array(address[])](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L188-L192) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L189-L191)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 188,
+                  "endLine": 192
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "f569235eb192a8c16bf8642c02d295c359ab23584d3f607a26bc4f1c8e51151c"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeMemoryAccess(string[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#836-840) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#837-839)\n",
+            "markdown": "[Arrays.unsafeMemoryAccess(string[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L836-L840) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L837-L839)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 836,
+                  "endLine": 840
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "f675fd0c72aa80b32d9e1ea92af0e63b96444cd98d58ff888e41a173e7f8b23c"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "SafeERC20._safeApprove(IERC20,address,uint256,bool) (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#267-291) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#270-290)\n",
+            "markdown": "[SafeERC20._safeApprove(IERC20,address,uint256,bool)](lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#L267-L291) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#L270-L290)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+                },
+                "region": {
+                  "startLine": 267,
+                  "endLine": 291
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "fbb81f03f1ad3636167f248ae6d92b4ed18580c07828c7ece89f7a60dd8a0dff"
+          }
+        },
+        {
+          "ruleId": "3-0-assembly",
+          "message": {
+            "text": "Arrays.unsafeMemoryAccess(bytes32[],uint256) (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#803-807) uses assembly\n\t- INLINE ASM (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#804-806)\n",
+            "markdown": "[Arrays.unsafeMemoryAccess(bytes32[],uint256)](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L803-L807) uses assembly\n\t- [INLINE ASM](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L804-L806)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+                },
+                "region": {
+                  "startLine": 803,
+                  "endLine": 807
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "fda004217a56173f9b760908d3155f3764adae077d18653afdf276f206bbb549"
+          }
+        },
+        {
+          "ruleId": "3-0-pragma",
+          "message": {
+            "text": "7 different versions of Solidity are used:\n\t- Version constraint ^0.8.20 is used by:\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/access/AccessControl.sol#4)\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/access/Ownable.sol#4)\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#4)\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Utils.sol#4)\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Comparators.sol#4)\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Context.sol#4)\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Panic.sol#4)\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#4)\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#5)\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#5)\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol#4)\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#4)\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol#5)\n\t\t-^0.8.20 (lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol#4)\n\t- Version constraint >=0.8.4 is used by:\n\t\t->=0.8.4 (lib/openzeppelin-contracts/contracts/access/IAccessControl.sol#4)\n\t\t->=0.8.4 (lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol#4)\n\t- Version constraint >=0.6.2 is used by:\n\t\t->=0.6.2 (lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol#4)\n\t\t->=0.6.2 (lib/openzeppelin-contracts/contracts/interfaces/IERC20Metadata.sol#4)\n\t\t->=0.6.2 (lib/openzeppelin-contracts/contracts/interfaces/IERC4906.sol#4)\n\t\t->=0.6.2 (lib/openzeppelin-contracts/contracts/interfaces/IERC721.sol#4)\n\t\t->=0.6.2 (lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)\n\t\t->=0.6.2 (lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol#4)\n\t\t->=0.6.2 (lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)\n\t- Version constraint >=0.4.16 is used by:\n\t\t->=0.4.16 (lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol#4)\n\t\t->=0.4.16 (lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol#4)\n\t\t->=0.4.16 (lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol#4)\n\t\t->=0.4.16 (lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol#4)\n\t- Version constraint ^0.8.24 is used by:\n\t\t-^0.8.24 (lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#4)\n\t\t-^0.8.24 (lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721URIStorage.sol#4)\n\t\t-^0.8.24 (lib/openzeppelin-contracts/contracts/utils/Arrays.sol#5)\n\t\t-^0.8.24 (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#4)\n\t\t-^0.8.24 (lib/openzeppelin-contracts/contracts/utils/Strings.sol#4)\n\t\t-^0.8.24 (lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#5)\n\t- Version constraint >=0.5.0 is used by:\n\t\t->=0.5.0 (lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol#4)\n\t- Version constraint ^0.8.38 is used by:\n\t\t-^0.8.38 (src/EntityRegistry.sol#2)\n\t\t-^0.8.38 (src/FactoringPoolNFT.sol#2)\n\t\t-^0.8.38 (src/InvoiceNFT.sol#2)\n\t\t-^0.8.38 (src/InvoiceRegistry.sol#2)\n\t\t-^0.8.38 (src/InvoiceTypes.sol#2)\n\t\t-^0.8.38 (src/NonTransferable.sol#2)\n\t\t-^0.8.38 (src/interfaces/IEntityRegistry.sol#2)\n",
+            "markdown": "7 different versions of Solidity are used:\n\t- Version constraint ^0.8.20 is used by:\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/access/AccessControl.sol#L4)\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/access/Ownable.sol#L4)\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#L4)\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Utils.sol#L4)\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/utils/Comparators.sol#L4)\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/utils/Context.sol#L4)\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/utils/Panic.sol#L4)\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#L4)\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L5)\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L5)\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol#L4)\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L4)\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol#L5)\n\t\t-[^0.8.20](lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol#L4)\n\t- Version constraint >=0.8.4 is used by:\n\t\t-[>=0.8.4](lib/openzeppelin-contracts/contracts/access/IAccessControl.sol#L4)\n\t\t-[>=0.8.4](lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol#L4)\n\t- Version constraint >=0.6.2 is used by:\n\t\t-[>=0.6.2](lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol#L4)\n\t\t-[>=0.6.2](lib/openzeppelin-contracts/contracts/interfaces/IERC20Metadata.sol#L4)\n\t\t-[>=0.6.2](lib/openzeppelin-contracts/contracts/interfaces/IERC4906.sol#L4)\n\t\t-[>=0.6.2](lib/openzeppelin-contracts/contracts/interfaces/IERC721.sol#L4)\n\t\t-[>=0.6.2](lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol#L4)\n\t\t-[>=0.6.2](lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol#L4)\n\t\t-[>=0.6.2](lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol#L4)\n\t- Version constraint >=0.4.16 is used by:\n\t\t-[>=0.4.16](lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol#L4)\n\t\t-[>=0.4.16](lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol#L4)\n\t\t-[>=0.4.16](lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol#L4)\n\t\t-[>=0.4.16](lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol#L4)\n\t- Version constraint ^0.8.24 is used by:\n\t\t-[^0.8.24](lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol#L4)\n\t\t-[^0.8.24](lib/openzeppelin-contracts/contracts/token/ERC721/extensions/ERC721URIStorage.sol#L4)\n\t\t-[^0.8.24](lib/openzeppelin-contracts/contracts/utils/Arrays.sol#L5)\n\t\t-[^0.8.24](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L4)\n\t\t-[^0.8.24](lib/openzeppelin-contracts/contracts/utils/Strings.sol#L4)\n\t\t-[^0.8.24](lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol#L5)\n\t- Version constraint >=0.5.0 is used by:\n\t\t-[>=0.5.0](lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol#L4)\n\t- Version constraint ^0.8.38 is used by:\n\t\t-[^0.8.38](src/EntityRegistry.sol#L2)\n\t\t-[^0.8.38](src/FactoringPoolNFT.sol#L2)\n\t\t-[^0.8.38](src/InvoiceNFT.sol#L2)\n\t\t-[^0.8.38](src/InvoiceRegistry.sol#L2)\n\t\t-[^0.8.38](src/InvoiceTypes.sol#L2)\n\t\t-[^0.8.38](src/NonTransferable.sol#L2)\n\t\t-[^0.8.38](src/interfaces/IEntityRegistry.sol#L2)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol"
+                },
+                "region": {
+                  "startLine": 4,
+                  "endLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "212edf66bee9e79bf25be79a39b296beb5876bb655865f1cbbee716517bb13c5"
+          }
+        },
+        {
+          "ruleId": "3-0-solc-version",
+          "message": {
+            "text": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/access/AccessControl.sol#4)\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/access/Ownable.sol#4)\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#4)\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Utils.sol#4)\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Comparators.sol#4)\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Context.sol#4)\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/Panic.sol#4)\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#4)\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#5)\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#5)\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol#4)\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#4)\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol#5)\n\t- ^0.8.20 (lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol#4)\n",
+            "markdown": "Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- VerbatimInvalidDeduplication\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess.\nIt is used by:\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/access/AccessControl.sol#L4)\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/access/Ownable.sol#L4)\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol#L4)\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Utils.sol#L4)\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/utils/Comparators.sol#L4)\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/utils/Context.sol#L4)\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/utils/Panic.sol#L4)\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol#L4)\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol#L5)\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol#L5)\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol#L4)\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L4)\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol#L5)\n\t- [^0.8.20](lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol#L4)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol"
+                },
+                "region": {
+                  "startLine": 4,
+                  "endLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "241632a77f84f2ce3228ee715ac69570ed4176071d1f065ea167e8812b66ed78"
+          }
+        },
+        {
+          "ruleId": "3-0-solc-version",
+          "message": {
+            "text": "Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- SignedArrayStorageCopy\n\t- ABIEncoderV2StorageArrayWithMultiSlotElement\n\t- DynamicConstructorArgumentsClippedABIV2\n\t- UninitializedFunctionPointerInConstructor_0.4.x\n\t- IncorrectEventSignatureInLibraries_0.4.x\n\t- ExpExponentCleanup\n\t- NestedArrayFunctionCallDecoder\n\t- ZeroFunctionSelector.\nIt is used by:\n\t- >=0.4.16 (lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol#4)\n\t- >=0.4.16 (lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol#4)\n\t- >=0.4.16 (lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol#4)\n\t- >=0.4.16 (lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol#4)\n",
+            "markdown": "Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- SignedArrayStorageCopy\n\t- ABIEncoderV2StorageArrayWithMultiSlotElement\n\t- DynamicConstructorArgumentsClippedABIV2\n\t- UninitializedFunctionPointerInConstructor_0.4.x\n\t- IncorrectEventSignatureInLibraries_0.4.x\n\t- ExpExponentCleanup\n\t- NestedArrayFunctionCallDecoder\n\t- ZeroFunctionSelector.\nIt is used by:\n\t- [>=0.4.16](lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol#L4)\n\t- [>=0.4.16](lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol#L4)\n\t- [>=0.4.16](lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol#L4)\n\t- [>=0.4.16](lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol#L4)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol"
+                },
+                "region": {
+                  "startLine": 4,
+                  "endLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "47c60e3b94ce250a80e7b87ac81d234735dcb4055b1179444390167d2bf7e124"
+          }
+        },
+        {
+          "ruleId": "3-0-solc-version",
+          "message": {
+            "text": "Version constraint >=0.5.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- SignedArrayStorageCopy\n\t- ABIEncoderV2StorageArrayWithMultiSlotElement\n\t- DynamicConstructorArgumentsClippedABIV2\n\t- UninitializedFunctionPointerInConstructor\n\t- IncorrectEventSignatureInLibraries\n\t- ABIEncoderV2PackedStorage.\nIt is used by:\n\t- >=0.5.0 (lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol#4)\n",
+            "markdown": "Version constraint >=0.5.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- SignedArrayStorageCopy\n\t- ABIEncoderV2StorageArrayWithMultiSlotElement\n\t- DynamicConstructorArgumentsClippedABIV2\n\t- UninitializedFunctionPointerInConstructor\n\t- IncorrectEventSignatureInLibraries\n\t- ABIEncoderV2PackedStorage.\nIt is used by:\n\t- [>=0.5.0](lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol#L4)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol"
+                },
+                "region": {
+                  "startLine": 4,
+                  "endLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "57881b16be1915cd34254122ce638a143130ebdef11b787e7a267d2507e87559"
+          }
+        },
+        {
+          "ruleId": "3-0-solc-version",
+          "message": {
+            "text": "Version constraint >=0.6.2 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- MissingSideEffectsOnSelectorAccess\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- NestedCalldataArrayAbiReencodingSizeValidation\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- MissingEscapingInFormatting\n\t- ArraySliceDynamicallyEncodedBaseType\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow.\nIt is used by:\n\t- >=0.6.2 (lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol#4)\n\t- >=0.6.2 (lib/openzeppelin-contracts/contracts/interfaces/IERC20Metadata.sol#4)\n\t- >=0.6.2 (lib/openzeppelin-contracts/contracts/interfaces/IERC4906.sol#4)\n\t- >=0.6.2 (lib/openzeppelin-contracts/contracts/interfaces/IERC721.sol#4)\n\t- >=0.6.2 (lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)\n\t- >=0.6.2 (lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol#4)\n\t- >=0.6.2 (lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol#4)\n",
+            "markdown": "Version constraint >=0.6.2 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- MissingSideEffectsOnSelectorAccess\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- NestedCalldataArrayAbiReencodingSizeValidation\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- MissingEscapingInFormatting\n\t- ArraySliceDynamicallyEncodedBaseType\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow.\nIt is used by:\n\t- [>=0.6.2](lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol#L4)\n\t- [>=0.6.2](lib/openzeppelin-contracts/contracts/interfaces/IERC20Metadata.sol#L4)\n\t- [>=0.6.2](lib/openzeppelin-contracts/contracts/interfaces/IERC4906.sol#L4)\n\t- [>=0.6.2](lib/openzeppelin-contracts/contracts/interfaces/IERC721.sol#L4)\n\t- [>=0.6.2](lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol#L4)\n\t- [>=0.6.2](lib/openzeppelin-contracts/contracts/token/ERC721/IERC721.sol#L4)\n\t- [>=0.6.2](lib/openzeppelin-contracts/contracts/token/ERC721/extensions/IERC721Metadata.sol#L4)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol"
+                },
+                "region": {
+                  "startLine": 4,
+                  "endLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "624a6dc93ef091e0fdd1c8a46c632754fdeb02b1ac4d0751066a0cfccf8237bd"
+          }
+        },
+        {
+          "ruleId": "3-0-solc-version",
+          "message": {
+            "text": "Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- DataLocationChangeInInternalOverride\n\t- NestedCalldataArrayAbiReencodingSizeValidation\n\t- SignedImmutables.\nIt is used by:\n\t- >=0.8.4 (lib/openzeppelin-contracts/contracts/access/IAccessControl.sol#4)\n\t- >=0.8.4 (lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol#4)\n",
+            "markdown": "Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- FullInlinerNonExpressionSplitArgumentEvaluationOrder\n\t- MissingSideEffectsOnSelectorAccess\n\t- AbiReencodingHeadOverflowWithStaticArrayCleanup\n\t- DirtyBytesArrayToStorage\n\t- DataLocationChangeInInternalOverride\n\t- NestedCalldataArrayAbiReencodingSizeValidation\n\t- SignedImmutables.\nIt is used by:\n\t- [>=0.8.4](lib/openzeppelin-contracts/contracts/access/IAccessControl.sol#L4)\n\t- [>=0.8.4](lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol#L4)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol"
+                },
+                "region": {
+                  "startLine": 4,
+                  "endLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "d9882802affe120ca701e9dc131e9dd1b95cb61aa1b11527dcaed63ad8232408"
+          }
+        },
+        {
+          "ruleId": "3-1-too-many-digits",
+          "message": {
+            "text": "Math.log2(uint256) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#619-658) uses literals with too many digits:\n\t- r = r | byte(uint256,uint256)(x >> r,0x0000010102020202030303030303030300000000000000000000000000000000) (lib/openzeppelin-contracts/contracts/utils/math/Math.sol#656)\n",
+            "markdown": "[Math.log2(uint256)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L619-L658) uses literals with too many digits:\n\t- [r = r | byte(uint256,uint256)(x >> r,0x0000010102020202030303030303030300000000000000000000000000000000)](lib/openzeppelin-contracts/contracts/utils/math/Math.sol#L656)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+                },
+                "region": {
+                  "startLine": 619,
+                  "endLine": 658
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "0d746317b0af6f83551b3f25e77c70dfda35a924dd013ba0774527adcc3b8c0b"
+          }
+        },
+        {
+          "ruleId": "3-1-too-many-digits",
+          "message": {
+            "text": "Bytes.reverseBytes32(bytes32) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#258-272) uses literals with too many digits:\n\t- value = ((value >> 32) & 0x00000000FFFFFFFF00000000FFFFFFFF00000000FFFFFFFF00000000FFFFFFFF) | ((value & 0x00000000FFFFFFFF00000000FFFFFFFF00000000FFFFFFFF00000000FFFFFFFF) << 32) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#265-267)\n",
+            "markdown": "[Bytes.reverseBytes32(bytes32)](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L258-L272) uses literals with too many digits:\n\t- [value = ((value >> 32) & 0x00000000FFFFFFFF00000000FFFFFFFF00000000FFFFFFFF00000000FFFFFFFF) | ((value & 0x00000000FFFFFFFF00000000FFFFFFFF00000000FFFFFFFF00000000FFFFFFFF) << 32)](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L265-L267)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Bytes.sol"
+                },
+                "region": {
+                  "startLine": 258,
+                  "endLine": 272
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "2cd5229b9974f89cbffbabe781cc4fc822bc515a7f2eb53aac8ad843f81a2e2e"
+          }
+        },
+        {
+          "ruleId": "3-1-too-many-digits",
+          "message": {
+            "text": "Bytes.toNibbles(bytes) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#210-245) uses literals with too many digits:\n\t- chunk_toNibbles_asm_0 = 0x0000000000000000ffffffffffffffff0000000000000000ffffffffffffffff & chunk_toNibbles_asm_0 << 64 | chunk_toNibbles_asm_0 (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#222-225)\n",
+            "markdown": "[Bytes.toNibbles(bytes)](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L210-L245) uses literals with too many digits:\n\t- [chunk_toNibbles_asm_0 = 0x0000000000000000ffffffffffffffff0000000000000000ffffffffffffffff & chunk_toNibbles_asm_0 << 64 | chunk_toNibbles_asm_0](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L222-L225)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Bytes.sol"
+                },
+                "region": {
+                  "startLine": 210,
+                  "endLine": 245
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "67e2f73d8b0f7df40d3349d2b44f20df49eb49d057d0f6b8c5e045b46472eeb4"
+          }
+        },
+        {
+          "ruleId": "3-1-too-many-digits",
+          "message": {
+            "text": "Bytes.reverseBytes16(bytes16) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#275-283) uses literals with too many digits:\n\t- value = ((value & 0xFFFFFFFF00000000FFFFFFFF00000000) >> 32) | ((value & 0x00000000FFFFFFFF00000000FFFFFFFF) << 32) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#280-281)\n",
+            "markdown": "[Bytes.reverseBytes16(bytes16)](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L275-L283) uses literals with too many digits:\n\t- [value = ((value & 0xFFFFFFFF00000000FFFFFFFF00000000) >> 32) | ((value & 0x00000000FFFFFFFF00000000FFFFFFFF) << 32)](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L280-L281)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Bytes.sol"
+                },
+                "region": {
+                  "startLine": 275,
+                  "endLine": 283
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "6dd43457053268945d0b65282b50e79501ee3088fc76d814d4b2277ec082282e"
+          }
+        },
+        {
+          "ruleId": "3-1-too-many-digits",
+          "message": {
+            "text": "Bytes.toNibbles(bytes) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#210-245) uses literals with too many digits:\n\t- chunk_toNibbles_asm_0 = 0x00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff & chunk_toNibbles_asm_0 << 32 | chunk_toNibbles_asm_0 (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#226-229)\n",
+            "markdown": "[Bytes.toNibbles(bytes)](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L210-L245) uses literals with too many digits:\n\t- [chunk_toNibbles_asm_0 = 0x00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff & chunk_toNibbles_asm_0 << 32 | chunk_toNibbles_asm_0](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L226-L229)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Bytes.sol"
+                },
+                "region": {
+                  "startLine": 210,
+                  "endLine": 245
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "850d0debf80060e47d9287251f60b9bcc0c8e373f324cb84b233379e420fd80a"
+          }
+        },
+        {
+          "ruleId": "3-1-too-many-digits",
+          "message": {
+            "text": "Bytes.reverseBytes32(bytes32) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#258-272) uses literals with too many digits:\n\t- value = ((value >> 64) & 0x0000000000000000FFFFFFFFFFFFFFFF0000000000000000FFFFFFFFFFFFFFFF) | ((value & 0x0000000000000000FFFFFFFFFFFFFFFF0000000000000000FFFFFFFFFFFFFFFF) << 64) (lib/openzeppelin-contracts/contracts/utils/Bytes.sol#268-270)\n",
+            "markdown": "[Bytes.reverseBytes32(bytes32)](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L258-L272) uses literals with too many digits:\n\t- [value = ((value >> 64) & 0x0000000000000000FFFFFFFFFFFFFFFF0000000000000000FFFFFFFFFFFFFFFF) | ((value & 0x0000000000000000FFFFFFFFFFFFFFFF0000000000000000FFFFFFFFFFFFFFFF) << 64)](lib/openzeppelin-contracts/contracts/utils/Bytes.sol#L268-L270)\n"
+          },
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/openzeppelin-contracts/contracts/utils/Bytes.sol"
+                },
+                "region": {
+                  "startLine": 258,
+                  "endLine": 272
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "id": "d5c866d59034aaf07d265b6b5e59cee6645a43c963cf7bd23bdd4dab93a3c987"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { ERC20 } from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
 /// @dev 18-decimals payment token. Amounts in the tests are written as e.g. `1_000e18` = 1,000 tokens.
 contract MockERC20 is ERC20 {
-    constructor() ERC20("Mock USD", "mUSD") { }
+    constructor() ERC20("Mock EUR", "mEUR") { }
 
     function mint(address to, uint256 amount) external {
         _mint(to, amount);
@@ -19,7 +19,7 @@ contract ReentrantToken is ERC20 {
     bytes public payload;
     bool public armed;
 
-    constructor() ERC20("Evil USD", "eUSD") { }
+    constructor() ERC20("Evil EUR", "eEUR") { }
 
     function mint(address to, uint256 amount) external {
         _mint(to, amount);

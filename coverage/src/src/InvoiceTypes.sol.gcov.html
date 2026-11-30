@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 15:13:41</td>
+            <td class="headerValue">2026-11-29 16:34:01</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -96,8 +96,8 @@
 <span id="L25"><span class="lineNum">      25</span>                 :             : </span>
 <span id="L26"><span class="lineNum">      26</span>                 :             : /// @dev Uniqueness key of an invoice. Built from legal entity ids (see EntityRegistry), not wallet addresses,</span>
 <span id="L27"><span class="lineNum">      27</span>                 :             : ///      so a party that uses several wallets has a single key.</span>
-<span id="L28"><span class="lineNum">      28</span>                 :<span class="tlaGNC tlaBgGNC">        2622 : function getKey(bytes32 sellerId, bytes32 buyerId, string memory invoiceNumber) pure returns (bytes32) {</span></span>
-<span id="L29"><span class="lineNum">      29</span>                 :<span class="tlaGNC">        2622 :     return keccak256(abi.encode(sellerId, buyerId, invoiceNumber));</span></span>
+<span id="L28"><span class="lineNum">      28</span>                 :<span class="tlaGNC tlaBgGNC">        2607 : function getKey(bytes32 sellerId, bytes32 buyerId, string memory invoiceNumber) pure returns (bytes32) {</span></span>
+<span id="L29"><span class="lineNum">      29</span>                 :<span class="tlaGNC">        2607 :     return keccak256(abi.encode(sellerId, buyerId, invoiceNumber));</span></span>
 <span id="L30"><span class="lineNum">      30</span>                 :             : }</span>
 <span id="L31"><span class="lineNum">      31</span>                 :             : </span>
 <span id="L32"><span class="lineNum">      32</span>                 :             : bytes32 constant BUYER_ROLE = keccak256(&quot;BUYER_ROLE&quot;);</span>
@@ -106,10 +106,9 @@
 <span id="L35"><span class="lineNum">      35</span>                 :             : </span>
 <span id="L36"><span class="lineNum">      36</span>                 :             : bytes32 constant OWNER_ENTITY = ~bytes32(0);</span>
 <span id="L37"><span class="lineNum">      37</span>                 :             : </span>
-<span id="L38"><span class="lineNum">      38</span>                 :             : </span>
-<span id="L39"><span class="lineNum">      39</span>                 :<span class="tlaGNC">        1459 : function calcPercentage(uint256 amount, uint256 percentage, uint256 denominator) pure returns (uint256 value) {</span></span>
-<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">        1459 :     value = (amount * percentage) / denominator;</span></span>
-<span id="L41"><span class="lineNum">      41</span>                 :             : }</span>
+<span id="L38"><span class="lineNum">      38</span>                 :<span class="tlaGNC">        1471 : function calcPercentage(uint256 amount, uint256 percentage, uint256 denominator) pure returns (uint256 value) {</span></span>
+<span id="L39"><span class="lineNum">      39</span>                 :<span class="tlaGNC">        1471 :     value = (amount * percentage) / denominator;</span></span>
+<span id="L40"><span class="lineNum">      40</span>                 :             : }</span>
         </pre>
               </td>
             </tr>

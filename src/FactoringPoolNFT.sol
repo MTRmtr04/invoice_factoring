@@ -30,6 +30,13 @@ contract FactoringPoolNFT is NonTransferable, Ownable {
         if (numI > MAX_NUM_INVOICES) revert TooManyInvoices(numI);
 
         poolId = _nextTokenId++;
+        pools[poolId] = Pool(fEntity, invoiceIds);
+
+        // Minted to the platform entity until funded
+        _entityOwners[poolId] = OWNER_ENTITY;
+        _mint(msg.sender, poolId);
+
+        emit PoolCreated(poolId, fEntity, invoiceIds);
 
         for (uint256 i = 0; i < numI; i++) {
             uint256 invoiceId = invoiceIds[i];
@@ -39,14 +46,6 @@ contract FactoringPoolNFT is NonTransferable, Ownable {
             // A duplicate id in the list fails on its second visit because the status is already POOLED.
             invoices.setStatus(invoiceId, Status.POOLED);
         }
-
-        pools[poolId] = Pool(fEntity, invoiceIds);
-
-        // Minted to the platform entity until funded
-        _entityOwners[poolId] = OWNER_ENTITY;
-        _mint(msg.sender, poolId);
-
-        emit PoolCreated(poolId, fEntity, invoiceIds);
     }
 
     /// @notice Destroys a pool that has not been funded yet. The caller (InvoiceRegistry) releases the invoices.

@@ -150,7 +150,9 @@ contract InvoiceRegistry is AccessControl, ReentrancyGuard {
         if (value == 0) revert ZeroValue();
 
         tokenId = inft.mint(msg.sender, buyer, dueDate, value, invoiceNumber, uri);
+
         emit InvoiceTokenised(tokenId, msg.sender, buyer, value, dueDate, invoiceNumber, uri);
+
     }
 
     function _isOverdue(Invoice memory invoice) private view returns (bool) {
@@ -158,8 +160,8 @@ contract InvoiceRegistry is AccessControl, ReentrancyGuard {
     }
 
     function _setDefaulted(uint256 invoiceId) private {
-        inft.setStatus(invoiceId, Status.DEFAULTED);
         emit InvoiceDefaulted(invoiceId);
+        inft.setStatus(invoiceId, Status.DEFAULTED);
     }
 
     /// @notice Anyone can record that an unfinished invoice is past its due date.
@@ -183,12 +185,12 @@ contract InvoiceRegistry is AccessControl, ReentrancyGuard {
         if (invoice.status != Status.PENDING) revert WrongStatus(invoiceId, Status.PENDING, invoice.status);
         if (_isOverdue(invoice)) revert InvoiceOverdue(invoiceId);
 
+        emit InvoiceConfirmed(invoiceId, bEntity);
+
         inft.setStatus(invoiceId, Status.CONFIRMED);
 
         // Move from platform/registry entity to seller entity
         inft.move(OWNER_ENTITY, invoice.seller, invoiceId);
-
-        emit InvoiceConfirmed(invoiceId, bEntity);
     }
 
     function rejectInvoice(uint256 invoiceId) external onlyBuyer(msg.sender) {
@@ -199,9 +201,9 @@ contract InvoiceRegistry is AccessControl, ReentrancyGuard {
         if (invoice.status != Status.PENDING) revert WrongStatus(invoiceId, Status.PENDING, invoice.status);
         if (_isOverdue(invoice)) revert InvoiceOverdue(invoiceId);
 
-        inft.setStatus(invoiceId, Status.REJECTED);
-
         emit InvoiceRejected(invoiceId, bEntity);
+
+        inft.setStatus(invoiceId, Status.REJECTED);
     }
 
     function spinUpPool(uint256[] calldata invoiceIds) external onlyFinancier(msg.sender) returns (uint256 poolId) {
@@ -251,15 +253,15 @@ contract InvoiceRegistry is AccessControl, ReentrancyGuard {
 
         if (amount > claimable[fEntity]) revert NotEnoughFunds();
 
-        inft.setStatus(invoiceId, Status.FUNDED);
-
         bytes32 sEntity = invoice.seller;
         claimable[fEntity] -= amount;
         claimable[sEntity] += amount;
 
-        inft.move(sEntity, fEntity, invoiceId);
-
         emit InvoiceFunded(invoiceId, fEntity, sEntity, amount);
+
+        inft.setStatus(invoiceId, Status.FUNDED);
+
+        inft.move(sEntity, fEntity, invoiceId);
     }
 
     function fundPool(uint256 poolId) external nonReentrant onlyFinancier(msg.sender) {
@@ -268,16 +270,16 @@ contract InvoiceRegistry is AccessControl, ReentrancyGuard {
 
         if (fEntity != pool.financier) revert NotAllowedToFund(poolId, msg.sender);
         if (pnft.entityOwnerOf(poolId) != OWNER_ENTITY) revert PoolAlreadyFunded(poolId);
+        
+        emit PoolFunded(poolId, fEntity);
 
         for (uint256 i = 0; i < pool.invoiceIds.length; i++) _fundInvoice(pool.invoiceIds[i], fEntity);
 
         // Move pool NFT from platform/registry entity to financier entity
         pnft.move(OWNER_ENTITY, fEntity, poolId);
-
-        emit PoolFunded(poolId, fEntity);
     }
 
-    function settleInvoice(uint256 invoiceId) external onlyBuyer(msg.sender) {
+    function settleInvoice(uint256 invoiceId) external nonReentrant onlyBuyer(msg.sender) {
         Invoice memory invoice = inft.getDataById(invoiceId);
 
         bytes32 bEntity = entities.entityOf(msg.sender);
@@ -285,8 +287,6 @@ contract InvoiceRegistry is AccessControl, ReentrancyGuard {
         if (invoice.status != Status.FUNDED) revert WrongStatus(invoiceId, Status.FUNDED, invoice.status);
         if (_isOverdue(invoice)) revert InvoiceOverdue(invoiceId);
         if (invoice.value > claimable[bEntity]) revert NotEnoughFunds();
-
-        inft.setStatus(invoiceId, Status.SETTLED);
 
         // Platform commission = COMMISSION% of the DISCOUNT% margin, computed in one step to avoid rounding twice.
         uint256 platformAmount = calcPercentage(invoice.value, DISCOUNT * COMMISSION, DENOMINATOR * DENOMINATOR);
@@ -296,7 +296,10 @@ contract InvoiceRegistry is AccessControl, ReentrancyGuard {
         claimable[bEntity] -= invoice.value;
         claimable[fEntity] += financierAmount;
         claimable[OWNER_ENTITY] += platformAmount;
-
+        
         emit InvoiceSettled(invoiceId, fEntity, financierAmount, platformAmount);
+
+        inft.setStatus(invoiceId, Status.SETTLED);
+
     }
 }

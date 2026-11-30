@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 15:13:41</td>
+            <td class="headerValue">2026-11-29 16:34:01</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -141,8 +141,8 @@
 <span id="L70"><span class="lineNum">      70</span>                 :             :         _;</span>
 <span id="L71"><span class="lineNum">      71</span>                 :             :     }</span>
 <span id="L72"><span class="lineNum">      72</span>                 :             : </span>
-<span id="L73"><span class="lineNum">      73</span>                 :<span class="tlaGNC">         302 :     modifier onlyFinancier(address wallet) {</span></span>
-<span id="L74"><span class="lineNum">      74</span>                 :<span class="tlaGNC">         302 :         entities.checkEntityRole(wallet, FINANCIER_ROLE);</span></span>
+<span id="L73"><span class="lineNum">      73</span>                 :<span class="tlaGNC">         307 :     modifier onlyFinancier(address wallet) {</span></span>
+<span id="L74"><span class="lineNum">      74</span>                 :<span class="tlaGNC">         307 :         entities.checkEntityRole(wallet, FINANCIER_ROLE);</span></span>
 <span id="L75"><span class="lineNum">      75</span>                 :             :         _;</span>
 <span id="L76"><span class="lineNum">      76</span>                 :             :     }</span>
 <span id="L77"><span class="lineNum">      77</span>                 :             : </span>
@@ -186,32 +186,32 @@
 <span id="L115"><span class="lineNum">     115</span>                 :<span class="tlaGNC">           1 :         super.renounceRole(role, account);</span></span>
 <span id="L116"><span class="lineNum">     116</span>                 :             :     }</span>
 <span id="L117"><span class="lineNum">     117</span>                 :             : </span>
-<span id="L118"><span class="lineNum">     118</span>                 :<span class="tlaGNC">        2766 :     function deposit(uint256 amount) external nonReentrant {</span></span>
-<span id="L119"><span class="lineNum">     119</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">        2765 :         if (amount == 0) revert ZeroAmount();</span></span>
-<span id="L120"><span class="lineNum">     120</span>                 :<span class="tlaGNC">        2764 :         entities.checkAddress(msg.sender);</span></span>
-<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">        2763 :         bytes32 entity = entities.entityOf(msg.sender);</span></span>
+<span id="L118"><span class="lineNum">     118</span>                 :<span class="tlaGNC">        2775 :     function deposit(uint256 amount) external nonReentrant {</span></span>
+<span id="L119"><span class="lineNum">     119</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">        2774 :         if (amount == 0) revert ZeroAmount();</span></span>
+<span id="L120"><span class="lineNum">     120</span>                 :<span class="tlaGNC">        2773 :         entities.checkAddress(msg.sender);</span></span>
+<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">        2772 :         bytes32 entity = entities.entityOf(msg.sender);</span></span>
 <span id="L122"><span class="lineNum">     122</span>                 :             : </span>
-<span id="L123"><span class="lineNum">     123</span>                 :<span class="tlaGNC">        2763 :         claimable[entity] += amount;</span></span>
-<span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">        2763 :         paymentToken.safeTransferFrom(msg.sender, address(this), amount);</span></span>
-<span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">        2760 :         emit Deposited(entity, msg.sender, amount);</span></span>
+<span id="L123"><span class="lineNum">     123</span>                 :<span class="tlaGNC">        2772 :         claimable[entity] += amount;</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">        2772 :         paymentToken.safeTransferFrom(msg.sender, address(this), amount);</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">        2769 :         emit Deposited(entity, msg.sender, amount);</span></span>
 <span id="L126"><span class="lineNum">     126</span>                 :             :     }</span>
 <span id="L127"><span class="lineNum">     127</span>                 :             : </span>
-<span id="L128"><span class="lineNum">     128</span>                 :<span class="tlaGNC">        1463 :     function withdraw(uint256 amount) external nonReentrant {</span></span>
-<span id="L129"><span class="lineNum">     129</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">        1462 :         if (amount == 0) revert ZeroAmount();</span></span>
+<span id="L128"><span class="lineNum">     128</span>                 :<span class="tlaGNC">        1469 :     function withdraw(uint256 amount) external nonReentrant {</span></span>
+<span id="L129"><span class="lineNum">     129</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">        1468 :         if (amount == 0) revert ZeroAmount();</span></span>
 <span id="L130"><span class="lineNum">     130</span>                 :             : </span>
-<span id="L131"><span class="lineNum">     131</span>                 :<span class="tlaGNC">        1461 :         bytes32 entity = OWNER_ENTITY;</span></span>
-<span id="L132"><span class="lineNum">     132</span>         [<span class="tlaGBC" title="Branch 0 was taken 235 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1226 times"> + </span>]:<span class="tlaGNC">        1461 :         if (hasRole(OWNER_ROLE, msg.sender)) {</span></span>
+<span id="L131"><span class="lineNum">     131</span>                 :<span class="tlaGNC">        1467 :         bytes32 entity = OWNER_ENTITY;</span></span>
+<span id="L132"><span class="lineNum">     132</span>         [<span class="tlaGBC" title="Branch 0 was taken 233 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1234 times"> + </span>]:<span class="tlaGNC">        1467 :         if (hasRole(OWNER_ROLE, msg.sender)) {</span></span>
 <span id="L133"><span class="lineNum">     133</span>                 :             :             // The owner withdraws the platform balance.</span>
-<span id="L134"><span class="lineNum">     134</span>            [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span>]:<span class="tlaGNC">         235 :             if (amount &gt; claimable[OWNER_ENTITY]) revert NotEnoughFunds();</span></span>
-<span id="L135"><span class="lineNum">     135</span>                 :<span class="tlaGNC">         233 :             claimable[OWNER_ENTITY] -= amount;</span></span>
+<span id="L134"><span class="lineNum">     134</span>            [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span>]:<span class="tlaGNC">         233 :             if (amount &gt; claimable[OWNER_ENTITY]) revert NotEnoughFunds();</span></span>
+<span id="L135"><span class="lineNum">     135</span>                 :<span class="tlaGNC">         231 :             claimable[OWNER_ENTITY] -= amount;</span></span>
 <span id="L136"><span class="lineNum">     136</span>                 :             :         } else {</span>
-<span id="L137"><span class="lineNum">     137</span>                 :<span class="tlaGNC">        1226 :             entities.checkAddress(msg.sender);</span></span>
-<span id="L138"><span class="lineNum">     138</span>                 :<span class="tlaGNC">        1224 :             entity = entities.entityOf(msg.sender);</span></span>
-<span id="L139"><span class="lineNum">     139</span>            [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span>]:<span class="tlaGNC">        1224 :             if (amount &gt; claimable[entity]) revert NotEnoughFunds();</span></span>
-<span id="L140"><span class="lineNum">     140</span>                 :<span class="tlaGNC">        1221 :             claimable[entity] -= amount;</span></span>
+<span id="L137"><span class="lineNum">     137</span>                 :<span class="tlaGNC">        1234 :             entities.checkAddress(msg.sender);</span></span>
+<span id="L138"><span class="lineNum">     138</span>                 :<span class="tlaGNC">        1232 :             entity = entities.entityOf(msg.sender);</span></span>
+<span id="L139"><span class="lineNum">     139</span>            [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span>]:<span class="tlaGNC">        1232 :             if (amount &gt; claimable[entity]) revert NotEnoughFunds();</span></span>
+<span id="L140"><span class="lineNum">     140</span>                 :<span class="tlaGNC">        1229 :             claimable[entity] -= amount;</span></span>
 <span id="L141"><span class="lineNum">     141</span>                 :             :         }</span>
-<span id="L142"><span class="lineNum">     142</span>                 :<span class="tlaGNC">        1454 :         paymentToken.safeTransfer(msg.sender, amount);</span></span>
-<span id="L143"><span class="lineNum">     143</span>                 :<span class="tlaGNC">        1453 :         emit Withdrawn(entity, msg.sender, amount);</span></span>
+<span id="L142"><span class="lineNum">     142</span>                 :<span class="tlaGNC">        1460 :         paymentToken.safeTransfer(msg.sender, amount);</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 :<span class="tlaGNC">        1459 :         emit Withdrawn(entity, msg.sender, amount);</span></span>
 <span id="L144"><span class="lineNum">     144</span>                 :             :     }</span>
 <span id="L145"><span class="lineNum">     145</span>                 :             : </span>
 <span id="L146"><span class="lineNum">     146</span>                 :<span class="tlaGNC">        1364 :     function tokeniseInvoice(address buyer, uint96 value, uint64 dueDate, string calldata invoiceNumber, string calldata uri) external onlySeller(msg.sender) onlyBuyer(buyer) returns (uint256 tokenId) {</span></span>
@@ -221,156 +221,159 @@
 <span id="L150"><span class="lineNum">     150</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">        1356 :         if (value == 0) revert ZeroValue();</span></span>
 <span id="L151"><span class="lineNum">     151</span>                 :             : </span>
 <span id="L152"><span class="lineNum">     152</span>                 :<span class="tlaGNC">        1355 :         tokenId = inft.mint(msg.sender, buyer, dueDate, value, invoiceNumber, uri);</span></span>
-<span id="L153"><span class="lineNum">     153</span>                 :<span class="tlaGNC">        1351 :         emit InvoiceTokenised(tokenId, msg.sender, buyer, value, dueDate, invoiceNumber, uri);</span></span>
-<span id="L154"><span class="lineNum">     154</span>                 :             :     }</span>
+<span id="L153"><span class="lineNum">     153</span>                 :             : </span>
+<span id="L154"><span class="lineNum">     154</span>                 :<span class="tlaGNC">        1351 :         emit InvoiceTokenised(tokenId, msg.sender, buyer, value, dueDate, invoiceNumber, uri);</span></span>
 <span id="L155"><span class="lineNum">     155</span>                 :             : </span>
-<span id="L156"><span class="lineNum">     156</span>                 :<span class="tlaGNC">        3230 :     function _isOverdue(Invoice memory invoice) private view returns (bool) {</span></span>
-<span id="L157"><span class="lineNum">     157</span>                 :<span class="tlaGNC">        3230 :         return invoice.dueDate &lt; block.timestamp;</span></span>
-<span id="L158"><span class="lineNum">     158</span>                 :             :     }</span>
-<span id="L159"><span class="lineNum">     159</span>                 :             : </span>
-<span id="L160"><span class="lineNum">     160</span>                 :<span class="tlaGNC">         191 :     function _setDefaulted(uint256 invoiceId) private {</span></span>
-<span id="L161"><span class="lineNum">     161</span>                 :<span class="tlaGNC">         191 :         inft.setStatus(invoiceId, Status.DEFAULTED);</span></span>
-<span id="L162"><span class="lineNum">     162</span>                 :<span class="tlaGNC">         191 :         emit InvoiceDefaulted(invoiceId);</span></span>
-<span id="L163"><span class="lineNum">     163</span>                 :             :     }</span>
-<span id="L164"><span class="lineNum">     164</span>                 :             : </span>
-<span id="L165"><span class="lineNum">     165</span>                 :             :     /// @notice Anyone can record that an unfinished invoice is past its due date.</span>
-<span id="L166"><span class="lineNum">     166</span>                 :             :     /// @dev A state change made inside a call that later reverts is rolled back, so the default has to be</span>
-<span id="L167"><span class="lineNum">     167</span>                 :             :     ///      recordable in its own transaction (confirm / reject / settle revert on overdue invoices).</span>
-<span id="L168"><span class="lineNum">     168</span>                 :<span class="tlaGNC">         516 :     function markDefaulted(uint256 invoiceId) external {</span></span>
-<span id="L169"><span class="lineNum">     169</span>                 :<span class="tlaGNC">         516 :         Invoice memory invoice = inft.getDataById(invoiceId);</span></span>
-<span id="L170"><span class="lineNum">     170</span>                 :<span class="tlaGNC">         515 :         Status status = invoice.status;</span></span>
-<span id="L171"><span class="lineNum">     171</span>                 :             : </span>
-<span id="L172"><span class="lineNum">     172</span>            [<span class="tlaGBC" title="Branch 0 was taken 149 times"> + </span>]:<span class="tlaGNC">         515 :         if (status == Status.REJECTED || status == Status.SETTLED || status == Status.DEFAULTED) revert NotDefaultable(invoiceId, status);</span></span>
-<span id="L173"><span class="lineNum">     173</span>            [<span class="tlaGBC" title="Branch 0 was taken 224 times"> + </span>]:<span class="tlaGNC">         366 :         if (!_isOverdue(invoice)) revert NotOverdue(invoiceId);</span></span>
-<span id="L174"><span class="lineNum">     174</span>                 :             : </span>
-<span id="L175"><span class="lineNum">     175</span>                 :<span class="tlaGNC">         142 :         _setDefaulted(invoiceId);</span></span>
-<span id="L176"><span class="lineNum">     176</span>                 :             :     }</span>
-<span id="L177"><span class="lineNum">     177</span>                 :             : </span>
-<span id="L178"><span class="lineNum">     178</span>                 :<span class="tlaGNC">        1342 :     function confirmInvoice(uint256 invoiceId) external onlyBuyer(msg.sender) {</span></span>
-<span id="L179"><span class="lineNum">     179</span>                 :<span class="tlaGNC">        1339 :         Invoice memory invoice = inft.getDataById(invoiceId);</span></span>
-<span id="L180"><span class="lineNum">     180</span>                 :<span class="tlaGNC">        1338 :         bytes32 bEntity = entities.entityOf(msg.sender);</span></span>
-<span id="L181"><span class="lineNum">     181</span>                 :             : </span>
-<span id="L182"><span class="lineNum">     182</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">        1338 :         if (bEntity != invoice.buyer) revert NotAllowedToConfirm(invoiceId, msg.sender);</span></span>
-<span id="L183"><span class="lineNum">     183</span>            [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span>]:<span class="tlaGNC">        1337 :         if (invoice.status != Status.PENDING) revert WrongStatus(invoiceId, Status.PENDING, invoice.status);</span></span>
-<span id="L184"><span class="lineNum">     184</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">        1334 :         if (_isOverdue(invoice)) revert InvoiceOverdue(invoiceId);</span></span>
-<span id="L185"><span class="lineNum">     185</span>                 :             : </span>
-<span id="L186"><span class="lineNum">     186</span>                 :<span class="tlaGNC">        1333 :         inft.setStatus(invoiceId, Status.CONFIRMED);</span></span>
+<span id="L156"><span class="lineNum">     156</span>                 :             :     }</span>
+<span id="L157"><span class="lineNum">     157</span>                 :             : </span>
+<span id="L158"><span class="lineNum">     158</span>                 :<span class="tlaGNC">        3238 :     function _isOverdue(Invoice memory invoice) private view returns (bool) {</span></span>
+<span id="L159"><span class="lineNum">     159</span>                 :<span class="tlaGNC">        3238 :         return invoice.dueDate &lt; block.timestamp;</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 :             :     }</span>
+<span id="L161"><span class="lineNum">     161</span>                 :             : </span>
+<span id="L162"><span class="lineNum">     162</span>                 :<span class="tlaGNC">         188 :     function _setDefaulted(uint256 invoiceId) private {</span></span>
+<span id="L163"><span class="lineNum">     163</span>                 :<span class="tlaGNC">         188 :         emit InvoiceDefaulted(invoiceId);</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 :<span class="tlaGNC">         188 :         inft.setStatus(invoiceId, Status.DEFAULTED);</span></span>
+<span id="L165"><span class="lineNum">     165</span>                 :             :     }</span>
+<span id="L166"><span class="lineNum">     166</span>                 :             : </span>
+<span id="L167"><span class="lineNum">     167</span>                 :             :     /// @notice Anyone can record that an unfinished invoice is past its due date.</span>
+<span id="L168"><span class="lineNum">     168</span>                 :             :     /// @dev A state change made inside a call that later reverts is rolled back, so the default has to be</span>
+<span id="L169"><span class="lineNum">     169</span>                 :             :     ///      recordable in its own transaction (confirm / reject / settle revert on overdue invoices).</span>
+<span id="L170"><span class="lineNum">     170</span>                 :<span class="tlaGNC">         516 :     function markDefaulted(uint256 invoiceId) external {</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 :<span class="tlaGNC">         516 :         Invoice memory invoice = inft.getDataById(invoiceId);</span></span>
+<span id="L172"><span class="lineNum">     172</span>                 :<span class="tlaGNC">         515 :         Status status = invoice.status;</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 :             : </span>
+<span id="L174"><span class="lineNum">     174</span>            [<span class="tlaGBC" title="Branch 0 was taken 171 times"> + </span>]:<span class="tlaGNC">         515 :         if (status == Status.REJECTED || status == Status.SETTLED || status == Status.DEFAULTED) revert NotDefaultable(invoiceId, status);</span></span>
+<span id="L175"><span class="lineNum">     175</span>            [<span class="tlaGBC" title="Branch 0 was taken 211 times"> + </span>]:<span class="tlaGNC">         344 :         if (!_isOverdue(invoice)) revert NotOverdue(invoiceId);</span></span>
+<span id="L176"><span class="lineNum">     176</span>                 :             : </span>
+<span id="L177"><span class="lineNum">     177</span>                 :<span class="tlaGNC">         133 :         _setDefaulted(invoiceId);</span></span>
+<span id="L178"><span class="lineNum">     178</span>                 :             :     }</span>
+<span id="L179"><span class="lineNum">     179</span>                 :             : </span>
+<span id="L180"><span class="lineNum">     180</span>                 :<span class="tlaGNC">        1342 :     function confirmInvoice(uint256 invoiceId) external onlyBuyer(msg.sender) {</span></span>
+<span id="L181"><span class="lineNum">     181</span>                 :<span class="tlaGNC">        1339 :         Invoice memory invoice = inft.getDataById(invoiceId);</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 :<span class="tlaGNC">        1338 :         bytes32 bEntity = entities.entityOf(msg.sender);</span></span>
+<span id="L183"><span class="lineNum">     183</span>                 :             : </span>
+<span id="L184"><span class="lineNum">     184</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">        1338 :         if (bEntity != invoice.buyer) revert NotAllowedToConfirm(invoiceId, msg.sender);</span></span>
+<span id="L185"><span class="lineNum">     185</span>            [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span>]:<span class="tlaGNC">        1337 :         if (invoice.status != Status.PENDING) revert WrongStatus(invoiceId, Status.PENDING, invoice.status);</span></span>
+<span id="L186"><span class="lineNum">     186</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">        1334 :         if (_isOverdue(invoice)) revert InvoiceOverdue(invoiceId);</span></span>
 <span id="L187"><span class="lineNum">     187</span>                 :             : </span>
-<span id="L188"><span class="lineNum">     188</span>                 :             :         // Move from platform/registry entity to seller entity</span>
-<span id="L189"><span class="lineNum">     189</span>                 :<span class="tlaGNC">        1333 :         inft.move(OWNER_ENTITY, invoice.seller, invoiceId);</span></span>
-<span id="L190"><span class="lineNum">     190</span>                 :             : </span>
-<span id="L191"><span class="lineNum">     191</span>                 :<span class="tlaGNC">        1333 :         emit InvoiceConfirmed(invoiceId, bEntity);</span></span>
-<span id="L192"><span class="lineNum">     192</span>                 :             :     }</span>
-<span id="L193"><span class="lineNum">     193</span>                 :             : </span>
-<span id="L194"><span class="lineNum">     194</span>                 :<span class="tlaGNC">           8 :     function rejectInvoice(uint256 invoiceId) external onlyBuyer(msg.sender) {</span></span>
-<span id="L195"><span class="lineNum">     195</span>                 :<span class="tlaGNC">           7 :         Invoice memory invoice = inft.getDataById(invoiceId);</span></span>
-<span id="L196"><span class="lineNum">     196</span>                 :<span class="tlaGNC">           7 :         bytes32 bEntity = entities.entityOf(msg.sender);</span></span>
-<span id="L197"><span class="lineNum">     197</span>                 :             : </span>
-<span id="L198"><span class="lineNum">     198</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">           7 :         if (bEntity != invoice.buyer) revert NotAllowedToReject(invoiceId, msg.sender);</span></span>
-<span id="L199"><span class="lineNum">     199</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">           6 :         if (invoice.status != Status.PENDING) revert WrongStatus(invoiceId, Status.PENDING, invoice.status);</span></span>
-<span id="L200"><span class="lineNum">     200</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">           5 :         if (_isOverdue(invoice)) revert InvoiceOverdue(invoiceId);</span></span>
-<span id="L201"><span class="lineNum">     201</span>                 :             : </span>
-<span id="L202"><span class="lineNum">     202</span>                 :<span class="tlaGNC">           4 :         inft.setStatus(invoiceId, Status.REJECTED);</span></span>
+<span id="L188"><span class="lineNum">     188</span>                 :<span class="tlaGNC">        1333 :         emit InvoiceConfirmed(invoiceId, bEntity);</span></span>
+<span id="L189"><span class="lineNum">     189</span>                 :             : </span>
+<span id="L190"><span class="lineNum">     190</span>                 :<span class="tlaGNC">        1333 :         inft.setStatus(invoiceId, Status.CONFIRMED);</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 :             : </span>
+<span id="L192"><span class="lineNum">     192</span>                 :             :         // Move from platform/registry entity to seller entity</span>
+<span id="L193"><span class="lineNum">     193</span>                 :<span class="tlaGNC">        1333 :         inft.move(OWNER_ENTITY, invoice.seller, invoiceId);</span></span>
+<span id="L194"><span class="lineNum">     194</span>                 :             :     }</span>
+<span id="L195"><span class="lineNum">     195</span>                 :             : </span>
+<span id="L196"><span class="lineNum">     196</span>                 :<span class="tlaGNC">           8 :     function rejectInvoice(uint256 invoiceId) external onlyBuyer(msg.sender) {</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :<span class="tlaGNC">           7 :         Invoice memory invoice = inft.getDataById(invoiceId);</span></span>
+<span id="L198"><span class="lineNum">     198</span>                 :<span class="tlaGNC">           7 :         bytes32 bEntity = entities.entityOf(msg.sender);</span></span>
+<span id="L199"><span class="lineNum">     199</span>                 :             : </span>
+<span id="L200"><span class="lineNum">     200</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">           7 :         if (bEntity != invoice.buyer) revert NotAllowedToReject(invoiceId, msg.sender);</span></span>
+<span id="L201"><span class="lineNum">     201</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">           6 :         if (invoice.status != Status.PENDING) revert WrongStatus(invoiceId, Status.PENDING, invoice.status);</span></span>
+<span id="L202"><span class="lineNum">     202</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">           5 :         if (_isOverdue(invoice)) revert InvoiceOverdue(invoiceId);</span></span>
 <span id="L203"><span class="lineNum">     203</span>                 :             : </span>
 <span id="L204"><span class="lineNum">     204</span>                 :<span class="tlaGNC">           4 :         emit InvoiceRejected(invoiceId, bEntity);</span></span>
-<span id="L205"><span class="lineNum">     205</span>                 :             :     }</span>
-<span id="L206"><span class="lineNum">     206</span>                 :             : </span>
-<span id="L207"><span class="lineNum">     207</span>                 :<span class="tlaGNC">        1317 :     function spinUpPool(uint256[] calldata invoiceIds) external onlyFinancier(msg.sender) returns (uint256 poolId) {</span></span>
-<span id="L208"><span class="lineNum">     208</span>                 :<span class="tlaGNC">        1316 :         bytes32 fEntity = entities.entityOf(msg.sender);</span></span>
-<span id="L209"><span class="lineNum">     209</span>                 :<span class="tlaGNC">        1316 :         poolId = pnft.spinUp(fEntity, invoiceIds);</span></span>
-<span id="L210"><span class="lineNum">     210</span>                 :             :     }</span>
-<span id="L211"><span class="lineNum">     211</span>                 :             : </span>
-<span id="L212"><span class="lineNum">     212</span>                 :             :     /// @notice Releases the invoices of a pool that has not been funded, so they can be pooled again.</span>
-<span id="L213"><span class="lineNum">     213</span>                 :             :     ///         Without this a financier could lock confirmed invoices forever by never funding the pool.</span>
-<span id="L214"><span class="lineNum">     214</span>                 :<span class="tlaGNC">         302 :     function cancelPool(uint256 poolId) external nonReentrant onlyFinancier(msg.sender) {</span></span>
-<span id="L215"><span class="lineNum">     215</span>                 :<span class="tlaGNC">         301 :         Pool memory pool = pnft.getPool(poolId);</span></span>
-<span id="L216"><span class="lineNum">     216</span>                 :<span class="tlaGNC">         299 :         bytes32 fEntity = entities.entityOf(msg.sender);</span></span>
-<span id="L217"><span class="lineNum">     217</span>                 :             : </span>
-<span id="L218"><span class="lineNum">     218</span>            [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span>]:<span class="tlaGNC">         299 :         if (fEntity != pool.financier) revert NotAllowedToCancel(poolId, msg.sender);</span></span>
-<span id="L219"><span class="lineNum">     219</span>            [<span class="tlaGBC" title="Branch 0 was taken 109 times"> + </span>]:<span class="tlaGNC">         297 :         if (pnft.entityOwnerOf(poolId) != OWNER_ENTITY) revert PoolAlreadyFunded(poolId);</span></span>
-<span id="L220"><span class="lineNum">     220</span>                 :             : </span>
-<span id="L221"><span class="lineNum">     221</span>                 :<span class="tlaGNC">         188 :         pnft.cancel(poolId);</span></span>
+<span id="L205"><span class="lineNum">     205</span>                 :             : </span>
+<span id="L206"><span class="lineNum">     206</span>                 :<span class="tlaGNC">           4 :         inft.setStatus(invoiceId, Status.REJECTED);</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :             :     }</span>
+<span id="L208"><span class="lineNum">     208</span>                 :             : </span>
+<span id="L209"><span class="lineNum">     209</span>                 :<span class="tlaGNC">        1317 :     function spinUpPool(uint256[] calldata invoiceIds) external onlyFinancier(msg.sender) returns (uint256 poolId) {</span></span>
+<span id="L210"><span class="lineNum">     210</span>                 :<span class="tlaGNC">        1316 :         bytes32 fEntity = entities.entityOf(msg.sender);</span></span>
+<span id="L211"><span class="lineNum">     211</span>                 :<span class="tlaGNC">        1316 :         poolId = pnft.spinUp(fEntity, invoiceIds);</span></span>
+<span id="L212"><span class="lineNum">     212</span>                 :             :     }</span>
+<span id="L213"><span class="lineNum">     213</span>                 :             : </span>
+<span id="L214"><span class="lineNum">     214</span>                 :             :     /// @notice Releases the invoices of a pool that has not been funded, so they can be pooled again.</span>
+<span id="L215"><span class="lineNum">     215</span>                 :             :     ///         Without this a financier could lock confirmed invoices forever by never funding the pool.</span>
+<span id="L216"><span class="lineNum">     216</span>                 :<span class="tlaGNC">         307 :     function cancelPool(uint256 poolId) external nonReentrant onlyFinancier(msg.sender) {</span></span>
+<span id="L217"><span class="lineNum">     217</span>                 :<span class="tlaGNC">         306 :         Pool memory pool = pnft.getPool(poolId);</span></span>
+<span id="L218"><span class="lineNum">     218</span>                 :<span class="tlaGNC">         304 :         bytes32 fEntity = entities.entityOf(msg.sender);</span></span>
+<span id="L219"><span class="lineNum">     219</span>                 :             : </span>
+<span id="L220"><span class="lineNum">     220</span>            [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span>]:<span class="tlaGNC">         304 :         if (fEntity != pool.financier) revert NotAllowedToCancel(poolId, msg.sender);</span></span>
+<span id="L221"><span class="lineNum">     221</span>            [<span class="tlaGBC" title="Branch 0 was taken 124 times"> + </span>]:<span class="tlaGNC">         302 :         if (pnft.entityOwnerOf(poolId) != OWNER_ENTITY) revert PoolAlreadyFunded(poolId);</span></span>
 <span id="L222"><span class="lineNum">     222</span>                 :             : </span>
-<span id="L223"><span class="lineNum">     223</span>                 :<span class="tlaGNC">         377 :         for (uint256 i = 0; i &lt; pool.invoiceIds.length; i++) {</span></span>
-<span id="L224"><span class="lineNum">     224</span>                 :<span class="tlaGNC">         189 :             uint256 invoiceId = pool.invoiceIds[i];</span></span>
-<span id="L225"><span class="lineNum">     225</span>                 :             :             // An invoice that defaulted while pooled stays DEFAULTED.</span>
-<span id="L226"><span class="lineNum">     226</span>            [<span class="tlaGBC" title="Branch 0 was taken 176 times"> + </span>]:<span class="tlaGNC">         189 :             if (inft.getStatus(invoiceId) == Status.POOLED) inft.setStatus(invoiceId, Status.CONFIRMED);</span></span>
-<span id="L227"><span class="lineNum">     227</span>                 :             :         }</span>
-<span id="L228"><span class="lineNum">     228</span>                 :             : </span>
-<span id="L229"><span class="lineNum">     229</span>                 :<span class="tlaGNC">         188 :         emit PoolCancelled(poolId, fEntity);</span></span>
-<span id="L230"><span class="lineNum">     230</span>                 :             :     }</span>
-<span id="L231"><span class="lineNum">     231</span>                 :             : </span>
-<span id="L232"><span class="lineNum">     232</span>                 :             :     // Helper function to fund a single invoice.</span>
-<span id="L233"><span class="lineNum">     233</span>                 :<span class="tlaGNC">         970 :     function _fundInvoice(uint256 invoiceId, bytes32 fEntity) private {</span></span>
-<span id="L234"><span class="lineNum">     234</span>                 :<span class="tlaGNC">         970 :         Invoice memory invoice = inft.getDataById(invoiceId);</span></span>
-<span id="L235"><span class="lineNum">     235</span>                 :             : </span>
-<span id="L236"><span class="lineNum">     236</span>                 :<span class="tlaGNC">         970 :         bool defaulted = invoice.status == Status.DEFAULTED;</span></span>
-<span id="L237"><span class="lineNum">     237</span>            [<span class="tlaGBC" title="Branch 0 was taken 49 times"> + </span>]:<span class="tlaGNC">         970 :         if (!defaulted &amp;&amp; invoice.status == Status.POOLED &amp;&amp; _isOverdue(invoice)) {</span></span>
-<span id="L238"><span class="lineNum">     238</span>                 :<span class="tlaGNC">          49 :             _setDefaulted(invoiceId);</span></span>
-<span id="L239"><span class="lineNum">     239</span>                 :<span class="tlaGNC">          49 :             defaulted = true;</span></span>
-<span id="L240"><span class="lineNum">     240</span>                 :             :         }</span>
-<span id="L241"><span class="lineNum">     241</span>                 :             : </span>
-<span id="L242"><span class="lineNum">     242</span>                 :             :         // Overdue invoices are skipped (not reverted) so one bad invoice cannot block the whole pool.</span>
-<span id="L243"><span class="lineNum">     243</span>            [<span class="tlaGBC" title="Branch 0 was taken 62 times"> + </span>]:<span class="tlaGNC">         970 :         if (defaulted) {</span></span>
-<span id="L244"><span class="lineNum">     244</span>                 :<span class="tlaGNC">          62 :             emit FailedToFund(invoiceId);</span></span>
-<span id="L245"><span class="lineNum">     245</span>                 :<span class="tlaGNC">          62 :             return;</span></span>
-<span id="L246"><span class="lineNum">     246</span>                 :             :         }</span>
-<span id="L247"><span class="lineNum">     247</span>                 :             : </span>
-<span id="L248"><span class="lineNum">     248</span>            [<span class="tlaUNC" title="Branch 0 was not taken"> - </span>]:<span class="tlaGNC">         908 :         if (invoice.status != Status.POOLED) revert WrongStatus(invoiceId, Status.POOLED, invoice.status);</span></span>
+<span id="L223"><span class="lineNum">     223</span>                 :<span class="tlaGNC">         178 :         pnft.cancel(poolId);</span></span>
+<span id="L224"><span class="lineNum">     224</span>                 :             : </span>
+<span id="L225"><span class="lineNum">     225</span>                 :<span class="tlaGNC">         357 :         for (uint256 i = 0; i &lt; pool.invoiceIds.length; i++) {</span></span>
+<span id="L226"><span class="lineNum">     226</span>                 :<span class="tlaGNC">         179 :             uint256 invoiceId = pool.invoiceIds[i];</span></span>
+<span id="L227"><span class="lineNum">     227</span>                 :             :             // An invoice that defaulted while pooled stays DEFAULTED.</span>
+<span id="L228"><span class="lineNum">     228</span>            [<span class="tlaGBC" title="Branch 0 was taken 171 times"> + </span>]:<span class="tlaGNC">         179 :             if (inft.getStatus(invoiceId) == Status.POOLED) inft.setStatus(invoiceId, Status.CONFIRMED);</span></span>
+<span id="L229"><span class="lineNum">     229</span>                 :             :         }</span>
+<span id="L230"><span class="lineNum">     230</span>                 :             : </span>
+<span id="L231"><span class="lineNum">     231</span>                 :<span class="tlaGNC">         178 :         emit PoolCancelled(poolId, fEntity);</span></span>
+<span id="L232"><span class="lineNum">     232</span>                 :             :     }</span>
+<span id="L233"><span class="lineNum">     233</span>                 :             : </span>
+<span id="L234"><span class="lineNum">     234</span>                 :             :     // Helper function to fund a single invoice.</span>
+<span id="L235"><span class="lineNum">     235</span>                 :<span class="tlaGNC">         978 :     function _fundInvoice(uint256 invoiceId, bytes32 fEntity) private nonReentrant {</span></span>
+<span id="L236"><span class="lineNum">     236</span>                 :<span class="tlaGNC">         978 :         Invoice memory invoice = inft.getDataById(invoiceId);</span></span>
+<span id="L237"><span class="lineNum">     237</span>                 :             : </span>
+<span id="L238"><span class="lineNum">     238</span>                 :<span class="tlaGNC">         978 :         bool defaulted = invoice.status == Status.DEFAULTED;</span></span>
+<span id="L239"><span class="lineNum">     239</span>            [<span class="tlaGBC" title="Branch 0 was taken 55 times"> + </span>]:<span class="tlaGNC">         978 :         if (!defaulted &amp;&amp; invoice.status == Status.POOLED &amp;&amp; _isOverdue(invoice)) {</span></span>
+<span id="L240"><span class="lineNum">     240</span>                 :<span class="tlaGNC">          55 :             _setDefaulted(invoiceId);</span></span>
+<span id="L241"><span class="lineNum">     241</span>                 :<span class="tlaGNC">          55 :             defaulted = true;</span></span>
+<span id="L242"><span class="lineNum">     242</span>                 :             :         }</span>
+<span id="L243"><span class="lineNum">     243</span>                 :             : </span>
+<span id="L244"><span class="lineNum">     244</span>                 :             :         // Overdue invoices are skipped (not reverted) so one bad invoice cannot block the whole pool.</span>
+<span id="L245"><span class="lineNum">     245</span>            [<span class="tlaGBC" title="Branch 0 was taken 66 times"> + </span>]:<span class="tlaGNC">         978 :         if (defaulted) {</span></span>
+<span id="L246"><span class="lineNum">     246</span>                 :<span class="tlaGNC">          66 :             emit FailedToFund(invoiceId);</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :<span class="tlaGNC">          66 :             return;</span></span>
+<span id="L248"><span class="lineNum">     248</span>                 :             :         }</span>
 <span id="L249"><span class="lineNum">     249</span>                 :             : </span>
-<span id="L250"><span class="lineNum">     250</span>                 :<span class="tlaGNC">         908 :         uint256 amount = calcPercentage(invoice.value, DENOMINATOR - DISCOUNT, DENOMINATOR);</span></span>
+<span id="L250"><span class="lineNum">     250</span>            [<span class="tlaUNC" title="Branch 0 was not taken"> - </span>]:<span class="tlaGNC">         912 :         if (invoice.status != Status.POOLED) revert WrongStatus(invoiceId, Status.POOLED, invoice.status);</span></span>
 <span id="L251"><span class="lineNum">     251</span>                 :             : </span>
-<span id="L252"><span class="lineNum">     252</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">         908 :         if (amount &gt; claimable[fEntity]) revert NotEnoughFunds();</span></span>
+<span id="L252"><span class="lineNum">     252</span>                 :<span class="tlaGNC">         912 :         uint256 amount = calcPercentage(invoice.value, DENOMINATOR - DISCOUNT, DENOMINATOR);</span></span>
 <span id="L253"><span class="lineNum">     253</span>                 :             : </span>
-<span id="L254"><span class="lineNum">     254</span>                 :<span class="tlaGNC">         907 :         inft.setStatus(invoiceId, Status.FUNDED);</span></span>
+<span id="L254"><span class="lineNum">     254</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">         912 :         if (amount &gt; claimable[fEntity]) revert NotEnoughFunds();</span></span>
 <span id="L255"><span class="lineNum">     255</span>                 :             : </span>
-<span id="L256"><span class="lineNum">     256</span>                 :<span class="tlaGNC">         907 :         bytes32 sEntity = invoice.seller;</span></span>
-<span id="L257"><span class="lineNum">     257</span>                 :<span class="tlaGNC">         907 :         claimable[fEntity] -= amount;</span></span>
-<span id="L258"><span class="lineNum">     258</span>                 :<span class="tlaGNC">         907 :         claimable[sEntity] += amount;</span></span>
+<span id="L256"><span class="lineNum">     256</span>                 :<span class="tlaGNC">         911 :         bytes32 sEntity = invoice.seller;</span></span>
+<span id="L257"><span class="lineNum">     257</span>                 :<span class="tlaGNC">         911 :         claimable[fEntity] -= amount;</span></span>
+<span id="L258"><span class="lineNum">     258</span>                 :<span class="tlaGNC">         911 :         claimable[sEntity] += amount;</span></span>
 <span id="L259"><span class="lineNum">     259</span>                 :             : </span>
-<span id="L260"><span class="lineNum">     260</span>                 :<span class="tlaGNC">         907 :         inft.move(sEntity, fEntity, invoiceId);</span></span>
+<span id="L260"><span class="lineNum">     260</span>                 :<span class="tlaGNC">         911 :         emit InvoiceFunded(invoiceId, fEntity, sEntity, amount);</span></span>
 <span id="L261"><span class="lineNum">     261</span>                 :             : </span>
-<span id="L262"><span class="lineNum">     262</span>                 :<span class="tlaGNC">         907 :         emit InvoiceFunded(invoiceId, fEntity, sEntity, amount);</span></span>
-<span id="L263"><span class="lineNum">     263</span>                 :             :     }</span>
-<span id="L264"><span class="lineNum">     264</span>                 :             : </span>
-<span id="L265"><span class="lineNum">     265</span>                 :<span class="tlaGNC">        1070 :     function fundPool(uint256 poolId) external nonReentrant onlyFinancier(msg.sender) {</span></span>
-<span id="L266"><span class="lineNum">     266</span>                 :<span class="tlaGNC">        1067 :         Pool memory pool = pnft.getPool(poolId);</span></span>
-<span id="L267"><span class="lineNum">     267</span>                 :<span class="tlaGNC">        1066 :         bytes32 fEntity = entities.entityOf(msg.sender);</span></span>
-<span id="L268"><span class="lineNum">     268</span>                 :             : </span>
-<span id="L269"><span class="lineNum">     269</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">        1066 :         if (fEntity != pool.financier) revert NotAllowedToFund(poolId, msg.sender);</span></span>
-<span id="L270"><span class="lineNum">     270</span>            [<span class="tlaGBC" title="Branch 0 was taken 104 times"> + </span>]:<span class="tlaGNC">        1065 :         if (pnft.entityOwnerOf(poolId) != OWNER_ENTITY) revert PoolAlreadyFunded(poolId);</span></span>
-<span id="L271"><span class="lineNum">     271</span>                 :             : </span>
-<span id="L272"><span class="lineNum">     272</span>                 :<span class="tlaGNC">        1930 :         for (uint256 i = 0; i &lt; pool.invoiceIds.length; i++) _fundInvoice(pool.invoiceIds[i], fEntity);</span></span>
-<span id="L273"><span class="lineNum">     273</span>                 :             : </span>
-<span id="L274"><span class="lineNum">     274</span>                 :             :         // Move pool NFT from platform/registry entity to financier entity</span>
-<span id="L275"><span class="lineNum">     275</span>                 :<span class="tlaGNC">         960 :         pnft.move(OWNER_ENTITY, fEntity, poolId);</span></span>
-<span id="L276"><span class="lineNum">     276</span>                 :             : </span>
-<span id="L277"><span class="lineNum">     277</span>                 :<span class="tlaGNC">         960 :         emit PoolFunded(poolId, fEntity);</span></span>
-<span id="L278"><span class="lineNum">     278</span>                 :             :     }</span>
-<span id="L279"><span class="lineNum">     279</span>                 :             : </span>
-<span id="L280"><span class="lineNum">     280</span>                 :<span class="tlaGNC">         963 :     function settleInvoice(uint256 invoiceId) external onlyBuyer(msg.sender) {</span></span>
-<span id="L281"><span class="lineNum">     281</span>                 :<span class="tlaGNC">         962 :         Invoice memory invoice = inft.getDataById(invoiceId);</span></span>
-<span id="L282"><span class="lineNum">     282</span>                 :             : </span>
-<span id="L283"><span class="lineNum">     283</span>                 :<span class="tlaGNC">         962 :         bytes32 bEntity = entities.entityOf(msg.sender);</span></span>
-<span id="L284"><span class="lineNum">     284</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">         962 :         if (bEntity != invoice.buyer) revert NotAllowedToSettle(invoiceId, msg.sender);</span></span>
-<span id="L285"><span class="lineNum">     285</span>            [<span class="tlaGBC" title="Branch 0 was taken 393 times"> + </span>]:<span class="tlaGNC">         961 :         if (invoice.status != Status.FUNDED) revert WrongStatus(invoiceId, Status.FUNDED, invoice.status);</span></span>
-<span id="L286"><span class="lineNum">     286</span>            [<span class="tlaGBC" title="Branch 0 was taken 16 times"> + </span>]:<span class="tlaGNC">         568 :         if (_isOverdue(invoice)) revert InvoiceOverdue(invoiceId);</span></span>
-<span id="L287"><span class="lineNum">     287</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">         552 :         if (invoice.value &gt; claimable[bEntity]) revert NotEnoughFunds();</span></span>
-<span id="L288"><span class="lineNum">     288</span>                 :             : </span>
-<span id="L289"><span class="lineNum">     289</span>                 :<span class="tlaGNC">         551 :         inft.setStatus(invoiceId, Status.SETTLED);</span></span>
+<span id="L262"><span class="lineNum">     262</span>                 :<span class="tlaGNC">         911 :         inft.setStatus(invoiceId, Status.FUNDED);</span></span>
+<span id="L263"><span class="lineNum">     263</span>                 :             : </span>
+<span id="L264"><span class="lineNum">     264</span>                 :<span class="tlaGNC">         911 :         inft.move(sEntity, fEntity, invoiceId);</span></span>
+<span id="L265"><span class="lineNum">     265</span>                 :             :     }</span>
+<span id="L266"><span class="lineNum">     266</span>                 :             : </span>
+<span id="L267"><span class="lineNum">     267</span>                 :<span class="tlaGNC">        1088 :     function fundPool(uint256 poolId) external onlyFinancier(msg.sender) {</span></span>
+<span id="L268"><span class="lineNum">     268</span>                 :<span class="tlaGNC">        1085 :         Pool memory pool = pnft.getPool(poolId);</span></span>
+<span id="L269"><span class="lineNum">     269</span>                 :<span class="tlaGNC">        1084 :         bytes32 fEntity = entities.entityOf(msg.sender);</span></span>
+<span id="L270"><span class="lineNum">     270</span>                 :             : </span>
+<span id="L271"><span class="lineNum">     271</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">        1084 :         if (fEntity != pool.financier) revert NotAllowedToFund(poolId, msg.sender);</span></span>
+<span id="L272"><span class="lineNum">     272</span>            [<span class="tlaGBC" title="Branch 0 was taken 114 times"> + </span>]:<span class="tlaGNC">        1083 :         if (pnft.entityOwnerOf(poolId) != OWNER_ENTITY) revert PoolAlreadyFunded(poolId);</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 :             :         </span>
+<span id="L274"><span class="lineNum">     274</span>                 :<span class="tlaGNC">         969 :         emit PoolFunded(poolId, fEntity);</span></span>
+<span id="L275"><span class="lineNum">     275</span>                 :             : </span>
+<span id="L276"><span class="lineNum">     276</span>                 :<span class="tlaGNC">        1946 :         for (uint256 i = 0; i &lt; pool.invoiceIds.length; i++) _fundInvoice(pool.invoiceIds[i], fEntity);</span></span>
+<span id="L277"><span class="lineNum">     277</span>                 :             : </span>
+<span id="L278"><span class="lineNum">     278</span>                 :             :         // Move pool NFT from platform/registry entity to financier entity</span>
+<span id="L279"><span class="lineNum">     279</span>                 :<span class="tlaGNC">         968 :         pnft.move(OWNER_ENTITY, fEntity, poolId);</span></span>
+<span id="L280"><span class="lineNum">     280</span>                 :             :     }</span>
+<span id="L281"><span class="lineNum">     281</span>                 :             : </span>
+<span id="L282"><span class="lineNum">     282</span>                 :<span class="tlaGNC">         963 :     function settleInvoice(uint256 invoiceId) external nonReentrant onlyBuyer(msg.sender) {</span></span>
+<span id="L283"><span class="lineNum">     283</span>                 :<span class="tlaGNC">         962 :         Invoice memory invoice = inft.getDataById(invoiceId);</span></span>
+<span id="L284"><span class="lineNum">     284</span>                 :             : </span>
+<span id="L285"><span class="lineNum">     285</span>                 :<span class="tlaGNC">         962 :         bytes32 bEntity = entities.entityOf(msg.sender);</span></span>
+<span id="L286"><span class="lineNum">     286</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">         962 :         if (bEntity != invoice.buyer) revert NotAllowedToSettle(invoiceId, msg.sender);</span></span>
+<span id="L287"><span class="lineNum">     287</span>            [<span class="tlaGBC" title="Branch 0 was taken 373 times"> + </span>]:<span class="tlaGNC">         961 :         if (invoice.status != Status.FUNDED) revert WrongStatus(invoiceId, Status.FUNDED, invoice.status);</span></span>
+<span id="L288"><span class="lineNum">     288</span>            [<span class="tlaGBC" title="Branch 0 was taken 28 times"> + </span>]:<span class="tlaGNC">         588 :         if (_isOverdue(invoice)) revert InvoiceOverdue(invoiceId);</span></span>
+<span id="L289"><span class="lineNum">     289</span>            [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span>]:<span class="tlaGNC">         560 :         if (invoice.value &gt; claimable[bEntity]) revert NotEnoughFunds();</span></span>
 <span id="L290"><span class="lineNum">     290</span>                 :             : </span>
 <span id="L291"><span class="lineNum">     291</span>                 :             :         // Platform commission = COMMISSION% of the DISCOUNT% margin, computed in one step to avoid rounding twice.</span>
-<span id="L292"><span class="lineNum">     292</span>                 :<span class="tlaGNC">         551 :         uint256 platformAmount = calcPercentage(invoice.value, DISCOUNT * COMMISSION, DENOMINATOR * DENOMINATOR);</span></span>
-<span id="L293"><span class="lineNum">     293</span>                 :<span class="tlaGNC">         551 :         uint256 financierAmount = invoice.value - platformAmount;</span></span>
-<span id="L294"><span class="lineNum">     294</span>                 :<span class="tlaGNC">         551 :         bytes32 fEntity = inft.entityOwnerOf(invoiceId);</span></span>
+<span id="L292"><span class="lineNum">     292</span>                 :<span class="tlaGNC">         559 :         uint256 platformAmount = calcPercentage(invoice.value, DISCOUNT * COMMISSION, DENOMINATOR * DENOMINATOR);</span></span>
+<span id="L293"><span class="lineNum">     293</span>                 :<span class="tlaGNC">         559 :         uint256 financierAmount = invoice.value - platformAmount;</span></span>
+<span id="L294"><span class="lineNum">     294</span>                 :<span class="tlaGNC">         559 :         bytes32 fEntity = inft.entityOwnerOf(invoiceId);</span></span>
 <span id="L295"><span class="lineNum">     295</span>                 :             : </span>
-<span id="L296"><span class="lineNum">     296</span>                 :<span class="tlaGNC">         551 :         claimable[bEntity] -= invoice.value;</span></span>
-<span id="L297"><span class="lineNum">     297</span>                 :<span class="tlaGNC">         551 :         claimable[fEntity] += financierAmount;</span></span>
-<span id="L298"><span class="lineNum">     298</span>                 :<span class="tlaGNC">         551 :         claimable[OWNER_ENTITY] += platformAmount;</span></span>
-<span id="L299"><span class="lineNum">     299</span>                 :             : </span>
-<span id="L300"><span class="lineNum">     300</span>                 :<span class="tlaGNC">         551 :         emit InvoiceSettled(invoiceId, fEntity, financierAmount, platformAmount);</span></span>
-<span id="L301"><span class="lineNum">     301</span>                 :             :     }</span>
-<span id="L302"><span class="lineNum">     302</span>                 :             : }</span>
+<span id="L296"><span class="lineNum">     296</span>                 :<span class="tlaGNC">         559 :         claimable[bEntity] -= invoice.value;</span></span>
+<span id="L297"><span class="lineNum">     297</span>                 :<span class="tlaGNC">         559 :         claimable[fEntity] += financierAmount;</span></span>
+<span id="L298"><span class="lineNum">     298</span>                 :<span class="tlaGNC">         559 :         claimable[OWNER_ENTITY] += platformAmount;</span></span>
+<span id="L299"><span class="lineNum">     299</span>                 :             :         </span>
+<span id="L300"><span class="lineNum">     300</span>                 :<span class="tlaGNC">         559 :         emit InvoiceSettled(invoiceId, fEntity, financierAmount, platformAmount);</span></span>
+<span id="L301"><span class="lineNum">     301</span>                 :             : </span>
+<span id="L302"><span class="lineNum">     302</span>                 :<span class="tlaGNC">         559 :         inft.setStatus(invoiceId, Status.SETTLED);</span></span>
+<span id="L303"><span class="lineNum">     303</span>                 :             : </span>
+<span id="L304"><span class="lineNum">     304</span>                 :             :     }</span>
+<span id="L305"><span class="lineNum">     305</span>                 :             : }</span>
         </pre>
               </td>
             </tr>

@@ -23,7 +23,7 @@ abstract contract NonTransferable is ERC721URIStorage {
 
     event EntityOwnerChanged(uint256 indexed tokenId, bytes32 indexed from, bytes32 indexed to);
 
-    constructor(IEntityRegistry entities_, string memory name, string memory symbol) ERC721(name, symbol) {
+    constructor(IEntityRegistry entities_, string memory name_, string memory symbol_) ERC721(name_, symbol_) {
         if (address(entities_) == address(0)) revert ZeroAddress();
         entities = entities_;
     }

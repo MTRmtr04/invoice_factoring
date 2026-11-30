@@ -10,6 +10,7 @@ import { EntityRegistry } from "../../src/EntityRegistry.sol";
 import { InvoiceNFT } from "../../src/InvoiceNFT.sol";
 import { FactoringPoolNFT } from "../../src/FactoringPoolNFT.sol";
 import { InvoiceRegistry } from "../../src/InvoiceRegistry.sol";
+import { NonTransferable } from "../../src/NonTransferable.sol";
 import { Invoice, Pool, Status, WrongStatus, ZeroAddress, SELLER_ROLE, BUYER_ROLE, FINANCIER_ROLE, getKey, OWNER_ENTITY } from "../../src/InvoiceTypes.sol";
 
 contract InvoiceRegistryTest is BaseTest {
@@ -641,12 +642,14 @@ contract InvoiceRegistryTest is BaseTest {
         uint256 poolId = _pool(financier, _ids(a, b));
         _deposit(financier, 2_000e18);
 
+        vm.expectEmit(true, true, false, true);
+        emit InvoiceRegistry.PoolFunded(poolId, FIN_ENT);
         vm.expectEmit(true, true, true, true);
         emit InvoiceRegistry.InvoiceFunded(a, FIN_ENT, SELLER_ENT, 900e18);
         vm.expectEmit(true, true, true, true);
         emit InvoiceRegistry.InvoiceFunded(b, FIN_ENT, SELLER_ENT, 900e18);
-        vm.expectEmit(true, true, false, true);
-        emit InvoiceRegistry.PoolFunded(poolId, FIN_ENT);
+        vm.expectEmit(true, true, true, true);
+        emit NonTransferable.EntityOwnerChanged(poolId, OWNER_ENTITY, FIN_ENT);
         vm.prank(financier);
         reg.fundPool(poolId);
 
