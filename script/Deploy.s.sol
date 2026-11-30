@@ -32,8 +32,7 @@ contract DeployScript is Script {
         pnft.transferOwnership(address(ir));
 
         // The deployer must not keep the power to mint invoices or rewrite their status.
-        // DEFAULT_ADMIN_ROLE of InvoiceNFT (and OPERATOR/ADMIN of EntityRegistry) stays with the deployer: hand
-        // those over to a multisig afterwards.
+        // DEFAULT_ADMIN_ROLE of InvoiceNFT (and OPERATOR/ADMIN of EntityRegistry) stays with the deployer
         inft.revokeRole(inft.MINTER_ROLE(), deployer);
         inft.revokeRole(inft.UPDATER_ROLE(), deployer);
 
